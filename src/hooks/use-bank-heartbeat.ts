@@ -18,14 +18,14 @@ export function useBankHeartbeat(
   const ping = useMutation(api.bank.mutations.heartbeatPing);
 
   useEffect(() => {
-    if (!gameId || !guestId || !isActive) return;
+    if (!gameId || !guestId || !sessionToken || !isActive) return;
 
     const doPing = () => {
       void ping({
         gameId,
         guestId,
-        sessionToken: sessionToken ?? undefined,
-      });
+        sessionToken,
+      }).catch(() => {});
     };
 
     // Fire immediately on mount / activation
@@ -34,10 +34,10 @@ export function useBankHeartbeat(
     let timer: ReturnType<typeof setTimeout>;
 
     const scheduleNext = () => {
-      // 30 seconds when active/visible, 60 seconds when hidden/background
+      // 40 seconds when active/visible (well inside 90s server threshold), 60 seconds when hidden
       const delay = (typeof document !== 'undefined' && document.visibilityState === 'hidden') 
         ? 60000 
-        : 30000;
+        : 40000;
         
       timer = setTimeout(() => {
         doPing();

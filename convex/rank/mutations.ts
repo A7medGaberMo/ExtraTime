@@ -1,4 +1,5 @@
-import { mutation } from "../_generated/server";
+import { mutation, internalMutation } from "../_generated/server";
+import { internal } from "../_generated/api";
 import { v, ConvexError } from "convex/values";
 import { Id, DataModel, Doc } from "../_generated/dataModel";
 import { GenericMutationCtx } from "convex/server";
@@ -7,13 +8,24 @@ import { allRankSeedQuestions } from "./seedData";
 import { validateQuestionBank, validateRankQuestion } from "./validate";
 import { rankAnswerMediaValidator } from "./schema";
 import { verifyGuestSession } from "../lib/auth";
+import { PUBLIC_MATCHMAKER_SCAN_CAP, PUBLIC_QUEUE_TTL_MS } from "../lib/queue";
 
 // ── Helpers ──────────────────────────────────────────────────────────
 
-
-
 const ROUND_DURATION_MS = 45000; // 45 seconds per round
 const FALLBACK_GUEST_NAME = "Guest Manager";
+
+async function cancelRankScheduledJob(
+  ctx: GenericMutationCtx<DataModel>,
+  jobId?: Id<"_scheduled_functions">,
+) {
+  if (!jobId) return;
+  try {
+    await ctx.scheduler.cancel(jobId);
+  } catch {
+    // already executed or canceled
+  }
+}
 
 function generateRankRoomCode(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -245,9 +257,9 @@ async function getGuestProfile(ctx: GenericMutationCtx<DataModel>, guestId: Id<"
 // ── Mutations ────────────────────────────────────────────────────────
 
 /**
- * Completely purges all rank questions from Convex.
+ * Completely purges all rank questions from Convex (internal admin CLI only).
  */
-export const clearQuestionBank = mutation({
+export const clearQuestionBank = internalMutation({
   args: {},
   handler: async (ctx) => {
     const allDbQuestions = await ctx.db.query("rankQuestions").collect();
@@ -259,9 +271,9 @@ export const clearQuestionBank = mutation({
 });
 
 /**
- * Seeds or updates the verified question bank in Convex.
+ * Seeds or updates the verified question bank in Convex (internal admin CLI only).
  */
-export const seedQuestionBank = mutation({
+export const seedQuestionBank = internalMutation({
   args: {},
 
   handler: async (ctx) => {
@@ -312,9 +324,9 @@ export const seedQuestionBank = mutation({
 });
 
 /**
- * Seeds ONLY NEW rank questions without updating or deleting existing records.
+ * Seeds ONLY NEW rank questions without updating or deleting existing records (internal admin CLI only).
  */
-export const seedNewRankQuestionsOnly = mutation({
+export const seedNewRankQuestionsOnly = internalMutation({
   args: {
     questions: v.optional(
       v.array(
@@ -394,6 +406,7 @@ export const createSoloGame = mutation({
 
     const questionIds = await pickRandomQuestionIds(ctx, args.roundCount, [args.guestId]);
     const now = Date.now();
+    const deadline = now + ROUND_DURATION_MS;
     const code = await generateUniqueRankRoomCode(ctx);
 
     const gameId = await ctx.db.insert("rankGames", {
@@ -405,7 +418,7 @@ export const createSoloGame = mutation({
       currentRoundIndex: 0,
       questionIds,
       roundStartedAt: now,
-      roundDeadline: now + ROUND_DURATION_MS,
+      roundDeadline: deadline,
       participants: [
         {
           guestId: args.guestId,
@@ -419,6 +432,13 @@ export const createSoloGame = mutation({
       roundHistory: [],
       createdAt: now,
     });
+
+    const scheduledJobId = await ctx.scheduler.runAt(
+      deadline + 500,
+      internal.rank.mutations.authoritativeExpireRound,
+      { gameId, expectedRoundIndex: 0 },
+    );
+    await ctx.db.patch(gameId, { scheduledJobId });
 
     return { gameId, code };
   },
@@ -500,8 +520,6 @@ export const joinDuelPrivateRoom = mutation({
     if (game.status !== "waiting") throw new ConvexError("This room is already in progress or completed.");
     if (game.participants.length >= 2) throw new ConvexError("This room is full.");
 
-
-    // Pick non-repeated questions for both players and start game
     const hostGuestId = game.participants[0]?.guestId;
     const questionIds = await pickRandomQuestionIds(
       ctx,
@@ -509,6 +527,7 @@ export const joinDuelPrivateRoom = mutation({
       hostGuestId ? [hostGuestId, args.guestId] : [args.guestId]
     );
     const now = Date.now();
+    const deadline = now + ROUND_DURATION_MS;
 
     const updatedParticipants = [
       ...game.participants,
@@ -522,12 +541,19 @@ export const joinDuelPrivateRoom = mutation({
       },
     ];
 
+    const scheduledJobId = await ctx.scheduler.runAt(
+      deadline + 500,
+      internal.rank.mutations.authoritativeExpireRound,
+      { gameId: game._id, expectedRoundIndex: 0 },
+    );
+
     await ctx.db.patch(game._id, {
       status: "round_active",
       player2Id: args.guestId,
       questionIds,
       roundStartedAt: now,
-      roundDeadline: now + ROUND_DURATION_MS,
+      roundDeadline: deadline,
+      scheduledJobId,
       participants: updatedParticipants,
     });
 
@@ -548,42 +574,45 @@ export const findOrCreatePublicMatch = mutation({
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const guest = await getGuestProfile(ctx, args.guestId);
     const now = Date.now();
+    const cutoff = now - PUBLIC_QUEUE_TTL_MS;
 
-    // Look for waiting public room created in last 3 minutes
-    const openRooms = await ctx.db
+    // 1. Reuse caller's own fresh waiting room (prevents duplicate rooms on concurrent clicks)
+    const ownWaiting = await ctx.db
       .query("rankGames")
-      .withIndex("by_public_status", (q) =>
-        q.eq("isPublic", true).eq("status", "waiting").eq("mode", "duel_public")
-      )
-      .take(50);
+      .withIndex("by_player1_status", (q) => q.eq("player1Id", args.guestId).eq("status", "waiting"))
+      .order("desc")
+      .first();
 
-    // Prevent duplicate queue rooms by same host
-    const existingHostGame = openRooms.find(
-      (r) => r.participants[0]?.guestId === args.guestId && r.roundCount === args.roundCount,
-    );
-    if (existingHostGame) {
-      return { gameId: existingHostGame._id, matched: false };
+    if (
+      ownWaiting &&
+      ownWaiting.mode === "duel_public" &&
+      ownWaiting.roundCount === args.roundCount &&
+      ownWaiting.createdAt > cutoff
+    ) {
+      return { gameId: ownWaiting._id, matched: false };
     }
 
-    for (const room of openRooms) {
-      if (room.createdAt <= now - 3 * 60 * 1000) {
-        // Auto-expire stale waiting rank room after 3 minutes with no rival
-        await ctx.db.patch(room._id, { status: "completed" });
-        continue;
-      }
+    // 2. Scan only fresh waiting public rooms (indexed by createdAt descending)
+    const freshRooms = await ctx.db
+      .query("rankGames")
+      .withIndex("by_public_status_created", (q) =>
+        q.eq("isPublic", true).eq("status", "waiting").eq("mode", "duel_public").gt("createdAt", cutoff)
+      )
+      .order("desc")
+      .take(PUBLIC_MATCHMAKER_SCAN_CAP);
 
+    for (const room of freshRooms) {
       const isHost = room.participants[0]?.guestId === args.guestId;
-      const isRecent = room.createdAt > now - 3 * 60 * 1000;
       const matchesRound = room.roundCount === args.roundCount;
 
-      if (!isHost && isRecent && matchesRound && room.participants.length === 1) {
-        // Match found! Pick non-repeated questions
+      if (!isHost && matchesRound && room.participants.length === 1) {
         const hostGuestId = room.participants[0]?.guestId;
         const questionIds = await pickRandomQuestionIds(
           ctx,
           room.roundCount,
           hostGuestId ? [hostGuestId, args.guestId] : [args.guestId]
         );
+        const deadline = now + ROUND_DURATION_MS;
         const updatedParticipants = [
           ...room.participants,
           {
@@ -596,12 +625,19 @@ export const findOrCreatePublicMatch = mutation({
           },
         ];
 
+        const scheduledJobId = await ctx.scheduler.runAt(
+          deadline + 500,
+          internal.rank.mutations.authoritativeExpireRound,
+          { gameId: room._id, expectedRoundIndex: 0 },
+        );
+
         await ctx.db.patch(room._id, {
           status: "round_active",
           player2Id: args.guestId,
           questionIds,
           roundStartedAt: now,
-          roundDeadline: now + ROUND_DURATION_MS,
+          roundDeadline: deadline,
+          scheduledJobId,
           participants: updatedParticipants,
         });
 
@@ -609,7 +645,7 @@ export const findOrCreatePublicMatch = mutation({
       }
     }
 
-    // No open room found, create waiting lobby
+    // 3. No open room found, create waiting lobby
     const code = await generateUniqueRankRoomCode(ctx);
     const gameId = await ctx.db.insert("rankGames", {
       code,
@@ -741,6 +777,7 @@ export const submitRound = mutation({
     const allSubmitted = finalParticipants.every((p) => p.hasSubmittedCurrentRound);
 
     if (allSubmitted) {
+      await cancelRankScheduledJob(ctx, game.scheduledJobId);
       const { updatedHistory } = resolveRoundToReveal(
         rawQuestion,
         finalParticipants,
@@ -750,6 +787,7 @@ export const submitRound = mutation({
 
       await ctx.db.patch(game._id, {
         status: "round_reveal",
+        scheduledJobId: undefined,
         participants: finalParticipants,
         roundHistory: updatedHistory,
       });
@@ -765,6 +803,68 @@ export const submitRound = mutation({
       roundScore: scoreResult.roundScore,
       allSubmitted,
     };
+  },
+});
+
+async function resolveExpiredRoundCore(
+  ctx: GenericMutationCtx<DataModel>,
+  game: Doc<"rankGames">,
+) {
+  const now = Date.now();
+  const currentQId = game.questionIds[game.currentRoundIndex];
+  const rawQuestion = await ctx.db.get(currentQId);
+  if (!rawQuestion) throw new ConvexError("Question not found");
+
+  const roundSeed = `${game.code}_round${game.currentRoundIndex}_${rawQuestion._id}`;
+  const initialScrambled = seededShuffle(rawQuestion.answers, roundSeed).map((a) => a.answerKey);
+
+  const finalParticipants = game.participants.map((p) => {
+    if (p.hasSubmittedCurrentRound) return p;
+    const unrankedScore = scoreRoundSubmission(initialScrambled, rawQuestion.answers, 0);
+    return {
+      ...p,
+      hasSubmittedCurrentRound: true,
+      submittedOrder: initialScrambled,
+      submittedAt: now,
+      secondsRemainingOnSubmit: 0,
+      roundScores: [...p.roundScores, unrankedScore.roundScore],
+      totalScore: p.totalScore + unrankedScore.roundScore,
+    };
+  });
+
+  const { updatedHistory } = resolveRoundToReveal(
+    rawQuestion,
+    finalParticipants,
+    game.currentRoundIndex,
+    game.roundHistory
+  );
+
+  await cancelRankScheduledJob(ctx, game.scheduledJobId);
+  await ctx.db.patch(game._id, {
+    status: "round_reveal",
+    scheduledJobId: undefined,
+    participants: finalParticipants,
+    roundHistory: updatedHistory,
+  });
+}
+
+/**
+ * Server-authoritative fallback scheduled at each round deadline.
+ */
+export const authoritativeExpireRound = internalMutation({
+  args: {
+    gameId: v.id("rankGames"),
+    expectedRoundIndex: v.number(),
+  },
+  handler: async (ctx, args) => {
+    const game = await ctx.db.get(args.gameId);
+    if (!game || game.status !== "round_active") return;
+    if (game.currentRoundIndex !== args.expectedRoundIndex) return;
+
+    const deadline = game.roundDeadline ?? 0;
+    if (deadline > 0 && Date.now() < deadline - 500) return;
+
+    await resolveExpiredRoundCore(ctx, game);
   },
 });
 
@@ -798,45 +898,7 @@ export const resolveExpiredRound = mutation({
       return { resolved: false, reason: "waiting_for_timer_or_bids" };
     }
 
-    const currentQId = game.questionIds[game.currentRoundIndex];
-    const rawQuestion = await ctx.db.get(currentQId);
-    if (!rawQuestion) throw new ConvexError("Question not found");
-
-    const roundSeed = `${game.code}_round${game.currentRoundIndex}_${rawQuestion._id}`;
-    const initialScrambled = seededShuffle(rawQuestion.answers, roundSeed).map((a) => a.answerKey);
-
-    // Auto-complete any unsubmitted participant
-    const finalParticipants = game.participants.map((p) => {
-      if (p.hasSubmittedCurrentRound) return p;
-      const unrankedScore = scoreRoundSubmission(
-        initialScrambled,
-        rawQuestion.answers,
-        0
-      );
-      return {
-        ...p,
-        hasSubmittedCurrentRound: true,
-        submittedOrder: initialScrambled,
-        submittedAt: now,
-        secondsRemainingOnSubmit: 0,
-        roundScores: [...p.roundScores, unrankedScore.roundScore],
-        totalScore: p.totalScore + unrankedScore.roundScore,
-      };
-    });
-
-    const { updatedHistory } = resolveRoundToReveal(
-      rawQuestion,
-      finalParticipants,
-      game.currentRoundIndex,
-      game.roundHistory
-    );
-
-    await ctx.db.patch(game._id, {
-      status: "round_reveal",
-      participants: finalParticipants,
-      roundHistory: updatedHistory,
-    });
-
+    await resolveExpiredRoundCore(ctx, game);
     return { resolved: true, status: "round_reveal" };
   },
 });
@@ -863,9 +925,12 @@ export const abandonGame = mutation({
       return { status: game.status };
     }
 
+    await cancelRankScheduledJob(ctx, game.scheduledJobId);
+
     if (game.status === "waiting") {
       await ctx.db.patch(game._id, {
         status: "abandoned",
+        scheduledJobId: undefined,
         completedAt: Date.now(),
       });
       return { status: "abandoned" };
@@ -878,6 +943,7 @@ export const abandonGame = mutation({
     await ctx.db.patch(game._id, {
       status: "completed",
       winnerId,
+      scheduledJobId: undefined,
       completedAt: Date.now(),
     });
 
@@ -911,7 +977,6 @@ export const advanceRound = mutation({
     const now = Date.now();
 
     if (isGameOver) {
-      // Determine winner with authoritative cumulative tiebreaker from roundHistory
       let winnerId: Id<"guestUsers"> | undefined = undefined;
       if (game.participants.length > 1) {
         const participantStats = game.participants.map((p) => {
@@ -933,11 +998,9 @@ export const advanceRound = mutation({
           if (b.totalScore !== a.totalScore) {
             return b.totalScore - a.totalScore;
           }
-          // Tiebreaker: total seconds remaining on submit across all rounds
           return b.totalTiebreakTime - a.totalTiebreakTime;
         });
 
-        // Determine if there is a distinct winner
         if (
           participantStats[0].totalScore !== participantStats[1]?.totalScore ||
           participantStats[0].totalTiebreakTime !== participantStats[1]?.totalTiebreakTime
@@ -949,12 +1012,13 @@ export const advanceRound = mutation({
       await ctx.db.patch(game._id, {
         status: "completed",
         winnerId,
+        scheduledJobId: undefined,
         completedAt: now,
       });
 
       return { status: "completed", winnerId };
     } else {
-      // Reset participant submit flags for next round
+      const deadline = now + ROUND_DURATION_MS;
       const resetParticipants = game.participants.map((p) => ({
         ...p,
         hasSubmittedCurrentRound: false,
@@ -963,11 +1027,18 @@ export const advanceRound = mutation({
         secondsRemainingOnSubmit: undefined,
       }));
 
+      const scheduledJobId = await ctx.scheduler.runAt(
+        deadline + 500,
+        internal.rank.mutations.authoritativeExpireRound,
+        { gameId: game._id, expectedRoundIndex: nextRoundIndex },
+      );
+
       await ctx.db.patch(game._id, {
         status: "round_active",
         currentRoundIndex: nextRoundIndex,
         roundStartedAt: now,
-        roundDeadline: now + ROUND_DURATION_MS,
+        roundDeadline: deadline,
+        scheduledJobId,
         participants: resetParticipants,
       });
 
@@ -978,34 +1049,27 @@ export const advanceRound = mutation({
 
 // ── Rematch Invitation System (1v1 Duels) ──────────────────────────
 
-/**
- * Request a rematch after a completed Rank duel.
- * Creates a new private duel room with the same roundCount, links it via
- * `rematchGameId`, and alerts the opponent reactively.
- */
 export const requestRankRematch = mutation({
   args: {
-    completedGameId: v.id('rankGames'),
-    guestId: v.id('guestUsers'),
+    completedGameId: v.id("rankGames"),
+    guestId: v.id("guestUsers"),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const game = await ctx.db.get(args.completedGameId);
-    if (!game) throw new ConvexError('Game not found');
+    if (!game) throw new ConvexError("Game not found");
 
     const isParticipant = game.participants.some((p) => p.guestId === args.guestId);
-    if (!isParticipant) throw new ConvexError('Not a participant in this game');
+    if (!isParticipant) throw new ConvexError("Not a participant in this game");
 
-    // Check if a rematch was already created
-    const existingRematchId = (game as Record<string, unknown>).rematchGameId as Id<'rankGames'> | undefined;
+    const existingRematchId = game.rematchGameId;
     if (existingRematchId) {
       const existingRematch = await ctx.db.get(existingRematchId);
-      if (existingRematch && existingRematch.status === 'waiting') {
+      if (existingRematch && existingRematch.status === "waiting") {
         if (existingRematch.participants[0]?.guestId === args.guestId) {
           return { rematchGameId: existingRematch._id, alreadyExists: true };
         }
-        // Both clicked rematch -> auto-accept
         const guest = await getGuestProfile(ctx, args.guestId);
         const hostGuestId = existingRematch.participants[0]?.guestId;
         const questionIds = await pickRandomQuestionIds(
@@ -1014,6 +1078,7 @@ export const requestRankRematch = mutation({
           hostGuestId ? [hostGuestId, args.guestId] : [args.guestId],
         );
         const now = Date.now();
+        const deadline = now + ROUND_DURATION_MS;
         const updatedParticipants = [
           ...existingRematch.participants,
           {
@@ -1025,28 +1090,34 @@ export const requestRankRematch = mutation({
             hasSubmittedCurrentRound: false,
           },
         ];
+        const scheduledJobId = await ctx.scheduler.runAt(
+          deadline + 500,
+          internal.rank.mutations.authoritativeExpireRound,
+          { gameId: existingRematch._id, expectedRoundIndex: 0 },
+        );
         await ctx.db.patch(existingRematch._id, {
-          status: 'round_active',
+          status: "round_active",
+          player2Id: args.guestId,
           questionIds,
           roundStartedAt: now,
-          roundDeadline: now + ROUND_DURATION_MS,
+          roundDeadline: deadline,
+          scheduledJobId,
           participants: updatedParticipants,
         });
         return { rematchGameId: existingRematch._id, autoAccepted: true };
       }
     }
 
-    // Create new waiting rematch room
     const host = await getGuestProfile(ctx, args.guestId);
     const now = Date.now();
     const code = await generateUniqueRankRoomCode(ctx);
 
-    const newGameId = await ctx.db.insert('rankGames', {
+    const newGameId = await ctx.db.insert("rankGames", {
       code,
-      mode: 'duel_private',
+      mode: "duel_private",
       isPublic: false,
       player1Id: args.guestId,
-      status: 'waiting',
+      status: "waiting",
       roundCount: game.roundCount,
       currentRoundIndex: 0,
       questionIds: [],
@@ -1061,48 +1132,49 @@ export const requestRankRematch = mutation({
         },
       ],
       roundHistory: [],
+      rematchFromGameId: game._id,
+      rematchInviterId: args.guestId,
       createdAt: now,
     });
 
     await ctx.db.patch(game._id, {
       rematchGameId: newGameId,
       rematchInviterId: args.guestId,
-    } as Record<string, unknown>);
-
-    await ctx.db.patch(newGameId, {
-      rematchFromGameId: game._id,
-      rematchInviterId: args.guestId,
-    } as Record<string, unknown>);
+    });
 
     return { rematchGameId: newGameId };
   },
 });
 
-/**
- * Invitee accepts the rematch invite. Starts the game in round 1.
- */
 export const acceptRankRematch = mutation({
   args: {
-    completedGameId: v.id('rankGames'),
-    guestId: v.id('guestUsers'),
+    completedGameId: v.id("rankGames"),
+    guestId: v.id("guestUsers"),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const game = await ctx.db.get(args.completedGameId);
-    if (!game) throw new ConvexError('Game not found');
+    if (!game) throw new ConvexError("Game not found");
 
-    const rematchGameId = (game as Record<string, unknown>).rematchGameId as Id<'rankGames'> | undefined;
-    if (!rematchGameId) throw new ConvexError('No rematch invitation found');
+    if (!game.participants.some((p) => p.guestId === args.guestId)) {
+      throw new ConvexError("Forbidden: Not a participant in this game");
+    }
+
+    const rematchGameId = game.rematchGameId;
+    if (!rematchGameId) throw new ConvexError("No rematch invitation found");
 
     const rematchGame = await ctx.db.get(rematchGameId);
-    if (!rematchGame) throw new ConvexError('Rematch room not found');
+    if (!rematchGame) throw new ConvexError("Rematch room not found");
+    if (rematchGame.participants[0]?.guestId === args.guestId) {
+      throw new ConvexError("Cannot accept your own rematch invitation");
+    }
 
-    if (rematchGame.status === 'round_active') {
+    if (rematchGame.status === "round_active") {
       return { rematchGameId: rematchGame._id };
     }
-    if (rematchGame.status !== 'waiting') {
-      throw new ConvexError('Rematch invitation is no longer active');
+    if (rematchGame.status !== "waiting") {
+      throw new ConvexError("Rematch invitation is no longer active");
     }
 
     const guest = await getGuestProfile(ctx, args.guestId);
@@ -1113,6 +1185,7 @@ export const acceptRankRematch = mutation({
       hostGuestId ? [hostGuestId, args.guestId] : [args.guestId],
     );
     const now = Date.now();
+    const deadline = now + ROUND_DURATION_MS;
     const updatedParticipants = [
       ...rematchGame.participants,
       {
@@ -1125,11 +1198,19 @@ export const acceptRankRematch = mutation({
       },
     ];
 
+    const scheduledJobId = await ctx.scheduler.runAt(
+      deadline + 500,
+      internal.rank.mutations.authoritativeExpireRound,
+      { gameId: rematchGame._id, expectedRoundIndex: 0 },
+    );
+
     await ctx.db.patch(rematchGame._id, {
-      status: 'round_active',
+      status: "round_active",
+      player2Id: args.guestId,
       questionIds,
       roundStartedAt: now,
-      roundDeadline: now + ROUND_DURATION_MS,
+      roundDeadline: deadline,
+      scheduledJobId,
       participants: updatedParticipants,
     });
 
@@ -1137,13 +1218,10 @@ export const acceptRankRematch = mutation({
   },
 });
 
-/**
- * Invitee declines the rematch invite. Cancels the waiting room.
- */
 export const declineRankRematch = mutation({
   args: {
-    completedGameId: v.id('rankGames'),
-    guestId: v.id('guestUsers'),
+    completedGameId: v.id("rankGames"),
+    guestId: v.id("guestUsers"),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
@@ -1151,11 +1229,15 @@ export const declineRankRematch = mutation({
     const game = await ctx.db.get(args.completedGameId);
     if (!game) return { success: false };
 
-    const rematchGameId = (game as Record<string, unknown>).rematchGameId as Id<'rankGames'> | undefined;
+    if (!game.participants.some((p) => p.guestId === args.guestId)) {
+      throw new ConvexError("Forbidden: Not a participant in this game");
+    }
+
+    const rematchGameId = game.rematchGameId;
     if (rematchGameId) {
       const rematchGame = await ctx.db.get(rematchGameId);
-      if (rematchGame && rematchGame.status === 'waiting') {
-        await ctx.db.patch(rematchGameId, { status: 'abandoned' });
+      if (rematchGame && rematchGame.status === "waiting") {
+        await ctx.db.patch(rematchGameId, { status: "abandoned" });
       }
     }
     return { success: true };

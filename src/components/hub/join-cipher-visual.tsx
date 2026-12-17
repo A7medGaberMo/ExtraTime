@@ -5,7 +5,6 @@ import {
   Key,
   Crosshair,
   Ranking,
-  Lightning,
   Vault,
   CircleNotch,
   X,
@@ -113,13 +112,6 @@ export function JoinCipherVisual({
         ) : matchedGame === 'snipe' ? (
           <AppIcon
             icon={Crosshair}
-            size={26}
-            weight="fill"
-            className="text-[var(--hub-accent)] drop-shadow-[0_0_8px_var(--hub-accent)]"
-          />
-        ) : matchedGame === 'draft' ? (
-          <AppIcon
-            icon={Lightning}
             size={26}
             weight="fill"
             className="text-[var(--hub-accent)] drop-shadow-[0_0_8px_var(--hub-accent)]"

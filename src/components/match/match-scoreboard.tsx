@@ -2,6 +2,8 @@
 
 import { Trophy, CircleNotch } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
+import { useI18n } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 
 export interface MatchScoreboardProps {
   hostName: string;
@@ -10,17 +12,7 @@ export interface MatchScoreboardProps {
   minute: number | null;
   isSimulating?: boolean;
   shootoutScore?: { host: number; guest: number } | null;
-}
-
-const MINUTE_LABEL: Record<string, string> = {
-  '0': 'KICK OFF',
-  '45': 'HT',
-  '90': 'FT',
-};
-
-function minuteLabel(minute: number | null): string {
-  if (minute === null) return '–';
-  return MINUTE_LABEL[String(minute)] ?? `${minute}'`;
+  viewerIsHost?: boolean;
 }
 
 export function MatchScoreboard({
@@ -30,7 +22,10 @@ export function MatchScoreboard({
   minute,
   isSimulating = false,
   shootoutScore,
+  viewerIsHost = true,
 }: MatchScoreboardProps) {
+  const { t } = useI18n();
+
   const winner =
     score.host !== score.guest
       ? score.host > score.guest
@@ -42,70 +37,111 @@ export function MatchScoreboard({
           : 'guest'
         : null;
 
+  const minuteLabel = (m: number | null): string => {
+    if (m === null) return '–';
+    if (m === 0) return t('results.scoreboard.kickoff');
+    if (m === 45) return t('results.scoreboard.halfTime');
+    if (m === 90) return t('results.scoreboard.fullTime');
+    return `${m}'`;
+  };
+
+  // Viewer-relative color mapping: YOU = game-accent (gold), RIVAL = danger (rose)
+  const hostIsYou = viewerIsHost;
+  const hostColorClass = hostIsYou ? 'text-game-accent' : 'text-rose-400';
+  const guestColorClass = !hostIsYou ? 'text-game-accent' : 'text-rose-400';
+  const hostBadgeClass = hostIsYou
+    ? 'border-game-accent/40 bg-game-accent/12 text-game-accent'
+    : 'border-rose-500/40 bg-rose-500/12 text-rose-400';
+  const guestBadgeClass = !hostIsYou
+    ? 'border-game-accent/40 bg-game-accent/12 text-game-accent'
+    : 'border-rose-500/40 bg-rose-500/12 text-rose-400';
+
   return (
-    <div className="bg-canvas/85 relative overflow-hidden rounded-2xl border border-white/10 p-4 shadow-2xl backdrop-blur-xl sm:p-5 select-none">
-      <div className="bg-game-accent/8 pointer-events-none absolute inset-x-0 -top-16 h-32 blur-3xl" />
+    <div className="arena-surface-elevated relative overflow-hidden rounded-2xl p-3.5 sm:p-5 select-none">
+      <div
+        className="bg-game-accent/10 pointer-events-none absolute inset-x-0 -top-16 h-32 blur-3xl"
+        aria-hidden="true"
+      />
 
       <div className="relative flex items-center justify-between gap-3">
         {/* HOST */}
-        <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-1">
           <span
-            className={`truncate text-[10px] font-black tracking-widest uppercase sm:text-xs font-display ${
-              winner === 'host' ? 'text-game-accent' : 'text-muted'
-            }`}
+            className={cn(
+              'truncate max-w-full text-[11px] font-black tracking-wider uppercase sm:text-xs font-display',
+              hostIsYou ? 'text-game-accent' : 'text-[#C5CAD6]',
+            )}
           >
             {hostName}
           </span>
           <span
-            className={`font-stats text-3xl leading-none sm:text-4xl font-black ${
-              winner === 'host' ? 'text-game-accent' : 'text-white/90'
-            }`}
+            className={cn(
+              'font-stats text-3xl leading-none sm:text-4xl font-black tabular-nums',
+              winner === 'host' ? hostColorClass : 'text-white/95',
+            )}
           >
             {score.host}
           </span>
           {winner === 'host' && !isSimulating && (
-            <span className="border-game-accent/30 bg-game-accent/10 text-game-accent flex items-center gap-1 rounded-full border px-2 py-0.5 text-[8px] font-black tracking-widest uppercase">
-              <AppIcon icon={Trophy} size={10} weight="fill" /> WINNER
+            <span
+              className={cn(
+                'flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[9px] font-black tracking-widest uppercase font-stats',
+                hostBadgeClass,
+              )}
+            >
+              <AppIcon icon={Trophy} size={10} weight="fill" />
+              <span>{t('results.scoreboard.winner')}</span>
             </span>
           )}
         </div>
 
-        {/* CENTER: minute + separator */}
-        <div className="flex shrink-0 flex-col items-center gap-1.5">
+        {/* CENTER: minute + status */}
+        <div className="flex shrink-0 flex-col items-center gap-1">
           <span
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[9px] font-black tracking-widest uppercase font-stats sm:text-[10px] ${
+            className={cn(
+              'flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-black tracking-widest uppercase font-stats tabular-nums',
               isSimulating
-                ? 'border-game-accent/40 bg-game-accent/10 text-game-accent'
-                : 'text-muted border-white/10 bg-surface'
-            }`}
+                ? 'border-game-accent/45 bg-game-accent/12 text-game-accent'
+                : 'text-[#C5CAD6] border-white/12 bg-[#07090F]/80',
+            )}
           >
-            {isSimulating && <AppIcon icon={CircleNotch} size={12} weight="bold" className="animate-spin text-game-accent" />}
-            {minuteLabel(minute)}
+            {isSimulating && (
+              <AppIcon icon={CircleNotch} size={12} weight="bold" className="animate-spin text-game-accent" />
+            )}
+            <span>{minuteLabel(minute)}</span>
           </span>
-          <span className="text-muted/50 text-[9px] font-black tracking-widest uppercase">
-            Full Time
+          <span className="text-[#9AA0AE] text-[10px] font-bold tracking-widest uppercase font-stats">
+            {isSimulating ? t('results.scoreboard.live') : t('results.scoreboard.matchOver')}
           </span>
         </div>
 
         {/* GUEST */}
-        <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-1">
           <span
-            className={`truncate text-[10px] font-black tracking-widest uppercase sm:text-xs font-display ${
-              winner === 'guest' ? 'text-danger' : 'text-muted'
-            }`}
+            className={cn(
+              'truncate max-w-full text-[11px] font-black tracking-wider uppercase sm:text-xs font-display',
+              !hostIsYou ? 'text-game-accent' : 'text-[#C5CAD6]',
+            )}
           >
             {guestName}
           </span>
           <span
-            className={`font-stats text-3xl leading-none sm:text-4xl font-black ${
-              winner === 'guest' ? 'text-danger' : 'text-white/90'
-            }`}
+            className={cn(
+              'font-stats text-3xl leading-none sm:text-4xl font-black tabular-nums',
+              winner === 'guest' ? guestColorClass : 'text-white/95',
+            )}
           >
             {score.guest}
           </span>
           {winner === 'guest' && !isSimulating && (
-            <span className="flex items-center gap-1 rounded-full border border-danger/30 bg-danger/10 px-2 py-0.5 text-[8px] font-black tracking-widest text-danger uppercase">
-              <AppIcon icon={Trophy} size={10} weight="fill" /> WINNER
+            <span
+              className={cn(
+                'flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[9px] font-black tracking-widest uppercase font-stats',
+                guestBadgeClass,
+              )}
+            >
+              <AppIcon icon={Trophy} size={10} weight="fill" />
+              <span>{t('results.scoreboard.winner')}</span>
             </span>
           )}
         </div>
@@ -113,8 +149,13 @@ export function MatchScoreboard({
 
       {shootoutScore && (
         <div className="relative mt-2.5 flex justify-center">
-          <span className="rounded-full border border-warning/25 bg-warning/10 px-3 py-0.5 text-[8px] font-black tracking-widest text-warning uppercase font-stats">
-            Penalties {shootoutScore.host} - {shootoutScore.guest}
+          <span className="rounded-full border border-warning/30 bg-warning/10 px-3 py-0.5 text-[10px] font-black tracking-widest text-warning uppercase font-stats tabular-nums">
+            <bdi dir="ltr">
+              {t('results.scoreboard.penalties', {
+                host: shootoutScore.host,
+                guest: shootoutScore.guest,
+              })}
+            </bdi>
           </span>
         </div>
       )}

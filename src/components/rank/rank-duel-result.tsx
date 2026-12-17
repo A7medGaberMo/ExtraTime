@@ -299,7 +299,7 @@ export function RankDuelResult({
 
       {/* Action Buttons */}
       <div className="space-y-2 pt-1">
-        {isDuel ? (
+        {isDuel && onRequestRematch ? (
           <Button
             variant={rematchState?.status === 'declined' ? 'danger' : 'gold'}
             size="lg"
@@ -366,7 +366,7 @@ export function RankDuelResult({
             <span>{lang === 'ar' ? 'صالة بَنِّك 90s' : 'Bank It Sprint'}</span>
           </Link>
           <Link
-            href="/create-room"
+            href="/snipe"
             className="btn-haptic flex items-center gap-1.5 px-3 py-1 rounded-full border border-game-accent/30 bg-game-accent/10 text-game-accent hover:border-game-accent/50 text-[11px] font-semibold transition-all shadow-sm"
           >
             <AppIcon icon={Cards} size={13} weight="bold" />

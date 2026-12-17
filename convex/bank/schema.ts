@@ -49,7 +49,7 @@ export const bankParticipantValidator = v.object({
 
 export const bankActionValidator = v.object({
   type: v.union(v.literal('correct'), v.literal('wrong'), v.literal('bank'), v.literal('pass')),
-  questionId: v.id('bankQuestions'),
+  questionId: v.optional(v.id('bankQuestions')),
   selectedOptionId: v.optional(v.string()),
   correctOptionId: v.string(),
   pointsEarned: v.number(),
@@ -98,9 +98,15 @@ export const bankGamesTable = defineTable({
   createdAt: v.number(),
   completedAt: v.optional(v.number()),
   rematchGameId: v.optional(v.id('bankGames')),
+  rematchFromGameId: v.optional(v.id('bankGames')),
+  rematchInviterId: v.optional(v.id('guestUsers')),
+  scheduledJobId: v.optional(v.id('_scheduled_functions')),
 })
   .index('by_code', ['code'])
   .index('by_status', ['status'])
   .index('by_player1', ['player1Id'])
   .index('by_player2', ['player2Id'])
-  .index('by_public_waiting', ['mode', 'status']);
+  .index('by_player1_status', ['player1Id', 'status'])
+  .index('by_player2_status', ['player2Id', 'status'])
+  .index('by_public_waiting', ['mode', 'status'])
+  .index('by_public_waiting_created', ['mode', 'status', 'createdAt']);

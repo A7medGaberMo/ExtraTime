@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Join Snipe Match | ExtraTime',
-    description: 'Enter your match code and compete in real-time football draft duels.',
+    description: 'Enter your match code and join a Snipe, Rank, or Bank It match.',
     images: ['/ExtraTimeLogo.png'],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Join Snipe Match | ExtraTime',
-    description: 'Enter your match code and compete in real-time football draft duels.',
+    description: 'Enter your match code and join a Snipe, Rank, or Bank It match.',
     images: ['/ExtraTimeLogo.png'],
   },
 };

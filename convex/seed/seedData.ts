@@ -1,10 +1,10 @@
-import { mutation } from '../_generated/server';
+import { internalMutation } from '../_generated/server';
 import { Id } from '../_generated/dataModel';
 import { v } from 'convex/values';
 import { tierValidator, LEAGUE_COUNTRY, getDefaultRatingForTier, type Tier } from '../lib/constants';
 
 /**
- * Seeder mutations for populating clubs, nations, players, and stats into Convex.
+ * Internal seeder mutations for populating clubs, nations, players, and stats into Convex.
  */
 
 function inferCountry(league: string, playerNation: string): string {
@@ -46,16 +46,15 @@ const playerArg = v.object({
 });
 
 /**
- * Clear a table in batches.
+ * Clear an allowlisted static seed table in batches (internal admin CLI only).
  */
-export const clearTableBatch = mutation({
+export const clearTableBatch = internalMutation({
   args: {
-    tableName: v.string(),
+    tableName: v.union(v.literal('players'), v.literal('clubs'), v.literal('nations')),
     batchSize: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
-    const limit = args.batchSize || 300;
-    // @ts-expect-error dynamic tableName query
+    const limit = Math.min(args.batchSize || 300, 500);
     const docs = await ctx.db.query(args.tableName).take(limit);
     for (const doc of docs) {
       await ctx.db.delete(doc._id);
@@ -68,9 +67,9 @@ export const clearTableBatch = mutation({
 });
 
 /**
- * Seed clubs batch.
+ * Seed clubs batch (internal admin CLI only).
  */
-export const seedClubsBatch = mutation({
+export const seedClubsBatch = internalMutation({
   args: {
     clubs: v.array(clubItemArg),
   },
@@ -94,9 +93,9 @@ export const seedClubsBatch = mutation({
 });
 
 /**
- * Seed nations batch.
+ * Seed nations batch (internal admin CLI only).
  */
-export const seedNationsBatch = mutation({
+export const seedNationsBatch = internalMutation({
   args: {
     nations: v.array(nationItemArg),
   },
@@ -105,7 +104,7 @@ export const seedNationsBatch = mutation({
     for (const n of args.nations) {
       const existing = await ctx.db
         .query('nations')
-        .filter((q) => q.eq(q.field('name'), n.name))
+        .withIndex('by_name', (q) => q.eq('name', n.name))
         .first();
 
       if (existing) {
@@ -122,7 +121,7 @@ export const seedNationsBatch = mutation({
 /**
  * upsertPlayersBatch — accurately inserts or patches players linked to club & nation.
  */
-export const upsertPlayersBatch = mutation({
+export const upsertPlayersBatch = internalMutation({
   args: {
     players: v.array(playerArg),
   },

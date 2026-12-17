@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation } from 'convex/react';
 import { api } from '../../../../convex/_generated/api';
@@ -55,13 +55,18 @@ export default function BankArenaPage() {
     }
   }, [guestId, ensureGuestId]);
 
-  // Queries
-  const game = useQuery(api.bank.queries.getGame, { gameId });
+  // Single unified reactive query (includes sanitized currentQuestion — cuts active subscriptions in half)
+  const game = useQuery(
+    api.bank.queries.getGame,
+    guestId && sessionToken
+      ? { gameId, guestId, sessionToken }
+      : 'skip'
+  );
 
   const rematchState = useQuery(
     api.bank.queries.getRematchState,
-    guestId && game?.mode === 'duel_private' && game?.status === 'completed'
-      ? { gameId, guestId }
+    guestId && sessionToken && game?.mode !== 'solo' && game?.status === 'completed'
+      ? { gameId, guestId, sessionToken }
       : 'skip'
   );
 
@@ -70,10 +75,7 @@ export default function BankArenaPage() {
       router.push(`/bank/${rematchState.rematchGameId}`);
     }
   }, [rematchState?.status, rematchState?.rematchGameId, router]);
-  const currentQuestion = useQuery(api.bank.queries.getCurrentQuestion, {
-    gameId,
-    guestId: guestId ?? undefined,
-  });
+  const currentQuestion = game?.currentQuestion ?? null;
 
   // Mutations
   const submitAnswer = useMutation(api.bank.mutations.submitAnswer);
@@ -108,8 +110,9 @@ export default function BankArenaPage() {
     setRevealedCorrectId(null);
   }
 
-  // Heartbeat integration
-  const isMatchActive = game?.status === 'in_progress' || game?.status === 'sudden_death';
+  // Heartbeat integration (duel modes only — zero unnecessary Solo writes/invalidations)
+  const isMatchActive =
+    (game?.status === 'in_progress' || game?.status === 'sudden_death') && game?.mode !== 'solo';
   useBankHeartbeat(gameId, guestId, sessionToken, isMatchActive);
 
   // Sound toggle
@@ -218,21 +221,27 @@ export default function BankArenaPage() {
     }
   };
 
-  // Timer Expiration handler (fired when countdown reaches 0)
-  const handleCountdownExpire = async () => {
-    if (!game || !guestId || game.status !== 'in_progress') return;
+  const gameRef = useRef(game);
+  useEffect(() => {
+    gameRef.current = game;
+  }, [game]);
+
+  // Memoized timer expiration handler so CircularTimer does not recreate its 100ms interval every render
+  const handleCountdownExpire = useCallback(async () => {
+    const g = gameRef.current;
+    if (!g || !guestId || g.status !== 'in_progress') return;
     try {
       await handleTimeExpiry({
         gameId,
         guestId,
         sessionToken: sessionToken ?? undefined,
-        expectedRound: game.currentRound,
-        expectedTurnPlayerIndex: game.activeTurnPlayerIndex,
+        expectedRound: g.currentRound,
+        expectedTurnPlayerIndex: g.activeTurnPlayerIndex,
       });
     } catch {
       // fallback handled by authoritative server scheduler
     }
-  };
+  }, [gameId, guestId, sessionToken, handleTimeExpiry]);
 
   // Claim Abandonment Victory
   const handleClaimVictory = async () => {
@@ -316,21 +325,22 @@ export default function BankArenaPage() {
     }
   };
 
-  // Sudden Death 15s Timer Expiry
-  const handleSuddenDeathExpire = async () => {
-    if (!game || !guestId || game.status !== 'sudden_death') return;
+  // Sudden Death 15s Timer Expiry (memoized so CircularTimer does not reset interval every render)
+  const handleSuddenDeathExpire = useCallback(async () => {
+    const g = gameRef.current;
+    if (!g || !guestId || g.status !== 'sudden_death') return;
     try {
       await handleSuddenDeathTimeExpiry({
         gameId,
         guestId,
         sessionToken: sessionToken ?? undefined,
-        expectedPairIndex: game.suddenDeathState?.pairIndex ?? 1,
-        expectedTurnPlayerIndex: game.activeTurnPlayerIndex,
+        expectedPairIndex: g.suddenDeathState?.pairIndex ?? 1,
+        expectedTurnPlayerIndex: g.activeTurnPlayerIndex,
       });
     } catch {
       // Server authoritative scheduler provides fallback
     }
-  };
+  }, [gameId, guestId, sessionToken, handleSuddenDeathTimeExpiry]);
 
   // Unified Rematch action (creates linked rematch room or joins pending challenge)
   const handleRematch = async () => {
@@ -398,7 +408,7 @@ export default function BankArenaPage() {
   };
 
   // Loading Screen
-  if (game === undefined) {
+  if (!guestId || !sessionToken || game === undefined) {
     return (
       <div className="min-h-screen bg-canvas relative flex flex-col items-center justify-center p-4 selection:bg-game-accent/20 overflow-hidden animate-fade-in">
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-game-accent/15 blur-[100px]" />
@@ -826,7 +836,7 @@ export default function BankArenaPage() {
         isOpen={game.status === 'sudden_death'}
         pairIndex={game.suddenDeathState?.pairIndex ?? 1}
         deadline={game.suddenDeathDeadline}
-        question={displayedQuestion}
+        question={currentQuestion}
         isMyTurn={isSuddenDeathTurn}
         isSubmitting={isSubmittingSD}
         onSelectOption={handleSuddenDeathSelect}

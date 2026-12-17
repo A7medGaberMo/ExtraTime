@@ -4,6 +4,7 @@ import { Id, DataModel, Doc } from '../_generated/dataModel';
 import { GenericMutationCtx } from 'convex/server';
 import { internal } from '../_generated/api';
 import { verifyGuestSession } from '../lib/auth';
+import { PUBLIC_MATCHMAKER_SCAN_CAP, PUBLIC_QUEUE_TTL_MS } from '../lib/queue';
 import {
   calculateLadderPoints,
   allocateStratifiedQuestions,
@@ -14,6 +15,18 @@ import {
 } from './engine';
 
 const FALLBACK_GUEST_NAME = 'Guest Challenger';
+
+async function cancelBankScheduledJob(
+  ctx: GenericMutationCtx<DataModel>,
+  jobId?: Id<'_scheduled_functions'>,
+) {
+  if (!jobId) return;
+  try {
+    await ctx.scheduler.cancel(jobId);
+  } catch {
+    // already executed or canceled
+  }
+}
 
 async function getGuestProfile(ctx: GenericMutationCtx<DataModel>, guestId: Id<'guestUsers'>) {
   const guest = await ctx.db.get(guestId);
@@ -36,12 +49,23 @@ async function generateUniqueBankRoomCode(ctx: GenericMutationCtx<DataModel>): P
 }
 
 async function pickGoldenQuestions(ctx: GenericMutationCtx<DataModel>): Promise<Id<'bankQuestions'>[]> {
-  const candidates = await ctx.db
+  const r = Math.random();
+  let candidates = await ctx.db
     .query('bankQuestions')
-    .withIndex('by_difficulty_type', (q) =>
-      q.eq('isActive', true).eq('difficulty', 'hard').eq('type', 'mcq')
+    .withIndex('by_difficulty_type_random', (q) =>
+      q.eq('isActive', true).eq('difficulty', 'hard').eq('type', 'mcq').gte('randomKey', r)
     )
-    .take(20);
+    .take(12);
+
+  if (candidates.length < 2) {
+    const wrap = await ctx.db
+      .query('bankQuestions')
+      .withIndex('by_difficulty_type_random', (q) =>
+        q.eq('isActive', true).eq('difficulty', 'hard').eq('type', 'mcq').lt('randomKey', r)
+      )
+      .take(12 - candidates.length);
+    candidates = [...candidates, ...wrap];
+  }
 
   if (candidates.length >= 2) {
     const idx1 = Math.floor(Math.random() * candidates.length);
@@ -75,6 +99,8 @@ async function finalizeRun(
   game: Doc<'bankGames'>,
   opts: { isTimeout?: boolean; is12thQuestion?: boolean }
 ) {
+  await cancelBankScheduledJob(ctx, game.scheduledJobId);
+
   const now = Date.now();
   const startedAt = game.runStartedAt ?? now;
   const elapsedMs = opts.isTimeout
@@ -106,6 +132,7 @@ async function finalizeRun(
       completedAt: now,
       currentStreak,
       unbankedPoints,
+      scheduledJobId: undefined,
       participants,
     });
 
@@ -144,11 +171,20 @@ async function finalizeRun(
   const isRound2Turn1 = game.currentRound === 2 && game.activeTurnPlayerIndex === 0;
 
   if (isRound1Turn0) {
-    // P1 finished R1. Transition to P2 (Round 1, Turn 1)
     const nextTurnPlayerIndex = 1;
     const nextQuestions = game.duelQuestionRuns?.[1] ?? game.turnQuestionIds;
     const runStartedAt = now;
     const runDeadline = now + RUN_DURATION_MS;
+
+    const scheduledJobId = await ctx.scheduler.runAt(
+      runDeadline,
+      internal.bank.mutations.authoritativeExpireRun,
+      {
+        gameId: game._id,
+        expectedRound: 1,
+        expectedTurnPlayerIndex: nextTurnPlayerIndex,
+      }
+    );
 
     await ctx.db.patch(game._id, {
       activeTurnPlayerIndex: nextTurnPlayerIndex,
@@ -158,33 +194,31 @@ async function finalizeRun(
       unbankedPoints: 0,
       runStartedAt,
       runDeadline,
+      scheduledJobId,
       participants,
     });
-
-    await ctx.scheduler.runAt(
-      runDeadline,
-      internal.bank.mutations.authoritativeExpireRun,
-      {
-        gameId: game._id,
-        expectedRound: 1,
-        expectedTurnPlayerIndex: nextTurnPlayerIndex,
-      }
-    );
     return { nextTurn: true };
   }
 
   if (isRound1Turn1) {
-    // P2 finished R1. Round 1 is complete!
-    // Lock round 1 scores
     participants[0].roundScores = [participants[0].totalBankedScore];
     participants[1].roundScores = [participants[1].totalBankedScore];
 
-    // Transition to Round 2! P2 runs first in Round 2.
     const nextRound = 2;
-    const nextTurnPlayerIndex = 1; // P2 goes first
+    const nextTurnPlayerIndex = 1;
     const nextQuestions = game.duelQuestionRuns?.[2] ?? game.turnQuestionIds;
     const runStartedAt = now;
     const runDeadline = now + RUN_DURATION_MS;
+
+    const scheduledJobId = await ctx.scheduler.runAt(
+      runDeadline,
+      internal.bank.mutations.authoritativeExpireRun,
+      {
+        gameId: game._id,
+        expectedRound: nextRound,
+        expectedTurnPlayerIndex: nextTurnPlayerIndex,
+      }
+    );
 
     await ctx.db.patch(game._id, {
       currentRound: nextRound,
@@ -195,27 +229,27 @@ async function finalizeRun(
       unbankedPoints: 0,
       runStartedAt,
       runDeadline,
+      scheduledJobId,
       participants,
     });
-
-    await ctx.scheduler.runAt(
-      runDeadline,
-      internal.bank.mutations.authoritativeExpireRun,
-      {
-        gameId: game._id,
-        expectedRound: nextRound,
-        expectedTurnPlayerIndex: nextTurnPlayerIndex,
-      }
-    );
     return { nextRound: true };
   }
 
   if (isRound2Turn0) {
-    // P2 finished R2 Turn 1. Transition to P1 for the final regulation run!
-    const nextTurnPlayerIndex = 0; // P1
+    const nextTurnPlayerIndex = 0;
     const nextQuestions = game.duelQuestionRuns?.[3] ?? game.turnQuestionIds;
     const runStartedAt = now;
     const runDeadline = now + RUN_DURATION_MS;
+
+    const scheduledJobId = await ctx.scheduler.runAt(
+      runDeadline,
+      internal.bank.mutations.authoritativeExpireRun,
+      {
+        gameId: game._id,
+        expectedRound: 2,
+        expectedTurnPlayerIndex: nextTurnPlayerIndex,
+      }
+    );
 
     await ctx.db.patch(game._id, {
       activeTurnPlayerIndex: nextTurnPlayerIndex,
@@ -225,23 +259,13 @@ async function finalizeRun(
       unbankedPoints: 0,
       runStartedAt,
       runDeadline,
+      scheduledJobId,
       participants,
     });
-
-    await ctx.scheduler.runAt(
-      runDeadline,
-      internal.bank.mutations.authoritativeExpireRun,
-      {
-        gameId: game._id,
-        expectedRound: 2,
-        expectedTurnPlayerIndex: nextTurnPlayerIndex,
-      }
-    );
     return { nextTurn: true };
   }
 
   if (isRound2Turn1) {
-    // P1 finished R2 Turn 2! Both rounds completed!
     const r1ScoreP0 = participants[0].roundScores[0] ?? 0;
     const r1ScoreP1 = participants[1].roundScores[0] ?? 0;
     participants[0].roundScores = [r1ScoreP0, participants[0].totalBankedScore - r1ScoreP0];
@@ -255,6 +279,7 @@ async function finalizeRun(
         status: 'completed',
         winnerId: participants[0].guestId,
         completedAt: now,
+        scheduledJobId: undefined,
         participants,
         currentStreak: 0,
         unbankedPoints: 0,
@@ -267,6 +292,7 @@ async function finalizeRun(
         status: 'completed',
         winnerId: participants[1].guestId,
         completedAt: now,
+        scheduledJobId: undefined,
         participants,
         currentStreak: 0,
         unbankedPoints: 0,
@@ -274,9 +300,18 @@ async function finalizeRun(
       return { winner: participants[1].guestId };
     }
 
-    // TIE! Launch Sudden Death Shootout ("سؤال الحسم")
     const goldenQuestions = await pickGoldenQuestions(ctx);
     const sdDeadline = now + SUDDEN_DEATH_DURATION_MS;
+
+    const scheduledJobId = await ctx.scheduler.runAt(
+      sdDeadline,
+      internal.bank.mutations.authoritativeExpireSuddenDeath,
+      {
+        gameId: game._id,
+        expectedPairIndex: 1,
+        expectedTurnPlayerIndex: 0,
+      }
+    );
 
     await ctx.db.patch(game._id, {
       status: 'sudden_death',
@@ -286,20 +321,11 @@ async function finalizeRun(
         questionIds: goldenQuestions,
       },
       activeTurnPlayerIndex: 0,
+      scheduledJobId,
       participants,
       currentStreak: 0,
       unbankedPoints: 0,
     });
-
-    await ctx.scheduler.runAt(
-      sdDeadline,
-      internal.bank.mutations.authoritativeExpireSuddenDeath,
-      {
-        gameId: game._id,
-        expectedPairIndex: 1,
-        expectedTurnPlayerIndex: 0,
-      }
-    );
     return { suddenDeath: true };
   }
 
@@ -356,7 +382,7 @@ export const createSoloGame = mutation({
       createdAt: now,
     });
 
-    await ctx.scheduler.runAt(
+    const scheduledJobId = await ctx.scheduler.runAt(
       runDeadline,
       internal.bank.mutations.authoritativeExpireRun,
       {
@@ -365,6 +391,7 @@ export const createSoloGame = mutation({
         expectedTurnPlayerIndex: 0,
       }
     );
+    await ctx.db.patch(gameId, { scheduledJobId });
 
     return { gameId, code };
   },
@@ -448,7 +475,7 @@ export const joinDuelPrivateRoom = mutation({
     const runDeadline = now + RUN_DURATION_MS;
 
     const updatedParticipants = [
-      ...game.participants,
+      ...game.participants.map((p, idx) => (idx === 0 ? { ...p, lastPingAt: now } : p)),
       {
         guestId: args.guestId,
         name: guest.nickname,
@@ -463,6 +490,16 @@ export const joinDuelPrivateRoom = mutation({
       },
     ];
 
+    const scheduledJobId = await ctx.scheduler.runAt(
+      runDeadline,
+      internal.bank.mutations.authoritativeExpireRun,
+      {
+        gameId: game._id,
+        expectedRound: 1,
+        expectedTurnPlayerIndex: 0,
+      }
+    );
+
     await ctx.db.patch(game._id, {
       player2Id: args.guestId,
       status: 'in_progress',
@@ -473,18 +510,9 @@ export const joinDuelPrivateRoom = mutation({
       unbankedPoints: 0,
       runStartedAt: now,
       runDeadline,
+      scheduledJobId,
       participants: updatedParticipants,
     });
-
-    await ctx.scheduler.runAt(
-      runDeadline,
-      internal.bank.mutations.authoritativeExpireRun,
-      {
-        gameId: game._id,
-        expectedRound: 1,
-        expectedTurnPlayerIndex: 0,
-      }
-    );
 
     return { gameId: game._id };
   },
@@ -502,24 +530,33 @@ export const findOrCreatePublicMatch = mutation({
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const guest = await getGuestProfile(ctx, args.guestId);
     const now = Date.now();
+    const cutoff = now - PUBLIC_QUEUE_TTL_MS;
 
-    // Look for open public room created within the last 3 minutes
+    // 1. Deduplicate concurrent clicks: return caller's existing fresh waiting room
+    const ownWaiting = await ctx.db
+      .query('bankGames')
+      .withIndex('by_player1_status', (q) => q.eq('player1Id', args.guestId).eq('status', 'waiting'))
+      .order('desc')
+      .first();
+
+    if (ownWaiting && ownWaiting.mode === 'duel_public' && ownWaiting.createdAt > cutoff) {
+      return { gameId: ownWaiting._id, matched: false };
+    }
+
+    // 2. Look only at fresh public waiting rooms (indexed by createdAt desc — prevents stale-room deadlock)
     const openRooms = await ctx.db
       .query('bankGames')
-      .withIndex('by_public_waiting', (q) =>
-        q.eq('mode', 'duel_public').eq('status', 'waiting')
+      .withIndex('by_public_waiting_created', (q) =>
+        q.eq('mode', 'duel_public').eq('status', 'waiting').gt('createdAt', cutoff)
       )
-      .take(20);
+      .order('desc')
+      .take(PUBLIC_MATCHMAKER_SCAN_CAP);
 
     const available = openRooms.find(
-      (r) =>
-        r.createdAt > now - 180_000 &&
-        r.participants.length === 1 &&
-        r.participants[0].guestId !== args.guestId
+      (r) => r.participants.length === 1 && r.participants[0].guestId !== args.guestId
     );
 
     if (available) {
-      // Join existing waiting room
       const { runs } = await allocateStratifiedQuestions(
         ctx,
         [available.player1Id, args.guestId],
@@ -528,7 +565,7 @@ export const findOrCreatePublicMatch = mutation({
       const runDeadline = now + RUN_DURATION_MS;
 
       const updatedParticipants = [
-        ...available.participants,
+        ...available.participants.map((p, idx) => (idx === 0 ? { ...p, lastPingAt: now } : p)),
         {
           guestId: args.guestId,
           name: guest.nickname,
@@ -543,6 +580,16 @@ export const findOrCreatePublicMatch = mutation({
         },
       ];
 
+      const scheduledJobId = await ctx.scheduler.runAt(
+        runDeadline,
+        internal.bank.mutations.authoritativeExpireRun,
+        {
+          gameId: available._id,
+          expectedRound: 1,
+          expectedTurnPlayerIndex: 0,
+        }
+      );
+
       await ctx.db.patch(available._id, {
         player2Id: args.guestId,
         status: 'in_progress',
@@ -553,18 +600,9 @@ export const findOrCreatePublicMatch = mutation({
         unbankedPoints: 0,
         runStartedAt: now,
         runDeadline,
+        scheduledJobId,
         participants: updatedParticipants,
       });
-
-      await ctx.scheduler.runAt(
-        runDeadline,
-        internal.bank.mutations.authoritativeExpireRun,
-        {
-          gameId: available._id,
-          expectedRound: 1,
-          expectedTurnPlayerIndex: 0,
-        }
-      );
 
       return { gameId: available._id, matched: true };
     }
@@ -729,10 +767,16 @@ export const submitAnswer = mutation({
 
       if (is12thQuestion) {
         await ctx.db.patch(game._id, {
+          currentStreak: 0,
+          unbankedPoints: 0,
           lastAction,
           participants,
         });
-        await finalizeRun(ctx, { ...game, participants }, { is12thQuestion: true });
+        await finalizeRun(
+          ctx,
+          { ...game, currentStreak: 0, unbankedPoints: 0, participants },
+          { is12thQuestion: true }
+        );
         return { correct: false, finished: true, correctOptionId: question.correctId };
       }
 
@@ -813,7 +857,11 @@ export const bankPoints = mutation({
     });
 
     if (game.currentQuestionIndex >= 12) {
-      await finalizeRun(ctx, { ...game, participants }, { is12thQuestion: true });
+      await finalizeRun(
+        ctx,
+        { ...game, currentStreak: 0, unbankedPoints: 0, participants },
+        { is12thQuestion: true }
+      );
       return { banked: pointsToBank, newTotal: p.totalBankedScore, completed: true };
     }
 
@@ -861,8 +909,16 @@ export const passQuestion = mutation({
     };
 
     if (is12thQuestion) {
-      await ctx.db.patch(game._id, { lastAction });
-      await finalizeRun(ctx, game, { is12thQuestion: true });
+      await ctx.db.patch(game._id, {
+        currentStreak: 0,
+        unbankedPoints: 0,
+        lastAction,
+      });
+      await finalizeRun(
+        ctx,
+        { ...game, currentStreak: 0, unbankedPoints: 0 },
+        { is12thQuestion: true }
+      );
       return { passed: true, finished: true };
     }
 
@@ -946,10 +1002,13 @@ export const claimOpponentAbandon = mutation({
       throw new ConvexError('Opponent is still connected or has not reached the 90-second abandonment threshold');
     }
 
+    await cancelBankScheduledJob(ctx, game.scheduledJobId);
+
     await ctx.db.patch(game._id, {
       status: 'completed',
       winnerId: args.guestId,
       abandonedBy: opponent.guestId,
+      scheduledJobId: undefined,
       completedAt: now,
     });
 
@@ -971,11 +1030,23 @@ export const forfeitMatch = mutation({
     const game = await ctx.db.get(args.gameId);
     if (!game) throw new ConvexError('Game not found');
 
+    const isParticipant = game.participants.some((p) => p.guestId === args.guestId);
+    if (!isParticipant) {
+      throw new ConvexError('Forbidden: Not a participant in this game');
+    }
+
+    if (game.status === 'completed' || game.status === 'abandoned') {
+      return { forfeited: false, alreadyResolved: true };
+    }
+
+    await cancelBankScheduledJob(ctx, game.scheduledJobId);
+
     const now = Date.now();
     if (game.status === 'waiting') {
       await ctx.db.patch(game._id, {
         status: 'abandoned',
         abandonedBy: args.guestId,
+        scheduledJobId: undefined,
         completedAt: now,
       });
       return { forfeited: true };
@@ -986,6 +1057,7 @@ export const forfeitMatch = mutation({
       status: 'completed',
       winnerId: opponent?.guestId,
       abandonedBy: args.guestId,
+      scheduledJobId: undefined,
       completedAt: now,
     });
 
@@ -1096,19 +1168,11 @@ export const submitSuddenDeathAnswer = mutation({
     const isCorrect =
       !isExpired && args.optionId.toLowerCase() === rawQuestion.correctId.toLowerCase();
 
-    if (isPlayer0) {
-      // Player 0 answered. Transition to Player 1!
-      const sdDeadline = now + SUDDEN_DEATH_DURATION_MS;
-      await ctx.db.patch(game._id, {
-        activeTurnPlayerIndex: 1,
-        suddenDeathDeadline: sdDeadline,
-        suddenDeathState: {
-          ...sd,
-          player1Correct: isCorrect,
-        },
-      });
+    await cancelBankScheduledJob(ctx, game.scheduledJobId);
 
-      await ctx.scheduler.runAt(
+    if (isPlayer0) {
+      const sdDeadline = now + SUDDEN_DEATH_DURATION_MS;
+      const scheduledJobId = await ctx.scheduler.runAt(
         sdDeadline,
         internal.bank.mutations.authoritativeExpireSuddenDeath,
         {
@@ -1118,17 +1182,26 @@ export const submitSuddenDeathAnswer = mutation({
         }
       );
 
+      await ctx.db.patch(game._id, {
+        activeTurnPlayerIndex: 1,
+        suddenDeathDeadline: sdDeadline,
+        scheduledJobId,
+        suddenDeathState: {
+          ...sd,
+          player1Correct: isCorrect,
+        },
+      });
+
       return { answered: true, waitingForOpponent: true };
     } else {
-      // Player 1 answered. Both players in this pair are done!
       const p1Correct = sd.player1Correct ?? false;
       const player2Correct = isCorrect;
 
       if (p1Correct && !player2Correct) {
-        // Player 1 wins!
         await ctx.db.patch(game._id, {
           status: 'completed',
           winnerId: game.participants[0].guestId,
+          scheduledJobId: undefined,
           completedAt: now,
           suddenDeathState: { ...sd, player2Correct },
         });
@@ -1136,32 +1209,22 @@ export const submitSuddenDeathAnswer = mutation({
       }
 
       if (!p1Correct && player2Correct) {
-        // Player 2 wins!
         await ctx.db.patch(game._id, {
           status: 'completed',
           winnerId: game.participants[1].guestId,
+          scheduledJobId: undefined,
           completedAt: now,
           suddenDeathState: { ...sd, player2Correct },
         });
         return { winner: game.participants[1].guestId };
       }
 
-      // Both correct or both wrong! Loop to next pair or evaluate regulation tiebreakers if pairIndex === 3
       if (sd.pairIndex < 3) {
         const nextPairIndex = sd.pairIndex + 1;
         const newGoldenQuestions = await pickGoldenQuestions(ctx);
         const sdDeadline = now + SUDDEN_DEATH_DURATION_MS;
 
-        await ctx.db.patch(game._id, {
-          activeTurnPlayerIndex: 0,
-          suddenDeathDeadline: sdDeadline,
-          suddenDeathState: {
-            pairIndex: nextPairIndex,
-            questionIds: newGoldenQuestions,
-          },
-        });
-
-        await ctx.scheduler.runAt(
+        const scheduledJobId = await ctx.scheduler.runAt(
           sdDeadline,
           internal.bank.mutations.authoritativeExpireSuddenDeath,
           {
@@ -1171,12 +1234,19 @@ export const submitSuddenDeathAnswer = mutation({
           }
         );
 
+        await ctx.db.patch(game._id, {
+          activeTurnPlayerIndex: 0,
+          suddenDeathDeadline: sdDeadline,
+          scheduledJobId,
+          suddenDeathState: {
+            pairIndex: nextPairIndex,
+            questionIds: newGoldenQuestions,
+          },
+        });
+
         return { loopNextPair: nextPairIndex };
       }
 
-      // Safety Cap reached (3 pairs played without decisive winner).
-      // Evaluate regulation match tiebreakers:
-      // 1. Total Correct Answers
       const correct0 = game.participants[0].totalCorrectAnswers;
       const correct1 = game.participants[1].totalCorrectAnswers;
 
@@ -1184,6 +1254,7 @@ export const submitSuddenDeathAnswer = mutation({
         await ctx.db.patch(game._id, {
           status: 'completed',
           winnerId: game.participants[0].guestId,
+          scheduledJobId: undefined,
           completedAt: now,
         });
         return { winner: game.participants[0].guestId, tiebreaker: 'total_correct' };
@@ -1192,12 +1263,12 @@ export const submitSuddenDeathAnswer = mutation({
         await ctx.db.patch(game._id, {
           status: 'completed',
           winnerId: game.participants[1].guestId,
+          scheduledJobId: undefined,
           completedAt: now,
         });
         return { winner: game.participants[1].guestId, tiebreaker: 'total_correct' };
       }
 
-      // 2. Total Time Used (lower is better)
       const time0 = game.participants[0].totalTimeUsedMs;
       const time1 = game.participants[1].totalTimeUsedMs;
 
@@ -1205,6 +1276,7 @@ export const submitSuddenDeathAnswer = mutation({
         await ctx.db.patch(game._id, {
           status: 'completed',
           winnerId: game.participants[0].guestId,
+          scheduledJobId: undefined,
           completedAt: now,
         });
         return { winner: game.participants[0].guestId, tiebreaker: 'time_used' };
@@ -1213,15 +1285,16 @@ export const submitSuddenDeathAnswer = mutation({
         await ctx.db.patch(game._id, {
           status: 'completed',
           winnerId: game.participants[1].guestId,
+          scheduledJobId: undefined,
           completedAt: now,
         });
         return { winner: game.participants[1].guestId, tiebreaker: 'time_used' };
       }
 
-      // 3. Complete Draw
       await ctx.db.patch(game._id, {
         status: 'completed',
         isDraw: true,
+        scheduledJobId: undefined,
         completedAt: now,
       });
       return { isDraw: true };
@@ -1247,22 +1320,14 @@ async function executeSuddenDeathExpire(
     return; // Already resolved
   }
 
+  await cancelBankScheduledJob(ctx, game.scheduledJobId);
+
   const now = Date.now();
   const sd = game.suddenDeathState;
 
   if (expectedTurnPlayerIndex === 0) {
-    // Player 0 timed out -> marked incorrect (false), advance to Player 1
     const sdDeadline = now + SUDDEN_DEATH_DURATION_MS;
-    await ctx.db.patch(game._id, {
-      activeTurnPlayerIndex: 1,
-      suddenDeathDeadline: sdDeadline,
-      suddenDeathState: {
-        ...sd,
-        player1Correct: false,
-      },
-    });
-
-    await ctx.scheduler.runAt(
+    const scheduledJobId = await ctx.scheduler.runAt(
       sdDeadline,
       internal.bank.mutations.authoritativeExpireSuddenDeath,
       {
@@ -1271,8 +1336,17 @@ async function executeSuddenDeathExpire(
         expectedTurnPlayerIndex: 1,
       }
     );
+
+    await ctx.db.patch(game._id, {
+      activeTurnPlayerIndex: 1,
+      suddenDeathDeadline: sdDeadline,
+      scheduledJobId,
+      suddenDeathState: {
+        ...sd,
+        player1Correct: false,
+      },
+    });
   } else {
-    // Player 1 timed out -> evaluate (P1 result vs false)
     const p1Correct = sd.player1Correct ?? false;
     const p2Correct = false;
 
@@ -1280,28 +1354,19 @@ async function executeSuddenDeathExpire(
       await ctx.db.patch(game._id, {
         status: 'completed',
         winnerId: game.participants[0].guestId,
+        scheduledJobId: undefined,
         completedAt: now,
         suddenDeathState: { ...sd, player2Correct: false },
       });
       return;
     }
 
-    // Both false! Loop or tiebreaker
     if (sd.pairIndex < 3) {
       const nextPairIndex = sd.pairIndex + 1;
       const newGoldenQuestions = await pickGoldenQuestions(ctx);
       const sdDeadline = now + SUDDEN_DEATH_DURATION_MS;
 
-      await ctx.db.patch(game._id, {
-        activeTurnPlayerIndex: 0,
-        suddenDeathDeadline: sdDeadline,
-        suddenDeathState: {
-          pairIndex: nextPairIndex,
-          questionIds: newGoldenQuestions,
-        },
-      });
-
-      await ctx.scheduler.runAt(
+      const scheduledJobId = await ctx.scheduler.runAt(
         sdDeadline,
         internal.bank.mutations.authoritativeExpireSuddenDeath,
         {
@@ -1310,16 +1375,26 @@ async function executeSuddenDeathExpire(
           expectedTurnPlayerIndex: 0,
         }
       );
+
+      await ctx.db.patch(game._id, {
+        activeTurnPlayerIndex: 0,
+        suddenDeathDeadline: sdDeadline,
+        scheduledJobId,
+        suddenDeathState: {
+          pairIndex: nextPairIndex,
+          questionIds: newGoldenQuestions,
+        },
+      });
       return;
     }
 
-    // Regulation tiebreaker
     const correct0 = game.participants[0].totalCorrectAnswers;
     const correct1 = game.participants[1].totalCorrectAnswers;
     if (correct0 !== correct1) {
       await ctx.db.patch(game._id, {
         status: 'completed',
         winnerId: correct0 > correct1 ? game.participants[0].guestId : game.participants[1].guestId,
+        scheduledJobId: undefined,
         completedAt: now,
       });
       return;
@@ -1331,6 +1406,7 @@ async function executeSuddenDeathExpire(
       await ctx.db.patch(game._id, {
         status: 'completed',
         winnerId: time0 < time1 ? game.participants[0].guestId : game.participants[1].guestId,
+        scheduledJobId: undefined,
         completedAt: now,
       });
       return;
@@ -1339,6 +1415,7 @@ async function executeSuddenDeathExpire(
     await ctx.db.patch(game._id, {
       status: 'completed',
       isDraw: true,
+      scheduledJobId: undefined,
       completedAt: now,
     });
   }
@@ -1415,6 +1492,9 @@ export const requestBankRematch = mutation({
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const game = await ctx.db.get(args.gameId);
     if (!game) throw new ConvexError('Game not found');
+    if (!game.participants.some((p) => p.guestId === args.guestId)) {
+      throw new ConvexError('Forbidden: Not a participant in this game');
+    }
 
     const now = Date.now();
 
@@ -1426,7 +1506,6 @@ export const requestBankRematch = mutation({
         existingRematch.status !== 'completed' &&
         existingRematch.status !== 'abandoned'
       ) {
-        // If it's a private duel waiting for the opponent, join it!
         if (
           existingRematch.mode === 'duel_private' &&
           existingRematch.status === 'waiting' &&
@@ -1441,7 +1520,9 @@ export const requestBankRematch = mutation({
           );
           const runDeadline = now + RUN_DURATION_MS;
           const updatedParticipants = [
-            ...existingRematch.participants,
+            ...existingRematch.participants.map((p, idx) =>
+              idx === 0 ? { ...p, lastPingAt: now } : p
+            ),
             {
               guestId: args.guestId,
               name: guest.nickname,
@@ -1456,6 +1537,16 @@ export const requestBankRematch = mutation({
             },
           ];
 
+          const scheduledJobId = await ctx.scheduler.runAt(
+            runDeadline,
+            internal.bank.mutations.authoritativeExpireRun,
+            {
+              gameId: existingRematch._id,
+              expectedRound: 1,
+              expectedTurnPlayerIndex: 0,
+            }
+          );
+
           await ctx.db.patch(existingRematch._id, {
             player2Id: args.guestId,
             status: 'in_progress',
@@ -1466,18 +1557,9 @@ export const requestBankRematch = mutation({
             unbankedPoints: 0,
             runStartedAt: now,
             runDeadline,
+            scheduledJobId,
             participants: updatedParticipants,
           });
-
-          await ctx.scheduler.runAt(
-            runDeadline,
-            internal.bank.mutations.authoritativeExpireRun,
-            {
-              gameId: existingRematch._id,
-              expectedRound: 1,
-              expectedTurnPlayerIndex: 0,
-            }
-          );
         }
         return { gameId: existingRematch._id };
       }
@@ -1521,7 +1603,7 @@ export const requestBankRematch = mutation({
         createdAt: now,
       });
 
-      await ctx.scheduler.runAt(
+      const scheduledJobId = await ctx.scheduler.runAt(
         runDeadline,
         internal.bank.mutations.authoritativeExpireRun,
         {
@@ -1530,6 +1612,7 @@ export const requestBankRematch = mutation({
           expectedTurnPlayerIndex: 0,
         }
       );
+      await ctx.db.patch(newSoloId, { scheduledJobId });
 
       await ctx.db.patch(game._id, { rematchGameId: newSoloId });
       return { gameId: newSoloId };
@@ -1565,18 +1648,15 @@ export const requestBankRematch = mutation({
           lastPingAt: now,
         },
       ],
+      rematchFromGameId: game._id,
+      rematchInviterId: args.guestId,
       createdAt: now,
     });
 
     await ctx.db.patch(game._id, {
       rematchGameId: newGameId,
       rematchInviterId: args.guestId,
-    } as Record<string, unknown>);
-
-    await ctx.db.patch(newGameId, {
-      rematchFromGameId: game._id,
-      rematchInviterId: args.guestId,
-    } as Record<string, unknown>);
+    });
 
     return { gameId: newGameId };
   },
@@ -1595,12 +1675,18 @@ export const acceptBankRematch = mutation({
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const game = await ctx.db.get(args.gameId);
     if (!game) throw new ConvexError('Game not found');
+    if (!game.participants.some((p) => p.guestId === args.guestId)) {
+      throw new ConvexError('Forbidden: Not a participant in this game');
+    }
 
-    const rematchGameId = (game as Record<string, unknown>).rematchGameId as Id<'bankGames'> | undefined;
+    const rematchGameId = game.rematchGameId;
     if (!rematchGameId) throw new ConvexError('No rematch invitation found');
 
     const rematchGame = await ctx.db.get(rematchGameId);
     if (!rematchGame) throw new ConvexError('Rematch room not found');
+    if (rematchGame.player1Id === args.guestId) {
+      throw new ConvexError('Cannot accept your own rematch invitation');
+    }
 
     if (rematchGame.status === 'in_progress') {
       return { gameId: rematchGame._id };
@@ -1618,7 +1704,7 @@ export const acceptBankRematch = mutation({
     );
     const runDeadline = now + RUN_DURATION_MS;
     const updatedParticipants = [
-      ...rematchGame.participants,
+      ...rematchGame.participants.map((p, idx) => (idx === 0 ? { ...p, lastPingAt: now } : p)),
       {
         guestId: args.guestId,
         name: guest.nickname,
@@ -1633,6 +1719,16 @@ export const acceptBankRematch = mutation({
       },
     ];
 
+    const scheduledJobId = await ctx.scheduler.runAt(
+      runDeadline,
+      internal.bank.mutations.authoritativeExpireRun,
+      {
+        gameId: rematchGame._id,
+        expectedRound: 1,
+        expectedTurnPlayerIndex: 0,
+      }
+    );
+
     await ctx.db.patch(rematchGame._id, {
       player2Id: args.guestId,
       status: 'in_progress',
@@ -1643,18 +1739,9 @@ export const acceptBankRematch = mutation({
       unbankedPoints: 0,
       runStartedAt: now,
       runDeadline,
+      scheduledJobId,
       participants: updatedParticipants,
     });
-
-    await ctx.scheduler.runAt(
-      runDeadline,
-      internal.bank.mutations.authoritativeExpireRun,
-      {
-        gameId: rematchGame._id,
-        expectedRound: 1,
-        expectedTurnPlayerIndex: 0,
-      }
-    );
 
     return { gameId: rematchGame._id };
   },
@@ -1673,8 +1760,11 @@ export const declineBankRematch = mutation({
     await verifyGuestSession(ctx, args.guestId, args.sessionToken);
     const game = await ctx.db.get(args.gameId);
     if (!game) return { success: false };
+    if (!game.participants.some((p) => p.guestId === args.guestId)) {
+      throw new ConvexError('Forbidden: Not a participant in this game');
+    }
 
-    const rematchGameId = (game as Record<string, unknown>).rematchGameId as Id<'bankGames'> | undefined;
+    const rematchGameId = game.rematchGameId;
     if (rematchGameId) {
       const rematchGame = await ctx.db.get(rematchGameId);
       if (rematchGame && rematchGame.status === 'waiting') {

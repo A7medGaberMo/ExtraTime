@@ -3,10 +3,9 @@ import { Doc, Id } from '../_generated/dataModel';
 /**
  * sealedView.ts — Public DTO helpers for the sealed-bid auction system.
  *
- * Single Responsibility: strip secret bid amounts from auction documents before
- * they reach the client.  Every query that returns an auction doc MUST use
- * `toPublicAuction` so DevTools / custom clients cannot read the opponent's
- * sealed number.
+ * Strips secret bid amounts, PRNG `seed`, opponent secret perks/squads,
+ * future round players, and internal scheduler metadata before documents
+ * reach clients.
  */
 
 // ── Type guards ────────────────────────────────────────────────
@@ -23,13 +22,6 @@ export function isAuctionParticipant(auction: Doc<'auctions'>, userId: Id<'guest
 
 // ── Public DTO ─────────────────────────────────────────────────
 
-/**
- * Strips secret `amount` fields from `sealedBids` so the client only sees
- * `{ locked: true, timestamp }` per side.  Resolved round history is fine to
- * expose — those amounts are already public once the round is done.
- *
- * The return type is a shallow copy of the auction with `sealedBids` replaced.
- */
 export function toPublicAuction(auction: Doc<'auctions'>) {
   const raw = auction.sealedBids;
 
@@ -40,18 +32,31 @@ export function toPublicAuction(auction: Doc<'auctions'>) {
       }
     : undefined;
 
-  const { rounds, ...safeAuction } = auction;
-
-  // Provide structural data for the UI pitch, without leaking future players
-  const safeRounds = rounds.map(r => ({
+  // Provide structural data for the UI pitch without leaking future players or sub players
+  const safeRounds = auction.rounds.map((r) => ({
     roundNumber: r.roundNumber,
     position: r.position,
   }));
 
   return {
-    ...safeAuction,
+    _id: auction._id,
+    _creationTime: auction._creationTime,
+    roomId: auction.roomId,
+    formation: auction.formation,
+    matchSize: auction.matchSize,
+    startingBudget: auction.startingBudget,
+    poolMode: auction.poolMode,
+    currentRound: auction.currentRound,
+    status: auction.status,
+    bidDeadline: auction.bidDeadline,
+    currentBidding: {
+      highestBid: auction.currentBidding.highestBid,
+      turnExpiresAt: auction.currentBidding.turnExpiresAt,
+    },
+    guest: auction.guest ? { joined: true as const } : undefined,
     rounds: safeRounds,
-    totalRounds: rounds.length,
+    totalRounds: auction.rounds.length,
     sealedBids: redactedSealedBids,
+    createdAt: auction.createdAt,
   };
 }

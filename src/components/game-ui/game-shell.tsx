@@ -26,7 +26,7 @@ export interface GameShellProps {
  * Zero-scroll ownership in this app is layered:
  *  - `MainWrapper` (src/components/layout/main-wrapper.tsx) owns the ROUTE-level
  *    zero-scroll viewport via its path-based `isZeroScrollArena` rule, covering
- *    `/`, `/auction/*`, `/rank/*`, `/bank/*`, `/draft/*` and `/result/*`.
+ *    `/`, `/auction/*`, `/rank/*`, `/bank/*` and `/result/*`.
  *  - `GameShell` is the shared STAGE for routes that render their own
  *    full-viewport stage inside that region (currently the Bank arena), so the
  *    stage markup/enforcement exists once instead of per game.

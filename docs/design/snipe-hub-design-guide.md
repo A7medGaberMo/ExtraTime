@@ -162,7 +162,6 @@ Keep the shared brand grammar while changing the mode's signature metaphor and a
 | Mode | Signature visual direction | Keep from Snipe |
 | --- | --- | --- |
 | Rank | Ranked ladder, ordered player tiles, or a clean ascending/descending motif | Live status, strong prompt, one dominant start action |
-| Draft | Formation/pitch or player-card arrangement | Mode identity, compact action group, lightweight feature proof |
 | Bank | Secure vault / question-bank cue | Dark premium surface, state clarity, accessible CTA and secondary path |
 
 These are directions, not final art decisions; select the motif that accurately reflects each mode's mechanic.

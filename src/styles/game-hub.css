@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════
    Shared Game Hub Styling System — Antigravity / ExtraTime
-   Used by Snipe, Draft, Rank, and Bank.
+   Used by Snipe, Rank, and Bank.
    The radar visual area absorbs all free height.
    ═══════════════════════════════════════════════════════════════════════ */
 
@@ -317,7 +317,7 @@ html[dir='rtl'] .hub-body {
 
 .hub-radar-bezel {
   border: 1px dashed color-mix(in srgb, var(--hub-accent) 13%, transparent);
-  animation: draftBoardTickSweep 60s linear infinite reverse;
+  animation: hubRadarBezelRotation 60s linear infinite reverse;
 }
 
 .hub-ring-outer {
@@ -691,13 +691,13 @@ html[dir='rtl'] .hub-feature-subline {
 }
 
 /* ── Centerpiece Animations ──────────────────────────────────────────── */
-@keyframes draftBoardTickSweep {
+@keyframes hubRadarBezelRotation {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes draftArcProgress {
+@keyframes hubTimerProgress {
   0% {
     stroke-dashoffset: 748;
     opacity: 0.95;
@@ -729,10 +729,10 @@ html[dir='rtl'] .hub-feature-subline {
   }
 }
 
-.draft-board-arc {
+.hub-timer-arc {
   stroke-dasharray: 748;
   stroke-dashoffset: 748;
-  animation: draftArcProgress 8s linear infinite;
+  animation: hubTimerProgress 8s linear infinite;
 }
 
 @keyframes snipeRadarSweep {
@@ -819,37 +819,14 @@ html[dir='rtl'] .hub-feature-subline {
   }
 }
 
-.draft-ring-breathe {
+.hub-ring-breathe {
   animation: hubRingPulse 3.5s ease-in-out infinite alternate;
 }
 
-.draft-ring-breathe-delay {
+.hub-ring-breathe-delay {
   animation-delay: 0.9s;
 }
 
-@keyframes draftDotIlluminate {
-
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.9);
-  }
-
-  16%,
-  68% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-
-  84% {
-    opacity: 0.2;
-    transform: scale(0.95);
-  }
-}
-
-.draft-formation-dot {
-  animation: draftDotIlluminate 8s ease-in-out infinite;
-}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -857,19 +834,15 @@ html[dir='rtl'] .hub-feature-subline {
   .hub-cta-progress::after,
   .hub-title-sheen,
   .hub-live-ping,
-  .draft-board-arc,
+  .hub-timer-arc,
   .snipe-radar-sweep,
   .snipe-blip-1,
   .snipe-blip-2,
   .snipe-blip-3,
   .snipe-sonar-ping,
-  .draft-ring-breathe,
-  .draft-ring-breathe-delay,
-  .draft-formation-dot {
-    animation: none !important;
-  }
-
-  .draft-board-arc {
+  .hub-ring-breathe,
+  .hub-ring-breathe-delay,
+  .hub-timer-arc {
     stroke-dashoffset: 0 !important;
   }
 

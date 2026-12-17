@@ -12,7 +12,6 @@ import { AppIcon } from '@/components/ui/app-icon';
 import {
   Crosshair,
   Ranking,
-  Lightning,
   Play,
   Trash,
   Clock,
@@ -30,7 +29,7 @@ export function ActiveMatchBanner() {
 
   const activeMatch = useQuery(
     api.rooms.queries.getUserActiveMatch,
-    guestId ? { guestId: guestId as Id<'guestUsers'> } : 'skip',
+    guestId && sessionToken ? { guestId: guestId as Id<'guestUsers'>, sessionToken } : 'skip',
   );
 
   const abandonActiveMatch = useMutation(api.rooms.mutations.abandonUserActiveMatch);
@@ -41,7 +40,6 @@ export function ActiveMatchBanner() {
 
   const isSnipe = activeMatch.type === 'snipe';
   const isRank = activeMatch.type === 'rank';
-  const isDraft = activeMatch.type === 'draft';
   const isBank = activeMatch.type === 'bank';
   const isWaiting = activeMatch.status === 'waiting';
 
@@ -49,17 +47,11 @@ export function ActiveMatchBanner() {
     ? t('home.activeMatch.snipeTitle')
     : isRank
       ? t('home.activeMatch.rankTitle')
-      : isDraft
-        ? 'Extra Draft'
-        : t('bank.title');
+      : t('bank.title');
 
   let subtitle = '';
   if (isWaiting) {
     subtitle = t('home.activeMatch.waitingRival');
-  } else if (isDraft) {
-    const matchObj = activeMatch as Record<string, unknown>;
-    const slotIdx = typeof matchObj.currentSlotIndex === 'number' ? matchObj.currentSlotIndex : 0;
-    subtitle = `Pick ${Math.min(14, slotIdx + 1)}/14 · Draft Arena`;
   } else if (isBank && (activeMatch as Record<string, unknown>).currentRound) {
     const round = (activeMatch as Record<string, unknown>).currentRound;
     subtitle = `Round ${String(round)}/2 · Bank Arena`;
@@ -81,8 +73,6 @@ export function ActiveMatchBanner() {
       router.push(`/auction/${activeMatch.id}`);
     } else if (isRank) {
       router.push(`/rank/${activeMatch.id}`);
-    } else if (isDraft) {
-      router.push(`/draft/${activeMatch.id}`);
     } else if (isBank) {
       router.push(`/bank/${activeMatch.id}`);
     }
@@ -124,7 +114,7 @@ export function ActiveMatchBanner() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75" />
               <span className="relative inline-flex rounded-full h-3 w-3 bg-gold" />
             </span>
-            <AppIcon icon={isSnipe ? Crosshair : isRank ? Ranking : isDraft ? Lightning : Vault} size={22} weight="duotone" />
+            <AppIcon icon={isSnipe ? Crosshair : isRank ? Ranking : Vault} size={22} weight="duotone" />
           </div>
 
           <div className="min-w-0 flex-1">

@@ -9,10 +9,10 @@ export interface PageSeoConfig {
 }
 
 const DEFAULT_SEO = {
-  siteName: 'ExtraTime — Ultimate Football Draft & Auction Duel',
-  defaultTitle: 'ExtraTime — Ultimate Football Draft & Auction Duel',
+  siteName: 'ExtraTime — Football Snipe, Rank & Bank It',
+  defaultTitle: 'ExtraTime — Football Snipe, Rank & Bank It',
   defaultDescription:
-    'Draft real player cards, activate tactical perks, outbid rivals in real-time hidden auctions, and build high-chemistry squads in ExtraTime.',
+    'Compete in Snipe auctions, official Rank trivia duels, and Bank It football challenges.',
   siteUrl: 'https://extratime.app',
   ogImage: '/icon.png',
   twitterHandle: '@extratimeapp',
@@ -32,7 +32,7 @@ export function constructMetadata({
     title: fullTitle,
     description: description || DEFAULT_SEO.defaultDescription,
     keywords: [
-      'Football Draft',
+      'Football Games',
       'Auction Duel',
       'Tactical Perks',
       'Ultimate Team',

@@ -17,6 +17,9 @@ export const roomsTable = defineTable({
   isPublic: v.optional(v.boolean()),
   isSolo: v.optional(v.boolean()),
   settings: roomSettingsValidator,
+  rematchRoomId: v.optional(v.id('rooms')),
+  rematchFromRoomId: v.optional(v.id('rooms')),
+  rematchInviterId: v.optional(v.id('guestUsers')),
   createdAt: v.number(),
 })
   .index('by_code', ['code'])
@@ -24,5 +27,6 @@ export const roomsTable = defineTable({
   .index('by_host', ['hostId'])
   .index('by_host_status', ['hostId', 'status'])
   .index('by_guest_status', ['guestId', 'status'])
-  .index('by_public_status', ['isPublic', 'status']);
+  .index('by_public_status', ['isPublic', 'status'])
+  .index('by_public_status_created', ['isPublic', 'status', 'createdAt']);
 

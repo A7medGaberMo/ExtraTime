@@ -101,5 +101,7 @@ export const auctionsTable = defineTable({
   ),
   /** Permanent per-round resolution record for reveal overlays. */
   roundHistory: v.optional(v.array(roundHistoryEntryValidator)),
+  /** Active scheduled timeout job ID so early resolution can cancel it. */
+  scheduledJobId: v.optional(v.id('_scheduled_functions')),
   createdAt: v.number(),
 }).index('by_room', ['roomId']);

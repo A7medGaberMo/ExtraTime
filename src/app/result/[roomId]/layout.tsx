@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/styles/snipe-arena.css';
 
 export const metadata: Metadata = {
   title: 'Match Results & Squad Overview | ExtraTime',
@@ -10,5 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default function ResultLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <div data-game="snipe" className="contents">
+      {children}
+    </div>
+  );
 }

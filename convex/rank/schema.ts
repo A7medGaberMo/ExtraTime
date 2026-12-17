@@ -9,7 +9,8 @@ export const rankAnswerMediaValidator = v.object({
     v.literal("nation"),
     v.literal("tournament"),
     v.literal("custom"),
-    v.literal("stint")
+    v.literal("stint"),
+    v.literal("flag")
   ),
   primaryUrl: v.optional(v.string()), // Player headshot / Club crest / Flag
   secondaryBadgeUrl: v.optional(v.string()), // Corner crest for player stints
@@ -116,11 +117,18 @@ export const rankGamesTable = defineTable({
   ),
 
   winnerId: v.optional(v.id("guestUsers")),
+  rematchGameId: v.optional(v.id("rankGames")),
+  rematchFromGameId: v.optional(v.id("rankGames")),
+  rematchInviterId: v.optional(v.id("guestUsers")),
+  scheduledJobId: v.optional(v.id("_scheduled_functions")),
   createdAt: v.number(),
   completedAt: v.optional(v.number()),
 })
   .index("by_code", ["code"])
   .index("by_status", ["status"])
   .index("by_public_status", ["isPublic", "status", "mode"])
+  .index("by_public_status_created", ["isPublic", "status", "mode", "createdAt"])
   .index("by_player1", ["player1Id"])
-  .index("by_player2", ["player2Id"]);
+  .index("by_player2", ["player2Id"])
+  .index("by_player1_status", ["player1Id", "status"])
+  .index("by_player2_status", ["player2Id", "status"]);

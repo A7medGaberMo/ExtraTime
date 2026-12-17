@@ -42,7 +42,7 @@ export function HubVisual({
         {/* Outer Ring — 1px stroke at ~35% opacity */}
         <div className="hub-ring-outer pointer-events-none absolute inset-0 rounded-full" aria-hidden="true" />
 
-        {/* 2px Timer Arc (Rank and Draft only — brighter ring element) */}
+        {/* 2px timer arc for the Rank hub */}
         {showTimerArc && (
           <svg
             viewBox="0 0 240 240"
@@ -57,7 +57,7 @@ export function HubVisual({
               stroke="var(--hub-accent)"
               strokeWidth="2"
               strokeLinecap="round"
-              className="draft-board-arc"
+              className="hub-timer-arc"
               style={{
                 filter: 'drop-shadow(0 0 2.5px color-mix(in srgb, var(--hub-accent) 65%, transparent))',
               }}
@@ -67,13 +67,13 @@ export function HubVisual({
 
         {/* Middle Ring (inset 18%) */}
         <div
-          className="hub-ring-middle draft-ring-breathe pointer-events-none absolute inset-[18%] rounded-full"
+          className="hub-ring-middle pointer-events-none absolute inset-[18%] rounded-full"
           aria-hidden="true"
         />
 
         {/* Inner Ring (inset 36%) */}
         <div
-          className="hub-ring-inner draft-ring-breathe draft-ring-breathe-delay pointer-events-none absolute inset-[36%] rounded-full"
+          className="hub-ring-inner pointer-events-none absolute inset-[36%] rounded-full"
           aria-hidden="true"
         />
 

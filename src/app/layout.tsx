@@ -40,11 +40,11 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://extratime.app';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'ExtraTime | Secret Bids & Rank Duels',
+    default: 'ExtraTime | Snipe, Rank & Bank It',
     template: '%s | ExtraTime',
   },
   description:
-    'Draft stars with secret sealed bids and order football legends by official records.',
+    'Compete in Snipe auctions, official Rank trivia duels, and Bank It challenges.',
   keywords: [
     'ExtraTime Football',
     'Snipe Secret Bid',
@@ -82,9 +82,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    title: 'ExtraTime | Secret Bids & Rank Duels',
+    title: 'ExtraTime | Snipe, Rank & Bank It',
     description:
-      'Draft stars with secret sealed bids and order football legends by official records.',
+      'Compete in Snipe auctions, official Rank trivia duels, and Bank It challenges.',
     siteName: 'ExtraTime',
     images: [
       {
@@ -97,9 +97,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ExtraTime | Secret Bids & Rank Duels',
+    title: 'ExtraTime | Snipe, Rank & Bank It',
     description:
-      'Draft stars with secret sealed bids and order football legends by official records.',
+      'Compete in Snipe auctions, official Rank trivia duels, and Bank It challenges.',
     images: ['/ExtraTimeLogo.png'],
   },
 };
@@ -113,7 +113,7 @@ const jsonLd = {
       url: siteUrl,
       name: 'ExtraTime',
       description:
-        'Live multiplayer tactical football drafts and official record trivia rank arena.',
+        'Live Snipe auctions, official record Rank trivia, and Bank It challenges.',
       publisher: {
         '@type': 'Organization',
         name: 'ExtraTime',

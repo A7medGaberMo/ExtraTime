@@ -2,7 +2,7 @@ import { mutation } from '../_generated/server';
 import { Id, DataModel, Doc } from '../_generated/dataModel';
 import { v, ConvexError } from 'convex/values';
 import { GenericMutationCtx } from 'convex/server';
-import { isSealedBidMode } from './sealedView';
+import { isAuctionParticipant, isSealedBidMode } from './sealedView';
 import { verifyGuestSession } from '../lib/auth';
 
 // ── Helpers ────────────────────────────────────────────────
@@ -240,6 +240,10 @@ async function executePerk(
 ) {
   await verifyGuestSession(ctx, userId, sessionToken);
   const auction = await getAuction(ctx, roomId);
+
+  if (!isAuctionParticipant(auction, userId)) {
+    throw new ConvexError('Forbidden: Player is not a participant in this auction');
+  }
 
   const isHost = auction.host.userId === userId;
   const me = isHost ? auction.host : auction.guest;

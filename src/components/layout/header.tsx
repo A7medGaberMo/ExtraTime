@@ -30,7 +30,6 @@ import { type GameId } from '@/config/games';
 export const GAME_ACCENT_COLORS: Record<GameId, string> = {
   snipe: '#fbbf24', // Snipe amber
   rank: '#22d3ee',  // Rank cyan
-  draft: '#34d399', // Draft emerald
   bank: '#fb7185',  // Bank rose
 };
 
@@ -93,10 +92,10 @@ export function Header({
     getServerSoundMutedSnapshot,
   );
 
-  const { guestId } = useGuestSession(false);
+  const { guestId, sessionToken } = useGuestSession(false);
   const activeMatch = useQuery(
     api.rooms.queries.getUserActiveMatch,
-    guestId ? { guestId } : 'skip',
+    !isGameplay && guestId && sessionToken ? { guestId, sessionToken } : 'skip',
   );
 
   const isInCurrentActiveMatch = activeMatch ? pathname.includes(activeMatch.id) : false;
@@ -114,11 +113,9 @@ export function Header({
       ? 'bank'
       : pathname.startsWith('/rank')
         ? 'rank'
-        : pathname.startsWith('/draft')
-          ? 'draft'
-          : pathname.startsWith('/auction') || pathname.startsWith('/room') || pathname.startsWith('/snipe')
-            ? 'snipe'
-            : null);
+      : pathname.startsWith('/auction') || pathname.startsWith('/room') || pathname.startsWith('/snipe')
+        ? 'snipe'
+        : null);
 
   // 2. Detect active game mode dynamically selected on Home page or elsewhere in DOM
   const [domGameId, setDomGameId] = useState<GameId | null>(null);
@@ -130,7 +127,7 @@ export function Header({
       const el = document.querySelector('main [data-game]') || document.querySelector('[data-game]:not(header)');
       if (el) {
         const g = el.getAttribute('data-game') as GameId | null;
-        if (g && (g === 'snipe' || g === 'rank' || g === 'draft' || g === 'bank')) {
+        if (g && (g === 'snipe' || g === 'rank' || g === 'bank')) {
           setDomGameId((prev) => (prev !== g ? g : prev));
           return;
         }
@@ -149,7 +146,7 @@ export function Header({
         ) {
           const targetEl = mutation.target as Element;
           const g = targetEl.getAttribute('data-game') as GameId | null;
-          if (g && (g === 'snipe' || g === 'rank' || g === 'draft' || g === 'bank')) {
+          if (g && (g === 'snipe' || g === 'rank' || g === 'bank')) {
             setDomGameId((prev) => (prev !== g ? g : prev));
             return;
           }
@@ -312,9 +309,7 @@ export function Header({
                   ? `/auction/${activeMatch.id}`
                   : activeMatch.type === 'rank'
                     ? `/rank/${activeMatch.id}`
-                    : activeMatch.type === 'draft'
-                      ? `/draft/${activeMatch.id}`
-                      : `/bank/${activeMatch.id}`
+                  : `/bank/${activeMatch.id}`
               }
               className="et-header-live btn-haptic inline-flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 py-1 text-xs font-bold truncate max-w-full shadow-sm"
               style={{

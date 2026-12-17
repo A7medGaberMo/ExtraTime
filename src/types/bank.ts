@@ -27,7 +27,7 @@ export interface BankQuestion {
 
 export interface BankAction {
   type: 'correct' | 'wrong' | 'bank' | 'pass';
-  questionId: Id<'bankQuestions'>;
+  questionId?: Id<'bankQuestions'>;
   selectedOptionId?: string;
   correctOptionId: string;
   pointsEarned: number;

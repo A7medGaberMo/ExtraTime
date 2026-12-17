@@ -8,7 +8,6 @@ import { Id } from '../../../convex/_generated/dataModel';
 import { useToast } from '@/components/shared/toast';
 import {
   Crosshair,
-  Lightning,
   Ranking,
   Vault,
   Shuffle,
@@ -26,7 +25,6 @@ import {
   HubTitle,
   HubVisual,
   SnipeRadarVisual,
-  DraftBoardVisual,
   RankChartVisual,
   BankVaultVisual,
   PrimaryActionButton,
@@ -50,7 +48,6 @@ const TABS: Array<{
   icon: typeof Crosshair;
 }> = [
   { id: 'snipe', nameEn: 'Snipe', nameAr: 'سنايب', icon: Crosshair },
-  { id: 'draft', nameEn: 'Draft', nameAr: 'درافت', icon: Lightning },
   { id: 'rank', nameEn: 'Rank', nameAr: 'رتّب', icon: Ranking },
   { id: 'bank', nameEn: 'Bank', nameAr: 'بَنِّك', icon: Vault },
 ];
@@ -76,8 +73,6 @@ function CreateRoomContent() {
   const initialMode: GameId =
     modeParam === 'rank'
       ? 'rank'
-      : modeParam === 'draft'
-        ? 'draft'
         : modeParam === 'bank'
           ? 'bank'
           : 'snipe';
@@ -87,7 +82,7 @@ function CreateRoomContent() {
 
   if (modeParam !== prevModeParam) {
     setPrevModeParam(modeParam);
-    if (modeParam && ['snipe', 'draft', 'rank', 'bank'].includes(modeParam)) {
+    if (modeParam && ['snipe', 'rank', 'bank'].includes(modeParam)) {
       setSelectedGame(modeParam as GameId);
     }
   }
@@ -95,7 +90,6 @@ function CreateRoomContent() {
   // Convex mutations
   const ensureGuest = useMutation(api.guests.mutations.ensure);
   const createSnipeRoom = useMutation(api.rooms.mutations.create);
-  const createDraftDuel = useMutation(api.draft.mutations.createDuelPrivateRoom);
   const createRankDuel = useMutation(api.rank.mutations.createDuelPrivateRoom);
   const createBankDuel = useMutation(api.bank.mutations.createDuelPrivateRoom);
 
@@ -145,6 +139,7 @@ function CreateRoomContent() {
         localStorage.setItem('extratime_sessionToken', res.sessionToken);
       }
       localStorage.setItem('extratime_guestName', activeName);
+      window.dispatchEvent(new Event('storage'));
     }
 
     return res.guestId as Id<'guestUsers'>;
@@ -172,9 +167,6 @@ function CreateRoomContent() {
           poolMode,
         });
         router.push(`/auction/${room.roomId}`);
-      } else if (selectedGame === 'draft') {
-        const result = await createDraftDuel({ hostId: guestId, sessionToken });
-        router.push(`/draft/${result.gameId}`);
       } else if (selectedGame === 'rank') {
         const result = await createRankDuel({ hostId: guestId, sessionToken, roundCount });
         router.push(`/rank/${result.gameId}`);
@@ -193,7 +185,6 @@ function CreateRoomContent() {
   // Pure 1-line Titles (matching hubs)
   const titles = {
     snipe: isRtl ? 'سنايب' : 'Snipe',
-    draft: isRtl ? 'درافت' : 'Draft',
     rank: isRtl ? 'رتّب' : 'Rank',
     bank: isRtl ? 'بَنِّك' : 'Bank',
   };
@@ -202,9 +193,6 @@ function CreateRoomContent() {
     snipe: isRtl
       ? 'حدد الميزانية ونظام التشكيلة والفلتر وتحدَّ صديقك بكود سري.'
       : 'Configure budget, squad format, and pool filter to duel.',
-    draft: isRtl
-      ? 'تنافس لايف 1 ضد 1 في اختيار تشكيلة بأعلى كيمياء وتناغم.'
-      : 'Turn-by-turn squad drafting faceoff with tactical synergy.',
     rank: isRtl
       ? 'مبارزة 1 ضد 1 مباشرة بنفس جولات الترتيب الإحصائي.'
       : 'Head-to-head stat ordering duel with official records.',
@@ -246,23 +234,6 @@ function CreateRoomContent() {
       {
         icon: Trophy,
         title: isPublic ? (isRtl ? 'ماتش عام' : 'Public Arena') : (isRtl ? 'كود خاص 6 رموز' : 'Private PIN'),
-        subtitle: isRtl ? 'مبارزة 1 ضد 1' : '1v1 Direct Duel',
-      },
-    ],
-    draft: [
-      {
-        icon: Lightning,
-        title: isRtl ? '14 اختيار' : '14 Turn Picks',
-        subtitle: isRtl ? '11 أساسي + 3 بدلاء' : 'Starting XI + Bench',
-      },
-      {
-        icon: ShieldCheck,
-        title: isRtl ? 'كيمياء وتناغم' : 'Synergy Boosts',
-        subtitle: isRtl ? 'الهدف كيمياء 33' : 'Target 33 Chemistry',
-      },
-      {
-        icon: Trophy,
-        title: isRtl ? 'كود خاص 6 رموز' : 'Private PIN',
         subtitle: isRtl ? 'مبارزة 1 ضد 1' : '1v1 Direct Duel',
       },
     ],
@@ -314,9 +285,9 @@ function CreateRoomContent() {
         subtitle={subtitles[selectedGame]}
       />
 
-      {/* ── 4-Game Tactical Switcher Deck ── */}
+      {/* ── 3-Game Tactical Switcher Deck ── */}
       <div
-        className="grid w-full shrink-0 grid-cols-4 gap-1.5 sm:gap-2 px-1"
+        className="grid w-full shrink-0 grid-cols-3 gap-1.5 sm:gap-2 px-1"
         style={{
           marginBottom: 'var(--hub-gap-title-subtitle)',
         }}
@@ -358,9 +329,8 @@ function CreateRoomContent() {
       </div>
 
       {/* ── Center Stage: Iconic Game Visual Frame ── */}
-      <HubVisual showTimerArc={selectedGame === 'rank' || selectedGame === 'draft'}>
+      <HubVisual showTimerArc={selectedGame === 'rank'}>
         {selectedGame === 'snipe' && <SnipeRadarVisual />}
-        {selectedGame === 'draft' && <DraftBoardVisual />}
         {selectedGame === 'rank' && <RankChartVisual />}
         {selectedGame === 'bank' && <BankVaultVisual />}
       </HubVisual>
@@ -510,13 +480,6 @@ function CreateRoomContent() {
               </button>
             </div>
           </div>
-        ) : selectedGame === 'draft' ? (
-          <div className="flex w-full items-center justify-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--hub-accent)_25%,rgba(255,255,255,0.08))] bg-white/[0.03] px-4 py-1.5 text-xs font-bold text-white shadow-sm">
-              <AppIcon icon={Lightning} size={14} weight="fill" className="text-[var(--hub-accent)]" />
-              <span>{isRtl ? 'درافت 14 لاعب · تنافس تكتيكي 1 ضد 1' : '14 Turn Picks · 1v1 Tactical Derby'}</span>
-            </div>
-          </div>
         ) : (
           <div className="flex w-full items-center justify-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--hub-accent)_25%,rgba(255,255,255,0.08))] bg-white/[0.03] px-4 py-1.5 text-xs font-bold text-white shadow-sm">
@@ -543,11 +506,7 @@ function CreateRoomContent() {
               ? isRtl
                 ? 'أنشئ غرفة مزاد سنايب'
                 : 'CREATE SNIPE ROOM'
-              : selectedGame === 'draft'
-                ? isRtl
-                  ? 'أنشئ غرفة ديربي درافت'
-                  : 'CREATE DRAFT ROOM'
-                : selectedGame === 'rank'
+              : selectedGame === 'rank'
                   ? isRtl
                     ? 'أنشئ مبارزة رتّب'
                     : 'CREATE RANK DUEL'

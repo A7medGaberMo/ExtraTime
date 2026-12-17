@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation } from 'convex/react';
 import { api } from '../../../../convex/_generated/api';
@@ -54,17 +54,26 @@ export default function RankArenaPage() {
 
   const gameId = params.gameId as Id<'rankGames'>;
 
+  const waitingForLegacyUpgrade = Boolean(guestId && !sessionToken);
+
   const gameState = useQuery(
     api.rank.queries.getGameState,
-    guestId ? { gameId, guestId, locale: lang } : 'skip',
+    waitingForLegacyUpgrade
+      ? 'skip'
+      : {
+          gameId,
+          guestId: guestId ?? undefined,
+          sessionToken: sessionToken ?? undefined,
+          locale: lang,
+        },
   );
 
   const isDuel = Boolean(gameState?.mode === 'duel_private' || gameState?.mode === 'duel_public');
 
   const rematchState = useQuery(
     api.rank.queries.getRematchState,
-    guestId && isDuel && gameState?.status === 'completed'
-      ? { gameId, guestId }
+    guestId && sessionToken && isDuel && gameState?.status === 'completed'
+      ? { gameId, guestId, sessionToken }
       : 'skip',
   );
 
@@ -129,7 +138,9 @@ export default function RankArenaPage() {
     return () => clearTimeout(timer);
   }, [introSecondsLeft]);
 
-  // Authoritative fallback: auto-resolve expired round when deadline has passed
+  const resolveInFlightRef = useRef(false);
+
+  // Authoritative fallback: auto-resolve expired round if server scheduler hasn't transitioned yet
   useEffect(() => {
     if (
       !gameState ||
@@ -141,23 +152,29 @@ export default function RankArenaPage() {
     }
 
     const checkExpired = () => {
-      const isExpired = Date.now() >= (gameState.roundDeadline ?? 0) + SERVER_GRACE_PERIOD_MS;
-      if (isExpired && !isSubmitting) {
+      const isExpired =
+        Date.now() >= (gameState.roundDeadline ?? 0) + SERVER_GRACE_PERIOD_MS + 1500;
+      if (isExpired && !isSubmitting && !resolveInFlightRef.current) {
+        resolveInFlightRef.current = true;
         resolveExpiredMutation({
           gameId,
           guestId,
           sessionToken: sessionToken ?? undefined,
-        }).catch(() => {
-          // ignore error if already resolving
-        });
+        })
+          .catch(() => {
+            // ignore error if already resolving
+          })
+          .finally(() => {
+            resolveInFlightRef.current = false;
+          });
       }
     };
 
-    const interval = setInterval(checkExpired, 1000);
+    const interval = setInterval(checkExpired, 1500);
     return () => clearInterval(interval);
   }, [gameState, gameId, guestId, sessionToken, isSubmitting, resolveExpiredMutation]);
 
-  if (!guestId || gameState === undefined) {
+  if (waitingForLegacyUpgrade || gameState === undefined) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
         <AppIcon icon={CircleNotch} size={32} weight="bold" className="text-game-accent animate-spin" />
@@ -223,7 +240,10 @@ export default function RankArenaPage() {
   }
 
   async function handlePlayAgain() {
-    if (!guestId || !gameState) return;
+    if (!guestId || !gameState) {
+      router.push('/rank');
+      return;
+    }
     try {
       const result = await createSoloMutation({
         guestId,
@@ -377,21 +397,26 @@ export default function RankArenaPage() {
 
   // ── 2. FINAL COMPLETED RESULT SCREEN ──────────────────────────────
   if (gameState.status === 'completed') {
+    const primaryParticipant = userParticipant ?? (isDuel ? participants[0] : participants[0]);
+    const secondaryParticipant = userParticipant
+      ? opponentParticipant
+      : (isDuel ? participants[1] : undefined);
+
     const userSummary = {
-      guestId: userParticipant?.guestId || guestId!,
-      name: userParticipant?.name || 'You',
-      avatarSeed: userParticipant?.avatarSeed || 'you',
-      totalScore: userParticipant?.totalScore || 0,
-      roundScores: userParticipant?.roundScores || [],
+      guestId: primaryParticipant?.guestId || guestId || 'viewer',
+      name: primaryParticipant?.name || 'Player 1',
+      avatarSeed: primaryParticipant?.avatarSeed || 'you',
+      totalScore: primaryParticipant?.totalScore || 0,
+      roundScores: primaryParticipant?.roundScores || [],
     };
 
-    const opponentSummary = opponentParticipant
+    const opponentSummary = secondaryParticipant
       ? {
-          guestId: opponentParticipant.guestId,
-          name: opponentParticipant.name,
-          avatarSeed: opponentParticipant.avatarSeed,
-          totalScore: opponentParticipant.totalScore,
-          roundScores: opponentParticipant.roundScores || [],
+          guestId: secondaryParticipant.guestId,
+          name: secondaryParticipant.name,
+          avatarSeed: secondaryParticipant.avatarSeed,
+          totalScore: secondaryParticipant.totalScore,
+          roundScores: secondaryParticipant.roundScores || [],
         }
       : undefined;
 
@@ -404,10 +429,10 @@ export default function RankArenaPage() {
         roundCount={gameState.roundCount}
         onPlayAgain={handlePlayAgain}
         onGoHome={() => router.push('/rank')}
-        rematchState={rematchState}
-        onRequestRematch={handleRequestRematch}
-        onAcceptRematch={handleAcceptRematch}
-        onDeclineRematch={handleDeclineRematch}
+        rematchState={gameState.isPlayer ? rematchState : undefined}
+        onRequestRematch={gameState.isPlayer ? handleRequestRematch : undefined}
+        onAcceptRematch={gameState.isPlayer ? handleAcceptRematch : undefined}
+        onDeclineRematch={gameState.isPlayer ? handleDeclineRematch : undefined}
         isRematching={isRematching}
       />
     );
@@ -427,7 +452,7 @@ export default function RankArenaPage() {
           category={gameState.question?.category}
           isDuel={isDuel}
           participants={gameState.participants}
-          currentGuestId={guestId}
+          currentGuestId={guestId ?? undefined}
         />
 
         <RankRevealView
@@ -457,7 +482,7 @@ export default function RankArenaPage() {
         category={gameState.question?.category}
         isDuel={isDuel}
         participants={gameState.participants}
-        currentGuestId={guestId}
+        currentGuestId={guestId ?? undefined}
       />
 
       {/* Pre-Round Question Reveal Overlay — Apple Keynote Presentation */}

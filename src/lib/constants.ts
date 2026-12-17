@@ -3,7 +3,7 @@ import type { GameType } from '@/types/game';
 import type { RoomStatus } from '@/types/room';
 
 export const APP_NAME = 'ExtraTime';
-export const APP_DESCRIPTION = 'The premier football strategy and draft arena';
+export const APP_DESCRIPTION = 'The football Snipe, Rank, and Bank It arena';
 
 /** Room code length */
 export const ROOM_CODE_LENGTH = 6;
@@ -132,11 +132,6 @@ export const GAME_TYPE_CONFIG: Record<
     label: 'Penalty Shootout',
     description: 'High-stakes penalty kicks to decide the winner.',
     icon: '⚽',
-  },
-  classic_draft: {
-    label: 'Extra Draft',
-    description: '14-pick tactical draft duel. Formations, chemistry links, and live match showdown.',
-    icon: '⚡',
   },
   bank_it: {
     label: 'Bank It',

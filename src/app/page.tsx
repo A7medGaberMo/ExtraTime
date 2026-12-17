@@ -34,14 +34,12 @@ export default function HomePage() {
   const findSnipeMatch = useMutation(api.rooms.mutations.findOrCreatePublicMatch);
   const createSoloRank = useMutation(api.rank.mutations.createSoloGame);
   const findRankMatch = useMutation(api.rank.mutations.findOrCreatePublicMatch);
-  const findDraftMatch = useMutation(api.draft.mutations.findOrCreatePublicMatch);
   const createSoloBank = useMutation(api.bank.mutations.createSoloGame);
   const findBankMatch = useMutation(api.bank.mutations.findOrCreatePublicMatch);
 
   // Convex Queries (Lightweight queue summaries only)
   const snipeQueueSummary = useQuery(api.rooms.queries.getPublicQueueSummary);
   const rankQueueSummary = useQuery(api.rank.queries.getPublicQueueSummary);
-  const draftQueueSummary = useQuery(api.draft.queries.getPublicQueueSummary);
   const bankQueueSummary = useQuery(api.bank.queries.getPublicQueueSummary);
 
   const poolMode: PoolMode = 'ACTIVE';
@@ -55,7 +53,6 @@ export default function HomePage() {
 
   const waitingSnipe = snipeQueueSummary?.queues[poolMode]?.[11] ?? 0;
   const waitingRank = rankQueueSummary?.waiting3 ?? 0;
-  const waitingDraft = draftQueueSummary?.waitingCount ?? 0;
   const waitingBank = bankQueueSummary?.waitingCount ?? 0;
 
   function triggerActionWithName(mode: GameModeId, variant: 'solo' | 'public' = 'public') {
@@ -94,9 +91,6 @@ export default function HomePage() {
           const result = await findRankMatch({ guestId, sessionToken: actionSessionToken, roundCount: rankRounds });
           router.push(`/rank/${result.gameId}`);
         }
-      } else if (action.mode === 'draft') {
-        const result = await findDraftMatch({ guestId, sessionToken: actionSessionToken });
-        router.push(`/draft/${result.gameId}`);
       } else if (action.mode === 'bank') {
         if (action.variant === 'solo') {
           const result = await createSoloBank({ guestId, sessionToken: actionSessionToken });
@@ -125,7 +119,6 @@ export default function HomePage() {
         queueCounts={{
           snipe: waitingSnipe,
           rank: waitingRank,
-          draft: waitingDraft,
           bank: waitingBank,
         }}
         onPlayMode={triggerActionWithName}

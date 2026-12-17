@@ -1,4 +1,5 @@
 export { GameHubShell, type GameHubShellProps } from './game-hub-shell';
+export { GameArenaShell, type GameArenaShellProps } from './game-arena-shell';
 export { HubEyebrow, type HubEyebrowProps } from './hub-eyebrow';
 export { HubTitle, type HubTitleProps } from './hub-title';
 export { HubVisual, type HubVisualProps } from './hub-visual';
@@ -6,7 +7,6 @@ export { QueuePill, type QueuePillProps } from './queue-pill';
 export { PrimaryActionButton, type PrimaryActionButtonProps } from './primary-action-button';
 export { SecondaryActionButton, type SecondaryActionButtonProps } from './secondary-action-button';
 export { RulesStrip, type RulesStripProps, type RulesStripItem } from './rules-strip';
-export { DraftBoardVisual } from './draft-board-visual';
 export { SnipeRadarVisual } from './snipe-radar-visual';
 export { RankChartVisual } from './rank-chart-visual';
 export { HubSoloButton, RankSoloTile, RankSoloButton, type HubSoloButtonProps, type RankSoloTileProps, type RankSoloButtonProps } from './rank-solo-button';

@@ -78,7 +78,7 @@ export interface SimSynergyBreakdown {
 export interface SimMatchResult {
   matchId: string;
   roomId: string;
-  gameType: 'hidden_bid' | 'penalty_shootout' | 'classic_draft';
+  gameType: 'hidden_bid' | 'penalty_shootout';
   seed: string;
   score: { host: number; guest: number };
   winnerId: string | null; // null on draw
@@ -189,8 +189,12 @@ function computeChemistry(squad: SimPlayer[]): SimSynergyBreakdown {
   let nationChemLinks = 0;
   for (let i = 0; i < squad.length; i++) {
     for (let j = i + 1; j < squad.length; j++) {
-      if (squad[i].club && squad[i].club === squad[j].club) clubChemLinks++;
-      if (squad[i].nation && squad[i].nation === squad[j].nation) nationChemLinks++;
+      const clubA = squad[i].club;
+      const clubB = squad[j].club;
+      if (clubA && clubA !== 'Unknown Club' && clubA === clubB) clubChemLinks++;
+      const nationA = squad[i].nation;
+      const nationB = squad[j].nation;
+      if (nationA && nationA !== 'Unknown Nation' && nationA === nationB) nationChemLinks++;
     }
   }
   const clubChemPoints = Math.min(CHEM_CAP, clubChemLinks * CHEM_CLUB_POINTS);

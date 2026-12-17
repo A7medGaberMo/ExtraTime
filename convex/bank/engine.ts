@@ -49,8 +49,9 @@ export function assemble12QuestionRun(
   ];
   if (combined.length === 0) return [];
   // Ensure array is padded to exactly 12 questions if underfilled
+  const baseLen = combined.length;
   while (combined.length < 12) {
-    combined.push(combined[combined.length % combined.length]);
+    combined.push(combined[combined.length % baseLen]);
   }
   return shuffleArray(combined.slice(0, 12));
 }
@@ -65,14 +66,17 @@ export async function allocateStratifiedQuestions(
   participantIds: Id<'guestUsers'>[],
   isDuel: boolean
 ): Promise<{ runs: Id<'bankQuestions'>[][]; allSelectedIds: Id<'bankQuestions'>[] }> {
-  // 1. Gather recently seen questions for all participants
+  // 1. Gather recently seen questions for all participants in parallel
   const seenQuestionIds = new Set<string>();
-  for (const guestId of participantIds) {
-    const history = await ctx.db
-      .query('guestQuestionHistory')
-      .withIndex('by_guest', (q) => q.eq('guestId', guestId))
-      .first();
-
+  const histories = await Promise.all(
+    participantIds.map((guestId) =>
+      ctx.db
+        .query('guestQuestionHistory')
+        .withIndex('by_guest', (q) => q.eq('guestId', guestId))
+        .first()
+    )
+  );
+  for (const history of histories) {
     if (history?.bankSeenIds) {
       for (const id of history.bankSeenIds) {
         seenQuestionIds.add(id);
@@ -80,35 +84,43 @@ export async function allocateStratifiedQuestions(
     }
   }
 
-  // 2. Fetch active questions by bucket (bounded limit to prevent unbounded memory scans)
-  const fetchBucket = async (difficulty: 'easy' | 'medium' | 'hard', type: 'mcq' | 'tf') => {
+  // 2. Fetch active questions by bucket using mode-scaled repeat-safe headroom
+  // Solo needs 3 MCQ / 1 TF per difficulty; Duel needs 12 MCQ / 4 TF per difficulty.
+  const mcqLimit = isDuel ? 48 : 30;
+  const tfLimit = isDuel ? 18 : 12;
+
+  const fetchBucket = async (
+    difficulty: 'easy' | 'medium' | 'hard',
+    type: 'mcq' | 'tf',
+    limit: number
+  ) => {
     const r = Math.random();
     let questions = await ctx.db
       .query('bankQuestions')
       .withIndex('by_difficulty_type_random', (q) =>
         q.eq('isActive', true).eq('difficulty', difficulty).eq('type', type).gte('randomKey', r)
       )
-      .take(80);
+      .take(limit);
 
-    if (questions.length < 80) {
+    if (questions.length < limit) {
       const wrapAround = await ctx.db
         .query('bankQuestions')
         .withIndex('by_difficulty_type_random', (q) =>
           q.eq('isActive', true).eq('difficulty', difficulty).eq('type', type).lt('randomKey', r)
         )
-        .take(80 - questions.length);
+        .take(limit - questions.length);
       questions = [...questions, ...wrapAround];
     }
     return questions;
   };
 
   const [easyMcqAll, easyTfAll, medMcqAll, medTfAll, hardMcqAll, hardTfAll] = await Promise.all([
-    fetchBucket('easy', 'mcq'),
-    fetchBucket('easy', 'tf'),
-    fetchBucket('medium', 'mcq'),
-    fetchBucket('medium', 'tf'),
-    fetchBucket('hard', 'mcq'),
-    fetchBucket('hard', 'tf'),
+    fetchBucket('easy', 'mcq', mcqLimit),
+    fetchBucket('easy', 'tf', tfLimit),
+    fetchBucket('medium', 'mcq', mcqLimit),
+    fetchBucket('medium', 'tf', tfLimit),
+    fetchBucket('hard', 'mcq', mcqLimit),
+    fetchBucket('hard', 'tf', tfLimit),
   ]);
 
   const runsCount = isDuel ? 4 : 1;

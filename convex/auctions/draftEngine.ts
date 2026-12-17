@@ -160,15 +160,15 @@ function planTierBudget(
       BRONZE: 0,
     };
   } else if (isActiveMode) {
-    // Active Stars: 88% Elite+ (Ultimate, Master, Elite), 12% Gold, 0% Silver
+    // Active Stars: 90% Elite+ (Ultimate, Master, Elite), 8% Gold, 2% Silver
     idealRatios = {
       ICON: 0,
       HERO: 0,
       ULTIMATE: 0.32,
       MASTER: 0.32,
       ELITE: 0.26,
-      GOLD: 0.8,
-      SILVER: .2,
+      GOLD: 0.08,
+      SILVER: 0.02,
       BRONZE: 0,
     };
   } else {

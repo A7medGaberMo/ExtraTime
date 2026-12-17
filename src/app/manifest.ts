@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'ExtraTime | Live Multiplayer Football Strategy & Trivia',
     short_name: 'ExtraTime',
     description:
-      'Draft legendary football icons in real-time Snipe auctions and compete in official Rank trivia duels.',
+      'Compete in Snipe auctions, official Rank trivia duels, and Bank It challenges.',
     start_url: '/',
     display: 'standalone',
     background_color: ET_CANVAS,

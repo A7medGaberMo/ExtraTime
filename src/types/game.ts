@@ -4,7 +4,6 @@
 export type GameType =
   | 'hidden_bid'
   | 'penalty_shootout'
-  | 'classic_draft'
   | 'bank_it';
 
 /** Base configuration for any game mode */
@@ -46,18 +45,6 @@ export const GAME_REGISTRY: Record<GameType, GameConfig> = {
     icon: 'Target',
     isAvailable: false,
     routePrefix: '/shootout',
-  },
-  classic_draft: {
-    type: 'classic_draft',
-    label: 'Extra Draft',
-    badgeLabel: '⚡ EXTRA DRAFT',
-    description:
-      'Pick formations, captain superstars, draft your Starting XI slot-by-slot, and duel squads.',
-    minPlayers: 1,
-    maxPlayers: 2,
-    icon: 'Lightning',
-    isAvailable: true,
-    routePrefix: '/draft',
   },
   bank_it: {
     type: 'bank_it',

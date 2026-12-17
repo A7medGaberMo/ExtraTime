@@ -191,11 +191,6 @@
   --et-pitch-from: #080d16;
   --et-pitch-via: #05080e;
   --et-pitch-to: #020306;
-  /* Football-green pitch (Draft board) — kept distinct from the navy pitch */
-  --et-pitch-green-from: #03130a;
-  --et-pitch-green-via: #072414;
-  --et-pitch-green-to: #03130a;
-
   /* Entity avatar surfaces */
   --et-entity-bg: #18181b;
   --et-entity-bg-2: #141416;
@@ -224,16 +219,6 @@
   --game-on-accent: #083344;
 }
 
-[data-game='draft'] {
-  --game-accent: #34d399;
-  --game-accent-light: #a7f3d0;
-  --game-accent-deep: #047857;
-  --game-grad-from: #059669;
-  --game-grad-to: #064e3b;
-  --game-glow: rgba(52, 211, 153, 0.25);
-  --game-tint: rgba(52, 211, 153, 0.12);
-  --game-on-accent: #022c22;
-}
 
 [data-game='bank'] {
   --game-accent: #fb7185;

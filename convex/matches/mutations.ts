@@ -5,6 +5,7 @@ import { GenericMutationCtx } from 'convex/server';
 import { simulateTacticalMatch, SimPlayer, SimTier } from '../../src/core/simulation/match-simulator';
 import { isAuctionParticipant } from '../auctions/sealedView';
 import { buildSquadSnapshot } from './helpers';
+import { verifyGuestSession } from '../lib/auth';
 
 // ── Helpers ──────────────────────────────────────────────────────
 
@@ -53,17 +54,6 @@ async function ensureMatch(
 
 // ── Mutations ────────────────────────────────────────────────────
 
-export const createFromAuction = mutation({
-  args: {
-    roomId: v.id('rooms'),
-  },
-  handler: async (ctx, args) => {
-    const auction = await getCompletedAuction(ctx, args.roomId);
-    const match = await ensureMatch(ctx, auction, args.roomId);
-    return match._id;
-  },
-});
-
 /**
  * Atomic Convex Simulation Trigger: hydrates both final squads, executes the
  * deterministic tactical engine with the room seed and persists the canonical
@@ -75,8 +65,10 @@ export const runSimulation = mutation({
   args: {
     roomId: v.id('rooms'),
     userId: v.id('guestUsers'),
+    sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    await verifyGuestSession(ctx, args.userId, args.sessionToken);
     const auction = await getCompletedAuction(ctx, args.roomId);
 
     if (!isAuctionParticipant(auction, args.userId)) {
@@ -94,14 +86,12 @@ export const runSimulation = mutation({
     let guestSquadSnapshot = match.guestSquadSnapshot;
 
     if (!hostSquadSnapshot || !guestSquadSnapshot) {
-      // Fallback for old matches without snapshots
       hostSquadSnapshot = await buildSquadSnapshot(ctx, match.hostSquad);
       guestSquadSnapshot = await buildSquadSnapshot(ctx, match.guestSquad);
-      // Backfill the document
       await ctx.db.patch(match._id, { hostSquadSnapshot, guestSquadSnapshot });
     }
 
-    const hostPlayers: SimPlayer[] = hostSquadSnapshot.map(p => ({
+    const hostPlayers: SimPlayer[] = hostSquadSnapshot.map((p) => ({
       id: p.playerId,
       name: p.name,
       tier: p.tier as SimTier,
@@ -109,8 +99,8 @@ export const runSimulation = mutation({
       club: p.club,
       nation: p.nation,
     }));
-    
-    const guestPlayers: SimPlayer[] = guestSquadSnapshot.map(p => ({
+
+    const guestPlayers: SimPlayer[] = guestSquadSnapshot.map((p) => ({
       id: p.playerId,
       name: p.name,
       tier: p.tier as SimTier,
@@ -148,4 +138,3 @@ export const runSimulation = mutation({
     return { matchId: match._id, simulation, cached: false };
   },
 });
-

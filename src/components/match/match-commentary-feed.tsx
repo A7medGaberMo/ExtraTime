@@ -3,12 +3,15 @@
 import type { MatchSimulationResult } from '@/core/simulation/simulation.interface';
 import { SoccerBall, ShieldCheck } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
+import { useI18n } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 
 export interface MatchCommentaryFeedProps {
   simulation: Pick<MatchSimulationResult, 'timeline' | 'score' | 'isShootout' | 'shootoutScore'>;
   hostName: string;
   guestName: string;
   revealedCount?: number;
+  viewerIsHost?: boolean;
 }
 
 export function MatchCommentaryFeed({
@@ -16,98 +19,117 @@ export function MatchCommentaryFeed({
   hostName,
   guestName,
   revealedCount = Infinity,
+  viewerIsHost = true,
 }: MatchCommentaryFeedProps) {
-  // Filter timeline strictly to goals and decisive penalties only
-  const allGoalEvents = simulation.timeline.filter(
+  const { t } = useI18n();
+
+  // Slice the full timeline FIRST so late-minute goals never spoil the live scoreboard
+  const revealedTimeline = Number.isFinite(revealedCount)
+    ? simulation.timeline.slice(0, revealedCount)
+    : simulation.timeline;
+
+  const events = revealedTimeline.filter(
     (e) => e.type === 'GOAL' || e.type === 'PENALTY_SHOOTOUT',
   );
-  const events = allGoalEvents.slice(0, revealedCount);
+
   const teamLabel = (team: 'host' | 'guest') => (team === 'host' ? hostName : guestName);
+  const countLabel =
+    events.length === 1
+      ? t('results.commentary.goalSingular')
+      : t('results.commentary.goalPlural', { count: events.length });
 
   return (
-    <div className="bg-canvas/85 rounded-2xl border border-white/10 p-3.5 sm:p-4 shadow-xl backdrop-blur-xl select-none">
+    <div className="arena-surface rounded-2xl p-3.5 sm:p-4 select-none">
       <div className="mb-2.5 flex items-center justify-between border-b border-white/[0.08] pb-2">
         <div className="flex items-center gap-1.5">
           <AppIcon icon={SoccerBall} size={15} weight="duotone" className="text-game-accent" />
-          <span className="text-white text-[11px] font-black tracking-widest uppercase font-display">
-            Match Goals Timeline
+          <span className="text-white text-xs font-black tracking-wider uppercase font-display">
+            {t('results.commentary.title')}
           </span>
         </div>
-        <span className="text-muted/60 text-[9px] font-bold tracking-widest uppercase font-stats">
-          {events.length} {events.length === 1 ? 'Goal' : 'Goals'}
+        <span className="text-[#9AA0AE] text-[10px] font-bold tracking-wider uppercase font-stats tabular-nums">
+          {countLabel}
         </span>
       </div>
 
       {events.length === 0 ? (
         <div className="py-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-surface/60 px-3 py-1.5 text-xs text-muted">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#07090F]/70 px-3.5 py-2 text-xs text-[#C5CAD6]">
             <AppIcon icon={ShieldCheck} size={16} weight="duotone" className="text-game-accent" />
-            <span className="font-stats text-[10px] font-bold uppercase tracking-wider">
-              Defensive Masterclass · Clean Sheet Duel
+            <span className="font-stats text-[11px] font-bold uppercase tracking-wider">
+              {t('results.commentary.cleanSheet')}
             </span>
           </div>
         </div>
       ) : (
-        <div className="space-y-2 py-1">
+        <div className="space-y-2 py-0.5">
           {events.map((event) => {
-            const isHost = event.team === 'host';
-            const scorerName = event.player?.name || 'Scorer';
+            const isViewerTeam = viewerIsHost ? event.team === 'host' : event.team === 'guest';
+            const scorerName = event.player?.name || t('results.commentary.scorerFallback');
             const assistName = event.assistPlayer?.name;
 
             return (
               <div
                 key={event.id}
-                className={`flex items-center gap-2 rounded-xl p-2 transition-all ${
-                  isHost
-                    ? 'border border-game-accent/30 bg-game-accent/[0.06] justify-start'
-                    : 'border border-danger/30 bg-danger/[0.06] justify-end flex-row-reverse'
-                }`}
+                className={cn(
+                  'flex items-center gap-2.5 rounded-xl border border-s-2 p-2.5 transition-all',
+                  isViewerTeam
+                    ? 'border-game-accent/25 border-s-game-accent bg-game-accent/[0.06]'
+                    : 'border-rose-500/25 border-s-rose-400 bg-rose-500/[0.06]',
+                )}
               >
                 {/* Minute Badge */}
                 <span
-                  className={`flex h-6 min-w-[28px] items-center justify-center rounded-lg px-1.5 text-[10px] font-black font-stats ${
-                    isHost ? 'bg-game-accent text-game-on-accent shadow-sm' : 'bg-danger text-white shadow-sm'
-                  }`}
+                  className={cn(
+                    'flex h-7 min-w-[32px] shrink-0 items-center justify-center rounded-lg px-1.5 text-[11px] font-black font-stats tabular-nums',
+                    isViewerTeam
+                      ? 'bg-game-accent text-[#07090F]'
+                      : 'bg-rose-500 text-white',
+                  )}
                 >
-                  {event.minute}&apos;
+                  <bdi dir="ltr">{event.minute}&apos;</bdi>
                 </span>
 
-                {/* Scorer & Team Info */}
-                <div className={`flex flex-col min-w-0 ${isHost ? 'text-start' : 'text-end'}`}>
-                  <div className="flex items-center gap-1.5">
+                {/* Scorer & Assist */}
+                <div className="flex flex-col min-w-0 flex-1 text-start">
+                  <div className="flex items-center gap-1.5 min-w-0">
                     <AppIcon
                       icon={SoccerBall}
                       size={12}
                       weight="fill"
-                      className={isHost ? 'text-game-accent shrink-0' : 'text-danger shrink-0'}
+                      className={isViewerTeam ? 'text-game-accent shrink-0' : 'text-rose-400 shrink-0'}
                     />
-                    <span className="text-xs font-black text-white truncate max-w-[140px] sm:max-w-[180px]">
+                    <span className="text-xs font-black text-white truncate">
                       {scorerName}
                     </span>
                     <span
-                      className={`text-[8.5px] font-black tracking-wider uppercase font-stats ${
-                        isHost ? 'text-game-accent' : 'text-danger'
-                      }`}
+                      className={cn(
+                        'text-[10px] font-bold tracking-wider uppercase font-stats truncate',
+                        isViewerTeam ? 'text-game-accent' : 'text-rose-400',
+                      )}
                     >
-                      ({teamLabel(event.team)})
+                      · {teamLabel(event.team)}
                     </span>
                   </div>
                   {assistName && (
-                    <span className="text-[9.5px] text-muted font-medium truncate">
-                      Assist: {assistName}
+                    <span className="text-[10.5px] text-[#9AA0AE] font-medium truncate">
+                      {t('results.commentary.assist', { name: assistName })}
                     </span>
                   )}
                 </div>
 
                 {/* Score Snapshot Pill */}
                 <div
-                  className={`ms-auto shrink-0 rounded-lg border px-2 py-0.5 text-[10px] font-black font-stats ${
-                    isHost
-                      ? 'border-game-accent/30 bg-canvas text-game-accent'
-                      : 'border-danger/30 bg-canvas text-danger'
-                  }`}
+                  className={cn(
+                    'shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-black font-stats tabular-nums bg-[#07090F]/85',
+                    isViewerTeam
+                      ? 'border-game-accent/30 text-game-accent'
+                      : 'border-rose-500/30 text-rose-400',
+                  )}
                 >
-                  {event.scoreSnapshot.host} - {event.scoreSnapshot.guest}
+                  <bdi dir="ltr">
+                    {event.scoreSnapshot.host} - {event.scoreSnapshot.guest}
+                  </bdi>
                 </div>
               </div>
             );

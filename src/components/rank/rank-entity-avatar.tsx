@@ -6,7 +6,7 @@ import { AppIcon } from '@/components/ui/app-icon';
 import { getEntityVisual } from '@/lib/rank-assets';
 
 export interface RankMedia {
-  type: 'player' | 'club' | 'nation' | 'tournament' | 'custom' | 'stint';
+  type: 'player' | 'club' | 'nation' | 'tournament' | 'custom' | 'stint' | 'flag';
   primaryUrl?: string;
   secondaryBadgeUrl?: string;
   fallbackText?: string;
@@ -57,6 +57,7 @@ export function RankEntityAvatar({ media, name, size = 'md' }: RankEntityAvatarP
       case 'club':
         return 'bg-[var(--et-entity-bg)] border-white/10 text-white';
       case 'nation':
+      case 'flag':
         return 'bg-[var(--et-entity-bg)] border-white/10 text-white';
       case 'tournament':
         return 'bg-tier-gold/40 border-tier-gold/30 text-tier-gold';
@@ -72,6 +73,7 @@ export function RankEntityAvatar({ media, name, size = 'md' }: RankEntityAvatarP
       case 'club':
         return <AppIcon icon={Shield} size={iconSizes} weight="duotone" className="text-white drop-shadow" />;
       case 'nation':
+      case 'flag':
         return <AppIcon icon={Flag} size={iconSizes} weight="duotone" className="text-tier-hero" />;
       case 'tournament':
         return <AppIcon icon={Trophy} size={iconSizes} weight="duotone" className="text-tier-gold" />;
@@ -84,7 +86,7 @@ export function RankEntityAvatar({ media, name, size = 'md' }: RankEntityAvatarP
 
   const targetImageUrl = media?.primaryUrl || (!imgError ? visual?.imageUrl : undefined);
   const isClubOrTournament = media?.type === 'club' || media?.type === 'tournament';
-  const isNation = media?.type === 'nation';
+  const isNation = media?.type === 'nation' || media?.type === 'flag';
 
   return (
     <div className="relative shrink-0 select-none">

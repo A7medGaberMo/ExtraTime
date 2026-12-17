@@ -111,8 +111,8 @@ export function SpectatorArena({
     }
   }, [lastAction]);
 
-  const isDisconnected = secondsDisconnected >= 10;
-  const canClaimAbandon = secondsDisconnected >= 30;
+  const isDisconnected = secondsDisconnected >= 65;
+  const canClaimAbandon = secondsDisconnected >= 90;
   const isSprintComplete = currentQuestionIndex >= 12;
 
   return (

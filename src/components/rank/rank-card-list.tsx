@@ -34,7 +34,7 @@ interface RankCardListProps {
     name: string;
     subText?: string;
     media: {
-      type: 'player' | 'club' | 'nation' | 'tournament' | 'custom' | 'stint';
+      type: 'player' | 'club' | 'nation' | 'tournament' | 'custom' | 'stint' | 'flag';
       fallbackText?: string;
       primaryUrl?: string;
       secondaryBadgeUrl?: string;

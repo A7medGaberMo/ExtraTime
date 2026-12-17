@@ -1,38 +1,52 @@
 import { query } from '../_generated/server';
 import { Id } from '../_generated/dataModel';
 import { v } from 'convex/values';
+import { verifyGuestSessionQuery } from '../lib/auth';
+import { PUBLIC_QUEUE_SUMMARY_CAP, PUBLIC_QUEUE_TTL_MS } from '../lib/queue';
 
 type PoolMode = 'GLOBAL' | 'ACTIVE' | 'EPL' | 'EGYPT' | 'ICONS';
 type PublicQueueSummary = Record<PoolMode, Record<5 | 11, number>>;
 
+/**
+ * Returns minimal lobby metadata for joining a Snipe room by code.
+ * Never leaks hostId, guestId, or rematch metadata.
+ */
 export const getByCode = query({
   args: { code: v.string() },
   handler: async (ctx, args) => {
     const code = args.code.trim().toUpperCase();
-    return await ctx.db
+    const room = await ctx.db
       .query('rooms')
       .withIndex('by_code', (q) => q.eq('code', code))
       .first();
-  },
-});
+    if (!room) return null;
 
-export const getById = query({
-  args: { id: v.id('rooms') },
-  handler: async (ctx, args) => {
-    return await ctx.db.get(args.id);
+    return {
+      _id: room._id,
+      code: room.code,
+      status: room.status,
+      isFull: Boolean(room.guestId),
+      settings: {
+        matchSize: room.settings.matchSize,
+        startingBudget: room.settings.startingBudget,
+        poolMode: room.settings.poolMode,
+      },
+    };
   },
 });
 
 export const getPublicQueueSummary = query({
   args: {},
   handler: async (ctx) => {
-    const now = Date.now();
-    const rooms = await ctx.db
+    const cutoff = Date.now() - PUBLIC_QUEUE_TTL_MS;
+    const freshRooms = await ctx.db
       .query('rooms')
-      .withIndex('by_public_status', (q) => q.eq('isPublic', true).eq('status', 'waiting'))
-      .take(100);
+      .withIndex('by_public_status_created', (q) =>
+        q.eq('isPublic', true).eq('status', 'waiting').gt('createdAt', cutoff),
+      )
+      .order('desc')
+      .take(PUBLIC_QUEUE_SUMMARY_CAP);
 
-    const freshRooms = rooms.filter((room) => room.createdAt > now - 3 * 60 * 1000);
     const queues: PublicQueueSummary = {
       GLOBAL: { 5: 0, 11: 0 },
       ACTIVE: { 5: 0, 11: 0 },
@@ -63,12 +77,20 @@ export const getPublicQueueSummary = query({
   },
 });
 
+/**
+ * O(1) per-user active match lookup across all 4 game modes.
+ * Uses strictly user-scoped compound indexes (by_host_status / by_player1_status / by_player2_status)
+ * so mutations by other players NEVER invalidate this subscription.
+ */
 export const getUserActiveMatch = query({
-  args: { guestId: v.optional(v.string()) },
+  args: {
+    guestId: v.optional(v.string()),
+    sessionToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
-    if (!args.guestId) return null;
-    const guestId = ctx.db.normalizeId('guestUsers', args.guestId);
-    if (!guestId) return null;
+    const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
+    if (!verifiedGuest) return null;
+    const guestId = verifiedGuest._id;
 
     const now = Date.now();
     const maxAgeMs = 45 * 60 * 1000; // 45 minutes limit for active game retention
@@ -120,119 +142,109 @@ export const getUserActiveMatch = query({
       }
     }
 
-    // 2. Check Rank duel / solo games (indexed by status)
-    const [roundActiveGames, roundRevealGames, waitingGames] = await Promise.all([
+    // 2. Check Rank games via user-scoped compound indexes (zero cross-user invalidation)
+    const candidateRankGames = await Promise.all([
       ctx.db
         .query('rankGames')
-        .withIndex('by_status', (q) => q.eq('status', 'round_active'))
-        .take(10),
+        .withIndex('by_player1_status', (q) =>
+          q.eq('player1Id', guestId).eq('status', 'round_active'),
+        )
+        .first(),
       ctx.db
         .query('rankGames')
-        .withIndex('by_status', (q) => q.eq('status', 'round_reveal'))
-        .take(10),
+        .withIndex('by_player1_status', (q) =>
+          q.eq('player1Id', guestId).eq('status', 'round_reveal'),
+        )
+        .first(),
       ctx.db
         .query('rankGames')
-        .withIndex('by_status', (q) => q.eq('status', 'waiting'))
-        .take(10),
+        .withIndex('by_player1_status', (q) => q.eq('player1Id', guestId).eq('status', 'waiting'))
+        .first(),
+      ctx.db
+        .query('rankGames')
+        .withIndex('by_player2_status', (q) =>
+          q.eq('player2Id', guestId).eq('status', 'round_active'),
+        )
+        .first(),
+      ctx.db
+        .query('rankGames')
+        .withIndex('by_player2_status', (q) =>
+          q.eq('player2Id', guestId).eq('status', 'round_reveal'),
+        )
+        .first(),
     ]);
 
-    const candidateRankGames = [...roundActiveGames, ...roundRevealGames, ...waitingGames];
-    for (const game of candidateRankGames) {
-      if (game.createdAt < now - maxAgeMs) continue;
-      const isParticipant = game.participants?.some((p) => p.guestId === guestId);
-      if (isParticipant) {
-        return {
-          type: 'rank' as const,
-          id: game._id,
-          code: game.code,
-          status: game.status,
-          mode: game.mode,
-          roundCount: game.roundCount,
-          currentRound: (game.currentRoundIndex ?? 0) + 1,
-          isHost: game.participants[0]?.guestId === guestId,
-          createdAt: game.createdAt,
-        };
-      }
+    const activeRank = candidateRankGames.find((g) => g !== null && g.createdAt >= now - maxAgeMs);
+    if (activeRank) {
+      return {
+        type: 'rank' as const,
+        id: activeRank._id,
+        code: activeRank.code,
+        status: activeRank.status,
+        mode: activeRank.mode,
+        roundCount: activeRank.roundCount,
+        currentRound: (activeRank.currentRoundIndex ?? 0) + 1,
+        isHost: activeRank.participants[0]?.guestId === guestId,
+        createdAt: activeRank.createdAt,
+      };
     }
 
-    // 3. Check Draft duel / solo games
-    const [draftWaiting, draftFormation, draftDrafting, draftSwapping] = await Promise.all([
-      ctx.db
-        .query('draftGames')
-        .withIndex('by_status', (q) => q.eq('status', 'waiting'))
-        .take(10),
-      ctx.db
-        .query('draftGames')
-        .withIndex('by_status', (q) => q.eq('status', 'formation'))
-        .take(10),
-      ctx.db
-        .query('draftGames')
-        .withIndex('by_status', (q) => q.eq('status', 'drafting'))
-        .take(10),
-      ctx.db
-        .query('draftGames')
-        .withIndex('by_status', (q) => q.eq('status', 'swapping'))
-        .take(10),
-    ]);
-
-    const candidateDraftGames = [
-      ...draftWaiting,
-      ...draftFormation,
-      ...draftDrafting,
-      ...draftSwapping,
-    ];
-    for (const game of candidateDraftGames) {
-      if (game.createdAt < now - maxAgeMs) continue;
-      const isParticipant = game.participants?.some((p) => p.guestId === guestId);
-      if (isParticipant) {
-        const p = game.participants.find((p) => p.guestId === guestId);
-        return {
-          type: 'draft' as const,
-          id: game._id,
-          code: game.code,
-          status: game.status,
-          mode: game.mode,
-          currentSlotIndex: p?.currentSlotIndex ?? 0,
-          totalPicks: 14,
-          isHost: game.participants[0]?.guestId === guestId,
-          createdAt: game.createdAt,
-        };
-      }
-    }
-
-    // 4. Check Bank duel / solo games using indexed player lookups
-    const [bankAsP1, bankAsP2] = await Promise.all([
+    // 3. Check Bank games via user-scoped compound indexes
+    const candidateBankGames = await Promise.all([
       ctx.db
         .query('bankGames')
-        .withIndex('by_player1', (q) => q.eq('player1Id', guestId))
-        .order('desc')
-        .take(5),
+        .withIndex('by_player1_status', (q) =>
+          q.eq('player1Id', guestId).eq('status', 'in_progress'),
+        )
+        .first(),
       ctx.db
         .query('bankGames')
-        .withIndex('by_player2', (q) => q.eq('player2Id', guestId))
-        .order('desc')
-        .take(5),
+        .withIndex('by_player1_status', (q) =>
+          q.eq('player1Id', guestId).eq('status', 'sudden_death'),
+        )
+        .first(),
+      ctx.db
+        .query('bankGames')
+        .withIndex('by_player1_status', (q) =>
+          q.eq('player1Id', guestId).eq('status', 'round_break'),
+        )
+        .first(),
+      ctx.db
+        .query('bankGames')
+        .withIndex('by_player1_status', (q) => q.eq('player1Id', guestId).eq('status', 'waiting'))
+        .first(),
+      ctx.db
+        .query('bankGames')
+        .withIndex('by_player2_status', (q) =>
+          q.eq('player2Id', guestId).eq('status', 'in_progress'),
+        )
+        .first(),
+      ctx.db
+        .query('bankGames')
+        .withIndex('by_player2_status', (q) =>
+          q.eq('player2Id', guestId).eq('status', 'sudden_death'),
+        )
+        .first(),
+      ctx.db
+        .query('bankGames')
+        .withIndex('by_player2_status', (q) =>
+          q.eq('player2Id', guestId).eq('status', 'round_break'),
+        )
+        .first(),
     ]);
 
-    const activeStatuses = new Set(['waiting', 'in_progress', 'round_break', 'sudden_death']);
-    const candidateBankGames = [...bankAsP1, ...bankAsP2].filter(
-      (g) => activeStatuses.has(g.status) && g.createdAt >= now - maxAgeMs
-    );
-
-    for (const game of candidateBankGames) {
-      const isParticipant = game.participants?.some((p) => p.guestId === guestId);
-      if (isParticipant) {
-        return {
-          type: 'bank' as const,
-          id: game._id,
-          code: game.code,
-          status: game.status,
-          mode: game.mode,
-          currentRound: game.currentRound,
-          isHost: game.participants[0]?.guestId === guestId,
-          createdAt: game.createdAt,
-        };
-      }
+    const activeBank = candidateBankGames.find((g) => g !== null && g.createdAt >= now - maxAgeMs);
+    if (activeBank) {
+      return {
+        type: 'bank' as const,
+        id: activeBank._id,
+        code: activeBank.code,
+        status: activeBank.status,
+        mode: activeBank.mode,
+        currentRound: activeBank.currentRound,
+        isHost: activeBank.participants[0]?.guestId === guestId,
+        createdAt: activeBank.createdAt,
+      };
     }
 
     return null;
@@ -241,29 +253,33 @@ export const getUserActiveMatch = query({
 
 /**
  * Reactive rematch invite state for the result page.
- * Both players subscribe; returns null if no rematch has been requested.
+ * Restricted strictly to verified participants of the completed room.
  */
 export const getRematchState = query({
   args: {
     roomId: v.id('rooms'),
     userId: v.id('guestUsers'),
+    sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const verified = await verifyGuestSessionQuery(ctx, args.userId, args.sessionToken);
+    if (!verified) return { status: 'none' as const };
+
     const room = await ctx.db.get(args.roomId);
     if (!room) return null;
+    if (room.hostId !== verified._id && room.guestId !== verified._id) {
+      return { status: 'none' as const };
+    }
 
-    const rematchRoomId = (room as Record<string, unknown>).rematchRoomId;
+    const rematchRoomId = room.rematchRoomId;
     if (!rematchRoomId) return { status: 'none' as const };
 
     const rematchRoom = await ctx.db.get(rematchRoomId as Id<'rooms'>);
     if (!rematchRoom) return { status: 'none' as const };
 
-    const inviterId = (rematchRoom as Record<string, unknown>).rematchInviterId as
-      | Id<'guestUsers'>
-      | undefined;
-    const iAmInviter = inviterId === args.userId;
+    const inviterId = rematchRoom.rematchInviterId;
+    const iAmInviter = inviterId === verified._id;
 
-    // Fetch inviter's nickname for the UI
     const inviterUser = inviterId ? await ctx.db.get(inviterId) : null;
     const inviterName = inviterUser?.nickname ?? 'Opponent';
 
@@ -294,7 +310,6 @@ export const getRematchState = query({
       };
     }
 
-    // completed or unknown
     return { status: 'none' as const };
   },
 });

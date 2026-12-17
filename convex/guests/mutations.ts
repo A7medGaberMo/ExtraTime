@@ -1,6 +1,14 @@
 import { mutation } from '../_generated/server';
 import { v } from 'convex/values';
-import { generateSessionToken } from '../lib/auth';
+import { generateSessionToken, timingSafeEqual, verifyGuestSession } from '../lib/auth';
+
+function sanitizeNickname(raw: string): string {
+  return raw.trim().slice(0, 24) || 'Guest Manager';
+}
+
+function sanitizeAvatarSeed(raw: string, fallback: string): string {
+  return raw.trim().slice(0, 64) || fallback;
+}
 
 export const create = mutation({
   args: {
@@ -9,9 +17,12 @@ export const create = mutation({
   },
   handler: async (ctx, args) => {
     const now = Date.now();
+    const nickname = sanitizeNickname(args.nickname);
+    const avatarSeed = sanitizeAvatarSeed(args.avatarSeed, nickname);
     const sessionToken = generateSessionToken();
     const guestId = await ctx.db.insert('guestUsers', {
-      ...args,
+      nickname,
+      avatarSeed,
       sessionToken,
       createdAt: now,
       lastActiveAt: now,
@@ -35,7 +46,11 @@ export const ensure = mutation({
     if (existingId && args.sessionToken) {
       const existing = await ctx.db.get(existingId);
 
-      if (existing && existing.sessionToken && existing.sessionToken === args.sessionToken) {
+      if (
+        existing &&
+        existing.sessionToken &&
+        timingSafeEqual(args.sessionToken, existing.sessionToken)
+      ) {
         await ctx.db.patch(existingId, {
           lastActiveAt: Date.now(),
           nickname: args.nickname.trim().slice(0, 24) || existing.nickname,
@@ -44,12 +59,13 @@ export const ensure = mutation({
       }
     }
 
-
     const now = Date.now();
+    const nickname = sanitizeNickname(args.nickname);
+    const avatarSeed = sanitizeAvatarSeed(args.avatarSeed, nickname);
     const sessionToken = generateSessionToken();
     const newId = await ctx.db.insert('guestUsers', {
-      nickname: args.nickname,
-      avatarSeed: args.avatarSeed,
+      nickname,
+      avatarSeed,
       sessionToken,
       createdAt: now,
       lastActiveAt: now,
@@ -60,8 +76,12 @@ export const ensure = mutation({
 });
 
 export const updateLastActive = mutation({
-  args: { id: v.id('guestUsers') },
+  args: {
+    id: v.id('guestUsers'),
+    sessionToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
+    await verifyGuestSession(ctx, args.id, args.sessionToken);
     await ctx.db.patch(args.id, { lastActiveAt: Date.now() });
   },
 });

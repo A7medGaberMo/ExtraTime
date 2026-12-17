@@ -25,24 +25,32 @@ import {
   Lock,
   LockKey,
   Shield,
-  CurrencyDollar,
   SignOut,
   WarningCircle,
   Snowflake,
+  ArrowRight,
+  ArrowLeft,
 } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
 import { Button } from '@/components/ui/button';
 import { StatPill } from '@/components/ui/stat-pill';
 import { ModalShell } from '@/components/ui/modal-shell';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import {
+  GameArenaShell,
+  HubEyebrow,
+  SnipeRadarVisual,
+} from '@/components/hub';
 import { useToast } from '@/components/shared/toast';
 import { useI18n } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 
 const BLIND_PHASE_SECONDS = 30;
 
 export default function AuctionPage({ params }: { params: Promise<{ roomId: string }> }) {
   const { roomId } = use(params);
   const router = useRouter();
-  const { t, lang } = useI18n();
+  const { t, isRTL } = useI18n();
   const { toast } = useToast();
   const { guestId, sessionToken } = useGuestSession(true);
   const [codeCopied, setCodeCopied] = useState(false);
@@ -54,18 +62,22 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
   const completedTriggeredRef = useRef(false);
   const audioRef = useRef(false);
 
+  const waitingForLegacyUpgrade = Boolean(guestId && !sessionToken);
+
   const state = useQuery(
     api.auctions.queries.getState,
-    guestId && roomId ? { roomId: roomId as Id<'rooms'>, userId: guestId } : 'skip',
+    guestId && sessionToken && roomId
+      ? { roomId: roomId as Id<'rooms'>, userId: guestId, sessionToken }
+      : 'skip',
   );
 
   // Detect match abandonment → notify and return directly to snipe hub
   useEffect(() => {
     if (state?.room?.status === 'abandoned') {
-      toast(lang === 'ar' ? 'تم إلغاء الماتش' : 'Match cancelled', 'info');
+      toast(t('auction.matchCancelled'), 'info');
       router.replace('/snipe');
     }
-  }, [state?.room?.status, router, toast, lang]);
+  }, [state?.room?.status, router, toast, t]);
 
   // Detect auction completion → show final round reveal before redirect
   useEffect(() => {
@@ -93,9 +105,8 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
 
   const handleExitOrCancel = useCallback(async () => {
     setShowExitModal(false);
-    // Direct cancel: instant route to Snipe hub without delay or waiting for next round
     router.replace('/snipe');
-    toast(lang === 'ar' ? 'تم إلغاء الماتش' : 'Match cancelled', 'info');
+    toast(t('auction.matchCancelled'), 'info');
     if (guestId && roomId) {
       abandonMatch({
         guestId,
@@ -110,7 +121,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
         }).catch(() => {});
       });
     }
-  }, [abandonMatch, cancelRoom, guestId, roomId, sessionToken, lang, toast, router]);
+  }, [abandonMatch, cancelRoom, guestId, roomId, sessionToken, t, toast, router]);
 
   const [bidAmount, setBidAmount] = useState<number>(0);
   const [lockedAmount, setLockedAmount] = useState<number | null>(null);
@@ -124,7 +135,6 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
     const cur = state.auction.currentRound;
     const prev = prevRoundRef.current;
     if (prev !== null && cur > prev) setShowReveal(true);
-    // Reset per-round submit state when a fresh locked round starts.
     if (prev !== null && cur !== prev) {
       const budget = state.me?.budget ?? 0;
       const passes = state.me?.passesUsed ?? 0;
@@ -142,20 +152,20 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
     setIsActivatingPerk(true);
     setError(null);
     try {
-      await mutatePerk({ 
-        roomId: roomId as Id<'rooms'>, 
+      await mutatePerk({
+        roomId: roomId as Id<'rooms'>,
         userId: guestId,
-        sessionToken: sessionToken ?? undefined
+        sessionToken: sessionToken ?? undefined,
       });
     } catch (e: unknown) {
-      setError((e as { message?: string }).message || 'Could not activate perk');
+      setError((e as { message?: string }).message || t('auction.perkError'));
     } finally {
       setIsActivatingPerk(false);
     }
-  }, [mutatePerk, guestId, sessionToken, isActivatingPerk, roomId, state?.me?.perkUsed]);
+  }, [mutatePerk, guestId, sessionToken, isActivatingPerk, roomId, state?.me?.perkUsed, t]);
 
-  // ── Blind phase 30s countdown (sealed lockbox deadline) ──
-  const [timeLeft, setTimeLeft] = useState(0);
+  // ── Blind phase 30s countdown ──
+  const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const deadline = state?.auction?.bidDeadline ?? state?.auction?.currentBidding?.turnExpiresAt;
   useEffect(() => {
     if (!deadline || state?.auction?.status !== 'active') return;
@@ -168,12 +178,12 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
     return () => clearInterval(iv);
   }, [deadline, state?.auction?.status]);
 
-  // Auto-resolve when the blind phase expires without both locks.
+  // Authoritative fallback if server scheduler hasn't resolved within 1.5s after deadline
   useEffect(() => {
     if (!state || !state.auction || state.auction.status !== 'active' || !deadline) return;
-    const isExpired = timeLeft === 0 || Date.now() >= deadline;
-    if (!isExpired || isSubmitting || !guestId) return;
+    if (timeLeft === null || isSubmitting || !guestId) return;
 
+    let initialTimer: NodeJS.Timeout | null = null;
     let retryTimer: NodeJS.Timeout | null = null;
     let isCancelled = false;
 
@@ -186,23 +196,39 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
           sessionToken: sessionToken ?? undefined,
         });
         if (!res?.resolved && !isCancelled) {
-          // If server reports not resolved yet (e.g. clock sync window), retry shortly
-          retryTimer = setTimeout(attemptResolve, 800);
+          retryTimer = setTimeout(attemptResolve, 1200);
         }
       } catch {
         if (!isCancelled) {
-          retryTimer = setTimeout(attemptResolve, 1200);
+          retryTimer = setTimeout(attemptResolve, 1500);
         }
       }
     };
 
-    attemptResolve();
+    const msUntilFallback = deadline + 1500 - Date.now();
+    if (msUntilFallback <= 0) {
+      attemptResolve();
+    } else {
+      initialTimer = setTimeout(attemptResolve, msUntilFallback);
+    }
 
     return () => {
       isCancelled = true;
+      if (initialTimer) clearTimeout(initialTimer);
       if (retryTimer) clearTimeout(retryTimer);
     };
-  }, [timeLeft, deadline, state, state?.auction?.status, state?.auction?.currentRound, isSubmitting, resolveSealedRound, roomId, guestId, sessionToken]);
+  }, [
+    timeLeft,
+    deadline,
+    state,
+    state?.auction?.status,
+    state?.auction?.currentRound,
+    isSubmitting,
+    resolveSealedRound,
+    roomId,
+    guestId,
+    sessionToken,
+  ]);
 
   /* ── Derived ───────────────────────────────────────────────── */
   const auction = state?.auction;
@@ -236,6 +262,8 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
 
   const isActive = auction?.status === 'active';
   const isHost = Boolean(state?.isHost);
+  const myDisplayName = (isHost ? state?.hostName : state?.guestName) || t('auction.you');
+  const rivalDisplayName = (isHost ? state?.guestName : state?.hostName) || t('auction.rival');
   const myBudget = me?.budget ?? 0;
   const isFrozen = Boolean(state?.isFrozen);
   const opponentFrozen = Boolean(state?.opponentFrozen);
@@ -244,6 +272,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
   const canPass = myBudget === 0 || passesUsed < 1;
   const maxAllowedBid = isFrozen ? Math.min(myBudget, freezeMaxBid) : myBudget;
   const minAllowedBid = canPass ? 0 : Math.min(1, myBudget);
+  const effectiveBidAmount = Math.max(minAllowedBid, Math.min(maxAllowedBid, bidAmount));
 
   const currentPosition =
     auction?.rounds && auction?.currentRound
@@ -251,7 +280,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
       : '-';
   const totalRounds = auction?.rounds?.length ?? 11;
   const signedCount = mySquad.filter((s) => s.player).length;
-  const tierColor = mainPlayer?.tier ? getTierStyle(mainPlayer.tier).highlight : 'var(--et-brand)';
+  const tierColor = mainPlayer?.tier ? getTierStyle(mainPlayer.tier).highlight : 'var(--game-accent)';
 
   const mainPlayerCardData: PlayerCardData | null = useMemo(() => {
     if (!mainPlayer) return null;
@@ -290,7 +319,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
       { label: '$1M', value: 1 },
       { label: `$${quarter}M`, value: quarter },
       { label: `$${half}M`, value: half },
-      { label: `$${maxAllowedBid}M (MAX)`, value: maxAllowedBid },
+      { label: `$${maxAllowedBid}M ${t('auction.maxLabel')}`, value: maxAllowedBid },
     ];
 
     return rawChips.filter(
@@ -299,20 +328,16 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
         c.value <= maxAllowedBid &&
         arr.findIndex((x) => x.value === c.value) === i,
     );
-  }, [myBudget, maxAllowedBid, canPass, minAllowedBid]);
+  }, [myBudget, maxAllowedBid, canPass, minAllowedBid, t]);
 
   /* ── Handlers ──────────────────────────────────────────────── */
   const handleLockBid = useCallback(async () => {
     if (!isActive || !guestId || myLocked) return;
-    if (bidAmount < minAllowedBid || bidAmount > maxAllowedBid) {
+    if (effectiveBidAmount < minAllowedBid || effectiveBidAmount > maxAllowedBid) {
       const errorMsg =
-        bidAmount < minAllowedBid
-          ? (lang === 'ar'
-              ? 'لقد استخدمت الباس بالفعل في هذا الماتش. الحد الأدنى $1M'
-              : 'You have already used your 1 free Pass this match. Minimum bid is $1M.')
-          : (lang === 'ar'
-              ? `الحد الأقصى للعرض في هذه الجولة هو $${maxAllowedBid}M`
-              : `Maximum allowed bid this round is $${maxAllowedBid}M.`);
+        effectiveBidAmount < minAllowedBid
+          ? t('auction.passUsedError')
+          : t('auction.maxBidError', { max: maxAllowedBid });
       setError(errorMsg);
       toast(errorMsg, 'error');
       return;
@@ -324,28 +349,18 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
         roomId: roomId as Id<'rooms'>,
         userId: guestId,
         sessionToken: sessionToken ?? undefined,
-        amount: bidAmount,
+        amount: effectiveBidAmount,
       });
       if ((res as Record<string, unknown> | null)?.expired) {
-        toast(
-          lang === 'ar'
-            ? 'انتهى وقت الجولة وجارٍ حسم النتيجة...'
-            : 'Round timer expired — resolving auction results...',
-          'warning',
-        );
+        toast(t('auction.roundExpiredResolving'), 'warning');
       } else {
-        setLockedAmount(bidAmount);
+        setLockedAmount(effectiveBidAmount);
         sfx.cardDeal();
       }
     } catch (e: unknown) {
       const msg = (e as { message?: string }).message || 'Bid failed';
       if (msg.toLowerCase().includes('expired')) {
-        toast(
-          lang === 'ar'
-            ? 'انتهى وقت الجولة وجارٍ حسم النتيجة...'
-            : 'Round timer expired — resolving auction results...',
-          'warning',
-        );
+        toast(t('auction.roundExpiredResolving'), 'warning');
       } else {
         setError(msg);
         toast(msg, 'error');
@@ -353,14 +368,25 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
     } finally {
       setIsSubmitting(false);
     }
-  }, [isActive, guestId, sessionToken, myLocked, bidAmount, minAllowedBid, maxAllowedBid, submitSealedBid, roomId, toast, lang]);
+  }, [
+    isActive,
+    guestId,
+    sessionToken,
+    myLocked,
+    effectiveBidAmount,
+    minAllowedBid,
+    maxAllowedBid,
+    submitSealedBid,
+    roomId,
+    toast,
+    t,
+  ]);
 
   const handleRevealClose = useCallback(() => {
     setShowReveal(false);
     if (pendingRedirectRef.current) {
       pendingRedirectRef.current = false;
       router.replace(`/result/${roomId}`);
-      return;
     }
   }, [router, roomId]);
 
@@ -379,181 +405,220 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
     }
   }, [showReveal]);
 
-  /* ── Loading / Error states ─────────────────────────────────── */
-  if (!guestId || state === undefined) {
+  /* ── Loading State (Seamless Radar Handoff) ─────────────────── */
+  if (!guestId || waitingForLegacyUpgrade || state === undefined) {
     return (
-      <div className="flex h-[100dvh] items-center justify-center">
-        <div className="apple-glass-elevated p-8 rounded-3xl flex flex-col items-center gap-3 border border-white/10 shadow-2xl">
-          <AppIcon icon={CircleNotch} size={32} weight="bold" className="text-game-accent animate-spin" />
-          <p className="text-muted text-xs font-black tracking-widest uppercase font-stats">
-            {t('common.loading')}
-          </p>
+      <GameArenaShell gameId="snipe" maxWidth="md">
+        <div className="flex flex-1 flex-col items-center justify-center gap-6 py-8">
+          <div className="h-[190px] w-[190px] flex items-center justify-center">
+            <SnipeRadarVisual />
+          </div>
+          <div className="hub-live-pill inline-flex items-center justify-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-5 text-[#C5CAD6]">
+            <AppIcon icon={CircleNotch} size={15} weight="bold" className="text-game-accent animate-spin" />
+            <span className="font-semibold">{t('auction.enteringArena')}</span>
+          </div>
         </div>
-      </div>
+      </GameArenaShell>
     );
   }
 
+  /* ── Not Found State ────────────────────────────────────────── */
   if (state === null || !auction || !room) {
     return (
-      <div className="flex h-[100dvh] items-center justify-center p-4">
-        <div className="apple-glass-elevated max-w-sm w-full p-6 text-center space-y-4 rounded-3xl border border-white/15 shadow-2xl">
-          <AppIcon icon={Crosshair} size={36} weight="duotone" className="text-muted mx-auto" />
-          <h2 className="text-lg font-black text-white uppercase font-display">Match Not Found</h2>
-          <Button variant="primary" size="md" fullWidth onClick={() => router.push('/')}>
-            {t('results.home')}
-          </Button>
+      <GameArenaShell gameId="snipe" maxWidth="md">
+        <div className="flex flex-1 items-center justify-center p-4">
+          <div className="arena-surface-elevated max-w-sm w-full p-6 text-center space-y-4 rounded-3xl">
+            <AppIcon icon={Crosshair} size={36} weight="duotone" className="text-game-accent mx-auto" />
+            <h2 className="text-lg font-black text-white uppercase font-display">
+              {t('auction.matchNotFound')}
+            </h2>
+            <Button variant="primary" size="md" fullWidth onClick={() => router.push('/snipe')}>
+              {t('results.home')}
+            </Button>
+          </div>
         </div>
-      </div>
+      </GameArenaShell>
     );
   }
 
-  return (
-    <article className="mx-auto flex h-[100dvh] max-h-[100dvh] w-full max-w-4xl lg:max-w-5xl xl:max-w-6xl flex-col justify-between overflow-hidden select-none p-2 sm:p-3 lg:p-4 relative">
-      {/* ── 0. BID REVEAL OVERLAY MODAL ─────────────────────────────── */}
-      <BidRevealAnimation
-        isOpen={showReveal}
-        onClose={handleRevealClose}
-        lastCompletedRound={state.lastCompletedRound}
-      />
-
-      {/* ── 0. WAITING LOBBY OVERLAY (WHEN WAITING FOR OPPONENT) ────── */}
-      {room.status === 'waiting' && !auction.guest && (
-        <div className="apple-glass-elevated absolute inset-2 sm:inset-4 z-40 p-6 flex flex-col items-center justify-center text-center space-y-5 rounded-3xl border border-game-accent/30 shadow-[0_16px_50px_rgba(229,184,66,0.15)] backdrop-blur-3xl">
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-game-accent/40 bg-game-accent/10 text-game-accent shadow-[0_0_20px_rgba(229,184,66,0.25)]">
-            <AppIcon icon={Crosshair} size={32} weight="duotone" />
-          </div>
-
-          <div className="space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-black text-white uppercase font-display tracking-tight">
+  /* ── Waiting For Opponent (Dedicated Screen, No Bleeding HUD) ─ */
+  if (room.status === 'waiting' && !auction.guest) {
+    return (
+      <GameArenaShell gameId="snipe" maxWidth="md">
+        <div className="flex flex-1 flex-col items-center justify-between py-4 sm:py-6 text-center">
+          <div className="flex flex-col items-center gap-2">
+            <HubEyebrow text={t('snipeHub.badge')} />
+            <h1 className="text-2xl sm:text-3xl font-black text-white uppercase font-display tracking-tight">
               {t('auction.waitingOverlay.title')}
-            </h2>
-            <p className="text-muted text-xs font-medium max-w-md mx-auto leading-relaxed">
+            </h1>
+            <p className="text-[#C5CAD6] text-xs sm:text-sm font-light max-w-sm leading-relaxed">
               {t('auction.waitingOverlay.subtitle')}
             </p>
           </div>
 
-          {/* Room Code Card */}
-          <div className="apple-glass-card flex flex-col items-center gap-2 rounded-2xl border border-game-accent/30 bg-game-accent/5 p-4 max-w-xs w-full">
-            <span className="text-game-accent text-[10px] font-black tracking-widest uppercase font-stats">
-              {t('joinRoom.roomCode')}
-            </span>
-            <div className="flex items-center gap-3">
-              <span className="font-stats text-game-accent text-3xl font-black tracking-[0.25em]">
-                {room.code}
-              </span>
-              <button
-                type="button"
-                onClick={copyCode}
-                aria-label="Copy Room Code"
-                title="Copy Room Code"
-                className="btn-haptic flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-muted hover:text-game-accent hover:border-game-accent/50 transition-colors cursor-pointer shadow-sm"
-              >
-                <AppIcon icon={codeCopied ? Check : Copy} size={18} weight="bold" className={codeCopied ? 'text-game-accent' : ''} />
-              </button>
+          <div className="flex flex-col items-center gap-3 my-auto py-3">
+            <div className="h-[175px] w-[175px] sm:h-[200px] sm:w-[200px] flex items-center justify-center">
+              <SnipeRadarVisual />
             </div>
-          </div>
 
-          <div className="flex items-center justify-center gap-2 text-xs text-muted font-medium font-stats">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-game-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-game-accent" />
-            </span>
-            <span>{t('lobby.waitingOpponent')}</span>
+            {/* Room Code Card */}
+            <div className="arena-surface-accent flex flex-col items-center gap-1.5 rounded-2xl px-6 py-3.5 w-full max-w-xs">
+              <span className="text-game-accent text-[10px] font-bold tracking-widest uppercase font-stats">
+                {t('joinRoom.roomCode')}
+              </span>
+              <div className="flex items-center gap-3">
+                <span className="font-stats text-white text-3xl font-black tracking-[0.22em] tabular-nums">
+                  <bdi dir="ltr">{room.code}</bdi>
+                </span>
+                <button
+                  type="button"
+                  onClick={copyCode}
+                  aria-label={t('auction.copyCode')}
+                  title={t('auction.copyCode')}
+                  className="btn-haptic flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-[#C5CAD6] hover:text-game-accent hover:border-game-accent/50 transition-colors cursor-pointer"
+                >
+                  <AppIcon
+                    icon={codeCopied ? Check : Copy}
+                    size={17}
+                    weight="bold"
+                    className={codeCopied ? 'text-game-accent' : ''}
+                  />
+                </button>
+              </div>
+            </div>
+
+            {/* Live Waiting Pill */}
+            <div className="hub-live-pill inline-flex items-center justify-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-5 text-[#C5CAD6]">
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="hub-live-ping absolute inline-flex h-full w-full rounded-full bg-game-accent opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-game-accent" />
+              </span>
+              <span className="font-semibold">{t('lobby.waitingOpponent')}</span>
+            </div>
           </div>
 
           <Button
             variant="ghost"
             size="sm"
             onClick={handleExitOrCancel}
-            className="text-muted hover:text-rose-400 text-xs font-stats uppercase tracking-wider"
+            className="text-[#9AA0AE] hover:text-rose-400 text-xs font-stats uppercase tracking-wider"
           >
             {t('auction.waitingOverlay.cancelMatch')}
           </Button>
         </div>
-      )}
+      </GameArenaShell>
+    );
+  }
 
-      {/* ── 1. HIGH-END LUXURY APPLE SPORTS ACTIVITY HUD ─── */}
-      <header className="relative z-30 w-full overflow-hidden rounded-2xl border border-white/18 bg-gradient-to-r from-slate-950/95 via-slate-900/90 to-slate-950/95 p-1.5 sm:p-2 shadow-[0_12px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-2xl shrink-0 flex items-center justify-between gap-2">
-        {/* Specular Titanium Top Highlight */}
-        <div className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+  /* ── Active Auction Arena ───────────────────────────────────── */
+  return (
+    <GameArenaShell gameId="snipe" maxWidth="2xl">
+      {/* ── 0. BID REVEAL DIALOG ──────────────────────────────── */}
+      <BidRevealAnimation
+        isOpen={showReveal}
+        onClose={handleRevealClose}
+        lastCompletedRound={state.lastCompletedRound}
+      />
 
-        {/* Dual Budget Badges */}
-        <div className="flex items-center gap-1 sm:gap-2 min-w-0">
-          <div className="flex flex-col items-center justify-center rounded-xl border border-game-accent/40 bg-gradient-to-b from-game-accent/20 via-game-accent/10 to-slate-950 px-2.5 py-1 min-w-[70px] sm:min-w-[84px] shadow-[0_2px_12px_rgba(229,184,66,0.15)]">
-            <span className="text-game-accent text-[7.5px] leading-none font-black tracking-widest uppercase font-stats">
-              {t('auction.you')}
+      {/* ── 1. TOP ARENA HUD ──────────────────────────────────── */}
+      <header className="arena-surface relative z-30 w-full rounded-2xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 shrink-0 flex items-center justify-between gap-2">
+        {/* Dual Manager Budget Badges */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+          {/* YOU (Gold) */}
+          <div className="flex flex-col justify-center rounded-xl border border-game-accent/35 bg-game-accent/[0.09] px-2.5 py-1 min-w-[76px] sm:min-w-[96px]">
+            <span className="text-game-accent text-[10px] leading-tight font-bold truncate max-w-[84px] font-stats">
+              {myDisplayName}
             </span>
-            <span className="font-stats text-game-accent text-xs sm:text-base font-black leading-tight tabular-nums">
-              ${myBudget}M
+            <span className="font-stats text-white text-sm sm:text-base font-black leading-tight tabular-nums">
+              <bdi dir="ltr">${myBudget}M</bdi>
             </span>
           </div>
 
-          <span className="text-muted/60 text-[8px] font-black uppercase font-stats">VS</span>
+          <span className="text-[#9AA0AE] text-[10px] font-black uppercase font-stats shrink-0">
+            {t('common.vs')}
+          </span>
 
-          <div className="flex flex-col items-center justify-center rounded-xl border border-rose-500/40 bg-gradient-to-b from-rose-500/20 via-rose-500/10 to-slate-950 px-2.5 py-1 min-w-[70px] sm:min-w-[84px] shadow-[0_2px_12px_rgba(244,63,94,0.15)]">
-            <span className="text-rose-400 text-[7.5px] leading-none font-black tracking-widest uppercase font-stats">
-              {t('auction.rival')}
-            </span>
-            <span className="font-stats text-rose-400 text-xs sm:text-base font-black leading-tight tabular-nums">
-              ${opponent?.budget ?? 0}M
+          {/* RIVAL (Rose + Integrated Lock State) */}
+          <div
+            className={cn(
+              'flex flex-col justify-center rounded-xl border px-2.5 py-1 min-w-[76px] sm:min-w-[96px] transition-colors',
+              opponentLocked
+                ? 'border-rose-400/50 bg-rose-500/15'
+                : 'border-rose-500/30 bg-rose-500/[0.07]',
+            )}
+          >
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-rose-300 text-[10px] leading-tight font-bold truncate max-w-[72px] font-stats">
+                {rivalDisplayName}
+              </span>
+              <span
+                title={opponentLocked ? t('auction.rivalLocked') : t('auction.rivalThinking')}
+                aria-label={opponentLocked ? t('auction.rivalLocked') : t('auction.rivalThinking')}
+                className="shrink-0"
+              >
+                {opponentLocked ? (
+                  <AppIcon icon={LockKey} size={11} weight="fill" className="text-rose-300" />
+                ) : (
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-rose-400/60" />
+                )}
+              </span>
+            </div>
+            <span className="font-stats text-white text-sm sm:text-base font-black leading-tight tabular-nums">
+              <bdi dir="ltr">${opponent?.budget ?? 0}M</bdi>
             </span>
           </div>
         </div>
 
-        {/* Dynamic Island: Scheme & Round Indicator */}
-        <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl bg-white/[0.05] border border-white/12 shadow-inner font-stats">
-          <div className="flex flex-col items-center leading-none">
-            <span className="text-muted text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider">
-              {auction.formation} Scheme
-            </span>
-            <span className="text-white text-[11px] sm:text-xs font-black tracking-wider pt-0.5 tabular-nums">
-              {t('common.round')} {auction.currentRound}/{totalRounds}
-            </span>
-          </div>
+        {/* Center: Formation + Round */}
+        <div className="hidden min-[400px]:flex flex-col items-center leading-tight px-2 font-stats">
+          <span className="text-[#9AA0AE] text-[10px] font-bold uppercase tracking-wider">
+            {t('auction.scheme', { formation: auction.formation })}
+          </span>
+          <span className="text-white text-xs sm:text-sm font-black tracking-wide tabular-nums">
+            {t('common.round')} {auction.currentRound}/{totalRounds}
+          </span>
         </div>
 
-        {/* Turn Timer & Exit Controls */}
-        <div className="shrink-0 flex items-center gap-1.5 sm:gap-2">
+        {/* Timer & Exit */}
+        <div className="shrink-0 flex items-center gap-2">
           <AuctionTimer
-            timeLeft={timeLeft}
+            timeLeft={timeLeft ?? 30}
             maxTime={BLIND_PHASE_SECONDS}
             isActive={isActive}
-            size={34}
+            size={40}
             showBoost={isActivatingPerk}
+            roundKey={auction.currentRound}
           />
 
-          {/* Quick Exit / Forfeit Control */}
           <button
             type="button"
             onClick={() => setShowExitModal(true)}
-            title="Leave or Cancel Match"
-            aria-label="Leave or Cancel Match"
-            className="btn-haptic flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-foreground hover:text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all cursor-pointer shadow-sm"
+            title={t('auction.leaveMatchLabel')}
+            aria-label={t('auction.leaveMatchLabel')}
+            className="btn-haptic flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-[#C5CAD6] hover:text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all cursor-pointer"
           >
-            <AppIcon icon={SignOut} size={16} weight="bold" />
+            <AppIcon icon={SignOut} size={17} weight="bold" />
           </button>
         </div>
       </header>
 
-      {/* ── EXIT / CANCEL MATCH CONFIRMATION MODAL ── */}
+      {/* ── EXIT CONFIRMATION MODAL ───────────────────────────── */}
       <ModalShell
         isOpen={showExitModal}
         onClose={() => setShowExitModal(false)}
         maxWidth="sm"
       >
         <div className="text-center space-y-4 py-1">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-500/40 bg-rose-500/15 text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.25)]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-500/40 bg-rose-500/15 text-rose-400">
             <AppIcon icon={WarningCircle} size={28} weight="duotone" />
           </div>
 
           <div className="space-y-1.5">
             <h3 className="text-lg font-black uppercase text-white font-display">
-              {lang === 'ar' ? 'مغادرة الماتش؟' : 'Leave Snipe Match?'}
+              {t('auction.exitModal.title')}
             </h3>
-            <p className="text-muted text-xs font-medium leading-relaxed max-w-xs mx-auto">
-              {lang === 'ar'
-                ? 'هل أنت متأكد من رغبتك في المغادرة؟ سيتم إلغاء الماتش والعودة إلى الساحة الرئيسية.'
-                : 'Are you sure you want to leave? Your active auction match will be cancelled.'}
+            <p className="text-[#9AA0AE] text-xs font-medium leading-relaxed max-w-xs mx-auto">
+              {t('auction.exitModal.description')}
             </p>
           </div>
 
@@ -564,7 +629,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
               onClick={() => setShowExitModal(false)}
               className="rounded-xl border-white/15"
             >
-              {lang === 'ar' ? 'البقاء في الماتش' : 'Stay in Match'}
+              {t('auction.exitModal.stay')}
             </Button>
             <Button
               variant="danger"
@@ -572,96 +637,90 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
               onClick={handleExitOrCancel}
               className="rounded-xl"
             >
-              {lang === 'ar' ? 'مغادرة الآن' : 'Exit to Hub'}
+              {t('auction.exitModal.confirmExit')}
             </Button>
           </div>
         </div>
       </ModalShell>
 
-      {/* ── 2. MAIN ARENA STAGE (ZERO SCROLL VIEWPORT) ─────────────────── */}
-      <div className="flex-1 flex flex-col justify-center min-h-0 py-1.5 sm:py-2">
-        {/* Desktop Split Screen OR Mobile Tab Screen */}
-        <div className="w-full h-full flex flex-col lg:grid lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_400px] gap-2 sm:gap-3 lg:gap-4 items-center justify-center min-h-0">
-          
-          {/* LEFT: AUCTION & BIDDING CONSOLE */}
-          <div className={`w-full flex-col gap-2 max-w-lg lg:max-w-xl mx-auto ${activeTab === 'arena' ? 'flex' : 'hidden lg:flex'}`}>
+      {/* ── 2. MAIN ARENA STAGE ───────────────────────────────── */}
+      <div className="flex-1 flex flex-col justify-center min-h-0 py-2">
+        <div className="w-full h-full flex flex-col lg:grid lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_420px] gap-2.5 sm:gap-3.5 lg:gap-5 items-center justify-center min-h-0">
+          {/* LEFT: TARGET PLAYER & SEALED VAULT */}
+          <div
+            className={cn(
+              'w-full flex-col gap-2.5 max-w-lg lg:max-w-xl mx-auto min-h-0',
+              activeTab === 'arena' ? 'flex' : 'hidden lg:flex',
+            )}
+          >
             {/* Target Player Showcase */}
-            <div className="apple-glass-elevated p-2.5 sm:p-3 relative overflow-hidden space-y-2 border border-white/12 rounded-2xl">
-              {/* Stage Lighting Ambient Glow */}
+            <div className="arena-surface-elevated p-3 sm:p-4 relative overflow-hidden space-y-2.5 rounded-2xl">
+              {/* Single Clean Tier Ambient Backlight */}
               <div
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[120px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[60px] transition-all duration-700"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[170px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-28 blur-[65px] transition-colors duration-700"
                 style={{ backgroundColor: tierColor }}
+                aria-hidden="true"
               />
 
-              {/* Top Header Row */}
-              <div className="relative z-10 flex items-center justify-between gap-1.5">
+              {/* Top Row: Position/Tier Pill & Perk Action */}
+              <div className="relative z-10 flex items-center justify-between gap-2">
                 <div
-                  className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black tracking-wider uppercase shadow-sm backdrop-blur-md font-stats"
+                  className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-black tracking-wider uppercase font-stats"
                   style={{
                     color: tierColor,
-                    backgroundColor: `color-mix(in srgb, ${tierColor} 8%, transparent)`,
-                    borderColor: `color-mix(in srgb, ${tierColor} 31%, transparent)`,
+                    backgroundColor: `color-mix(in srgb, ${tierColor} 10%, transparent)`,
+                    borderColor: `color-mix(in srgb, ${tierColor} 32%, transparent)`,
                   }}
                 >
                   <AppIcon icon={Shield} size={13} weight="duotone" style={{ color: tierColor }} />
-                  <span>{currentPosition} · {t('auction.targetPlayer', { tier: mainPlayer?.tier || '' })}</span>
+                  <span>
+                    {currentPosition} · {t('auction.targetPlayer', { tier: mainPlayer?.tier || '' })}
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-1.5">
-                  {me?.perk && !me.perkUsed && (
-                    <button
-                      type="button"
-                      onClick={handleActivatePerk}
-                      disabled={isActivatingPerk || myLocked}
-                      className={`btn-haptic inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider backdrop-blur-xl transition-all cursor-pointer disabled:opacity-50 disabled:pointer-events-none font-stats ${
-                        me.perk === 'FREEZE'
-                          ? 'border-cyan-400/40 bg-gradient-to-b from-cyan-400/25 to-cyan-400/10 hover:bg-cyan-400/30 text-cyan-300 shadow-[0_2px_12px_rgba(6,182,212,0.25)]'
-                          : 'border-amber-400/40 bg-gradient-to-b from-amber-400/25 to-amber-400/10 hover:bg-amber-400/30 text-amber-300 shadow-[0_2px_12px_rgba(245,158,11,0.2)]'
-                      }`}
-                    >
-                      <AppIcon
-                        icon={me.perk === 'SCOUT' ? Binoculars : me.perk === 'FREEZE' ? Snowflake : Eye}
-                        size={13}
-                        weight="fill"
-                        className={me.perk === 'FREEZE' ? 'text-cyan-300' : 'text-amber-300'}
-                      />
-                      <span>{t('auction.usePerk', { perk: me.perk })}</span>
-                    </button>
-                  )}
-
-                  <StatPill
-                    variant={opponentLocked ? 'gold' : 'muted'}
-                    size="sm"
-                    label={opponentLocked ? t('auction.rivalLocked') : t('auction.rivalThinking')}
-                    className={opponentLocked ? 'animate-pulse shadow-sm' : ''}
-                  />
-                </div>
+                {me?.perk && !me.perkUsed ? (
+                  <button
+                    type="button"
+                    onClick={handleActivatePerk}
+                    disabled={isActivatingPerk || myLocked}
+                    className={cn(
+                      'btn-haptic inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50 disabled:pointer-events-none font-stats',
+                      me.perk === 'FREEZE'
+                        ? 'border-cyan-400/45 bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300'
+                        : 'border-game-accent/45 bg-game-accent/15 hover:bg-game-accent/25 text-game-accent',
+                    )}
+                  >
+                    <AppIcon
+                      icon={me.perk === 'SCOUT' ? Binoculars : me.perk === 'FREEZE' ? Snowflake : Eye}
+                      size={13}
+                      weight="fill"
+                    />
+                    <span>{t('auction.usePerk', { perk: me.perk })}</span>
+                  </button>
+                ) : (
+                  <span className="text-[11px] font-bold text-[#9AA0AE] font-stats">
+                    {opponentLocked ? t('auction.rivalLocked') : t('auction.rivalThinking')}
+                  </span>
+                )}
               </div>
 
-              {/* Target Player Authentic Card Showcase */}
-              <div className="relative z-10 flex flex-col items-center justify-center py-0.5">
+              {/* Hero Target Player Card */}
+              <div className="relative z-10 flex flex-col items-center justify-center">
                 {mainPlayerCardData ? (
-                  <div className="relative flex flex-col items-center">
-                    {/* Ambient Stage Backlight Glow */}
-                    <div
-                      className="pointer-events-none absolute inset-0 -m-3 rounded-full blur-2xl opacity-40 transition-all duration-700"
-                      style={{ backgroundColor: tierColor }}
-                    />
-                    <PlayerCard
-                      player={mainPlayerCardData}
-                      size="xs"
-                      className="hover:scale-105 transition-transform duration-300 shadow-2xl"
-                    />
-                  </div>
+                  <PlayerCard
+                    player={mainPlayerCardData}
+                    size="sm"
+                    className="hover:scale-[1.03] transition-transform duration-300 shadow-2xl"
+                  />
                 ) : (
-                  <div className="flex h-[148px] w-24 items-center justify-center rounded-2xl border border-white/10 bg-slate-950/80">
-                    <AppIcon icon={CircleNotch} size={24} weight="bold" className="text-game-accent animate-spin" />
+                  <div className="flex h-[195px] w-32 sm:h-[220px] sm:w-36 items-center justify-center rounded-2xl border border-white/10 bg-[#07090F]/80">
+                    <AppIcon icon={CircleNotch} size={26} weight="bold" className="text-game-accent animate-spin" />
                   </div>
                 )}
 
-                {/* Sub / Backup Capsule */}
-                <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-slate-950/80 px-2.5 py-0.5 text-[9.5px] sm:text-[10px] text-foreground font-stats shadow-inner">
-                  <span className="h-1.5 w-1.5 rounded-full bg-game-accent/80" />
+                {/* Runner-up / Backup Sub Capsule */}
+                <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#07090F]/80 px-3 py-1 text-[11px] text-[#C5CAD6] font-stats">
+                  <span className="h-1.5 w-1.5 rounded-full bg-game-accent" aria-hidden="true" />
                   {revealedSubPlayer ? (
                     <span>
                       {t('auction.runnerUpGets')}: <strong className="text-white">{revealedSubPlayer.name}</strong> ({revealedSubPlayer.tier})
@@ -675,56 +734,63 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
               {/* Perk Intel Banner */}
               {me?.perkUsed && me?.perkUsedRound === auction.currentRound && (
                 <div
-                  className={`relative z-10 mt-1 flex items-center gap-2 rounded-xl border p-2 shadow-lg backdrop-blur-md text-start ${
+                  className={cn(
+                    'relative z-10 flex items-center gap-2 rounded-xl border p-2.5 text-start',
                     me.perk === 'FREEZE'
-                      ? 'border-cyan-500/40 bg-gradient-to-r from-cyan-500/20 via-cyan-500/10 to-transparent'
-                      : 'border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent'
-                  }`}
+                      ? 'border-cyan-500/40 bg-cyan-500/12'
+                      : 'border-game-accent/40 bg-game-accent/12',
+                  )}
                 >
-                  <div
-                    className={`rounded-lg border p-1 shrink-0 ${
-                      me.perk === 'FREEZE'
-                        ? 'border-cyan-400/30 bg-cyan-400/15 text-cyan-300'
-                        : 'border-amber-400/30 bg-amber-400/15 text-amber-300'
-                    }`}
-                  >
-                    <AppIcon icon={me.perk === 'FREEZE' ? Snowflake : Lightning} size={13} weight="fill" />
-                  </div>
-                  <div className="min-w-0 flex-1 text-[10.5px] font-medium text-white truncate">
+                  <AppIcon
+                    icon={me.perk === 'FREEZE' ? Snowflake : Lightning}
+                    size={14}
+                    weight="fill"
+                    className={me.perk === 'FREEZE' ? 'text-cyan-300 shrink-0' : 'text-game-accent shrink-0'}
+                  />
+                  <p className="min-w-0 flex-1 text-xs font-semibold text-white truncate">
                     {me.perk === 'SPY' && revealedSubPlayer && (
                       <span>{t('auction.spyIntel', { name: revealedSubPlayer.name, tier: revealedSubPlayer.tier, pos: revealedSubPlayer.position })}</span>
                     )}
                     {me.perk === 'SCOUT' && revealedNextMainPlayer && (
                       <span>{t('auction.scoutIntel', { name: revealedNextMainPlayer.name, pos: nextRoundInfo?.position || '' })}</span>
                     )}
-                    {me.perk === 'FREEZE' && (
-                      <span>{t('auction.freezeIntel')}</span>
-                    )}
-                  </div>
+                    {me.perk === 'FREEZE' && <span>{t('auction.freezeIntel')}</span>}
+                  </p>
                 </div>
               )}
             </div>
 
-            {/* Middle Sealed Bidding Vault Console */}
+            {/* Sealed Bidding Vault Console */}
             {isActive && (
               <div
-                className={`apple-glass-elevated p-2.5 sm:p-3 space-y-2.5 transition-all border rounded-2xl ${
-                  myLocked
-                    ? 'border-game-accent/40 bg-gradient-to-b from-game-accent/10 to-transparent shadow-[0_8px_30px_rgba(229,184,66,0.12)]'
-                    : 'border-white/12'
-                }`}
+                className={cn(
+                  'p-3 sm:p-4 space-y-3 rounded-2xl transition-all',
+                  myLocked ? 'arena-surface-accent' : 'arena-surface',
+                )}
               >
-                {/* Status Header */}
-                <div className="flex items-center justify-between gap-1.5">
-                  <div className="flex items-center gap-1.5">
+                {/* Vault Header */}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
                     <div
-                      className={`rounded-xl border p-1 ${
-                        myLocked ? 'border-game-accent/50 bg-game-accent/15 text-game-accent shadow-[0_0_10px_rgba(229,184,66,0.2)]' : 'border-white/15 bg-white/5 text-muted'
-                      }`}
+                      className={cn(
+                        'rounded-xl border p-1.5',
+                        myLocked
+                          ? 'border-game-accent/50 bg-game-accent/15 text-game-accent'
+                          : 'border-white/12 bg-white/[0.04] text-[#9AA0AE]',
+                      )}
                     >
-                      <AppIcon icon={myLocked ? LockKey : Lock} size={14} weight={myLocked ? 'fill' : 'bold'} />
+                      <AppIcon icon={myLocked ? LockKey : Lock} size={15} weight={myLocked ? 'fill' : 'bold'} />
                     </div>
-                    <span className={`text-[11px] font-black uppercase tracking-wider font-stats ${bothLocked ? 'text-amber-300' : myLocked ? 'text-game-accent' : 'text-white'}`}>
+                    <span
+                      className={cn(
+                        'text-xs font-black uppercase tracking-wider font-stats',
+                        bothLocked
+                          ? 'text-game-accent-light'
+                          : myLocked
+                            ? 'text-game-accent'
+                            : 'text-white',
+                      )}
+                    >
                       {bothLocked
                         ? t('auction.bothSealed')
                         : myLocked
@@ -734,11 +800,16 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
                           : t('auction.vaultTitle')}
                     </span>
                   </div>
+
+                  {!myLocked && (
+                    <span className="font-stats text-game-accent text-xl sm:text-2xl font-black tabular-nums leading-none">
+                      <bdi dir="ltr">${effectiveBidAmount}M</bdi>
+                    </span>
+                  )}
                 </div>
 
-                {/* Locked or Interactive Bidding Stage */}
                 {myLocked ? (
-                  <div className="animate-fade-in space-y-1 py-1.5 text-center">
+                  <div className="animate-fade-in flex flex-col items-center gap-2 py-2 text-center">
                     <StatPill
                       variant="gold"
                       size="md"
@@ -748,95 +819,124 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
                           ? t('auction.envelopeLockedBadge', { amount: lockedAmount })
                           : t('auction.mySealed')
                       }
-                      className="shadow-[0_4px_16px_rgba(229,184,66,0.2)]"
                     />
-                    <p className="text-muted text-[11px] font-medium max-w-md mx-auto leading-relaxed">
+                    <p className="text-[#C5CAD6] text-xs font-medium max-w-md leading-relaxed">
                       {opponentLocked
                         ? t('auction.bothEnvelopesIn')
                         : t('auction.envelopeWaitingOther')}
                     </p>
                   </div>
                 ) : (
-                  <div className="space-y-2">
-                    {/* Frozen by Opponent Alert */}
+                  <div className="space-y-2.5">
+                    {/* Frozen Alert */}
                     {isFrozen && (
-                      <div className="flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3 py-1.5 text-[11px] font-bold text-cyan-200 shadow-[0_0_15px_rgba(6,182,212,0.25)] animate-pulse">
+                      <div className="flex items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/12 px-3 py-1.5 text-xs font-bold text-cyan-200">
                         <AppIcon icon={Snowflake} size={15} weight="fill" className="text-cyan-300 shrink-0" />
                         <span>{t('auction.frozenWarning')}</span>
                       </div>
                     )}
 
-                    {/* Pass Status & Quick Info */}
-                    <div className="flex items-center justify-between px-0.5">
+                    {/* Pass Status & Freeze Intel */}
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-stats border ${
+                        className={cn(
+                          'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-stats border',
                           canPass
-                            ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
-                            : 'border-white/10 bg-white/5 text-muted'
-                        }`}
+                            ? 'border-emerald-400/35 bg-emerald-400/10 text-emerald-300'
+                            : 'border-white/10 bg-white/[0.04] text-[#9AA0AE]',
+                        )}
                       >
-                        <span className={`h-1.5 w-1.5 rounded-full ${canPass ? 'bg-emerald-400' : 'bg-muted'}`} />
-                        {canPass ? t('auction.passAvailable') : t('auction.passUsed')}
+                        <span className={cn('h-1.5 w-1.5 rounded-full', canPass ? 'bg-emerald-400' : 'bg-[#9AA0AE]')} />
+                        <span>{canPass ? t('auction.passAvailable') : t('auction.passUsed')}</span>
                       </span>
+
                       {opponentFrozen && (
-                        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-stats border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+                        <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-stats border border-cyan-400/35 bg-cyan-400/10 text-cyan-300">
                           <AppIcon icon={Snowflake} size={11} weight="fill" />
                           <span>{t('auction.freezeIntel')}</span>
                         </span>
                       )}
                     </div>
 
-                    {/* Quick Chip Selector */}
-                    <div className="grid grid-cols-5 gap-1">
-                      {quickChips.map((chip) => (
-                        <button
-                          key={chip.value}
-                          type="button"
-                          onClick={() => setBidAmount(chip.value)}
-                          className={`btn-haptic rounded-xl border py-1 px-0.5 text-[10px] sm:text-[10.5px] font-black uppercase tracking-wider transition-all active:scale-95 cursor-pointer font-stats ${
-                            bidAmount === chip.value
-                              ? 'border-game-accent bg-game-accent text-game-on-accent shadow-[0_2px_10px_rgba(229,184,66,0.3)] ring-1 ring-game-accent/50'
-                              : 'border-white/10 bg-white/5 text-white hover:bg-white/10'
-                          }`}
-                        >
-                          {chip.label}
-                        </button>
-                      ))}
+                    {/* Dynamic Quick Chips (No empty grid cells) */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {quickChips.map((chip) => {
+                        const selected = effectiveBidAmount === chip.value;
+                        return (
+                          <button
+                            key={chip.value}
+                            type="button"
+                            onClick={() => setBidAmount(chip.value)}
+                            className={cn(
+                              'btn-haptic flex-1 min-w-[54px] rounded-xl border py-1.5 px-2 text-[11px] font-black uppercase tracking-wider transition-all active:scale-95 cursor-pointer font-stats tabular-nums',
+                              selected
+                                ? 'border-game-accent bg-game-accent text-[#07090F] shadow-[0_2px_12px_var(--hub-accent-glow)]'
+                                : 'border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]',
+                            )}
+                          >
+                            <bdi dir="ltr">{chip.label}</bdi>
+                          </button>
+                        );
+                      })}
                     </div>
 
-                    {/* Slider Track */}
-                    <div className="space-y-0.5 px-0.5">
-                      <BidSlider value={bidAmount} min={minAllowedBid} max={maxAllowedBid} onChange={setBidAmount} />
-                      <div className="flex items-center justify-between pt-0.5">
-                        <span className="text-muted flex items-center gap-1 text-[11px] font-black tracking-wider uppercase font-stats">
-                          <AppIcon icon={CurrencyDollar} size={14} weight="bold" className="text-game-accent" />
-                          <span>{t('auction.yourBidAmount')}</span>
-                        </span>
-                        <span className="font-stats text-game-accent text-lg font-black">${bidAmount}M</span>
-                      </div>
-                    </div>
+                    {/* RTL-Aware Slider (single bid display in header above) */}
+                    <BidSlider
+                      value={effectiveBidAmount}
+                      min={minAllowedBid}
+                      max={maxAllowedBid}
+                      onChange={setBidAmount}
+                      showBubble={false}
+                    />
 
                     {error && (
-                      <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-400">
+                      <p className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-300">
                         {error}
                       </p>
                     )}
 
-                    {/* Lock Offer Button */}
-                    <Button
-                      variant="primary"
-                      size="md"
-                      fullWidth
+                    {/* Hub-Grade Metallic Lock Bid CTA */}
+                    <button
+                      type="button"
                       onClick={handleLockBid}
-                      disabled={isSubmitting || bidAmount < minAllowedBid || bidAmount > maxAllowedBid}
-                      loading={isSubmitting}
-                      leftIcon={<AppIcon icon={LockKey} size={16} weight="fill" className="text-game-on-accent" />}
-                      className="shadow-[0_8px_20px_rgba(229,184,66,0.25)] min-h-[42px]"
+                      disabled={isSubmitting || effectiveBidAmount < minAllowedBid || effectiveBidAmount > maxAllowedBid}
+                      aria-busy={isSubmitting}
+                      className="hub-cta-btn arena-cta-btn group relative flex w-full items-center justify-between overflow-hidden rounded-2xl border px-4 sm:px-5 text-start focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-55 disabled:cursor-wait cursor-pointer"
+                      style={{
+                        borderColor: 'color-mix(in srgb, var(--hub-accent-light) 60%, transparent)',
+                        outlineColor: 'var(--hub-accent)',
+                      }}
                     >
-                      {bidAmount === 0
-                        ? t('auction.lockZeroBid')
-                        : t('auction.lockBidBtn', { amount: bidAmount })}
-                    </Button>
+                      <span
+                        className="hub-cta-shine pointer-events-none absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                        aria-hidden="true"
+                      />
+                      {isSubmitting && <span className="hub-cta-progress" aria-hidden="true" />}
+
+                      <div className="relative z-10 flex w-full items-center justify-between text-[#07090F]">
+                        <span className="flex items-center gap-2 font-bold">
+                          <AppIcon
+                            icon={isSubmitting ? CircleNotch : LockKey}
+                            size={18}
+                            weight="fill"
+                            className={cn('text-[#07090F]', isSubmitting && 'animate-spin')}
+                          />
+                          <span className="hub-cta-text leading-tight">
+                            {effectiveBidAmount === 0
+                              ? t('auction.lockZeroBid')
+                              : t('auction.lockBidBtn', { amount: effectiveBidAmount })}
+                          </span>
+                        </span>
+                        <span className="hub-cta-arrow flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#07090F]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                          <AppIcon
+                            icon={isRTL ? ArrowLeft : ArrowRight}
+                            size={16}
+                            weight="bold"
+                            style={{ color: 'var(--hub-accent-light)' }}
+                          />
+                        </span>
+                      </div>
+                    </button>
                   </div>
                 )}
               </div>
@@ -844,13 +944,18 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
           </div>
 
           {/* RIGHT (OR MOBILE TAB): TACTICAL PITCH */}
-          <div className={`w-full flex-1 min-h-0 flex-col items-center justify-center ${activeTab === 'pitch' ? 'flex' : 'hidden lg:flex'}`}>
-            <div className="apple-glass-elevated p-2 sm:p-3 rounded-2xl border border-white/12 w-full h-full flex flex-col items-center justify-center min-h-0">
-              <div className="flex items-center justify-between w-full px-2 mb-1 shrink-0">
+          <div
+            className={cn(
+              'w-full flex-1 min-h-0 flex-col items-center justify-center',
+              activeTab === 'pitch' ? 'flex' : 'hidden lg:flex',
+            )}
+          >
+            <div className="arena-surface-elevated p-2.5 sm:p-3.5 rounded-2xl w-full h-full flex flex-col items-center justify-center min-h-0 gap-2">
+              <div className="flex items-center justify-between w-full px-1 shrink-0">
                 <span className="text-xs font-black text-white uppercase font-display">
                   {t('auction.scheme', { formation: auction.formation })}
                 </span>
-                <span className="rounded-full border border-game-accent/30 bg-game-accent/10 px-2 py-0.5 text-[9px] font-black text-game-accent uppercase font-stats">
+                <span className="rounded-full border border-game-accent/35 bg-game-accent/12 px-2.5 py-0.5 text-[10px] font-black text-game-accent uppercase font-stats tabular-nums">
                   {t('auction.signedCount', { count: signedCount, total: totalRounds })}
                 </span>
               </div>
@@ -862,6 +967,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
                 currentRound={auction.currentRound}
                 totalRounds={totalRounds}
                 activePosition={currentPosition}
+                variant="auction"
                 compact={false}
                 fillContainer
                 className="w-full flex-1 min-h-0"
@@ -871,42 +977,36 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
         </div>
       </div>
 
-      {/* ── 3. BOTTOM MOBILE NAVIGATION PILL (ZERO SCROLL ARCHITECTURE) ──── */}
+      {/* ── 3. MOBILE BOTTOM SEGMENTED CONTROL ────────────────── */}
       <footer className="lg:hidden w-full flex items-center justify-center shrink-0 pt-1">
-        <div className="apple-segmented-bar flex w-full max-w-sm items-center justify-center rounded-full p-1 shadow-lg border border-white/15">
-          <button
-            type="button"
-            onClick={() => {
-              sfx.tap();
-              setActiveTab('arena');
-            }}
-            className={`btn-haptic flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 px-3 text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'arena'
-                ? 'apple-segmented-active text-white font-black shadow-md'
-                : 'text-muted hover:text-white'
-            }`}
-          >
-            <AppIcon icon={Crosshair} size={15} weight="bold" className={activeTab === 'arena' ? 'text-game-accent' : ''} />
-            <span>{t('auction.arenaTab')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sfx.tap();
-              setActiveTab('pitch');
-            }}
-            className={`btn-haptic flex-1 flex items-center justify-center gap-1.5 rounded-full py-1.5 px-3 text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'pitch'
-                ? 'apple-segmented-active text-white font-black shadow-md'
-                : 'text-muted hover:text-white'
-            }`}
-          >
-            <AppIcon icon={Shield} size={15} weight="bold" className={activeTab === 'pitch' ? 'text-game-accent' : ''} />
-            <span>{t('auction.squadTab', { count: signedCount, total: totalRounds })}</span>
-          </button>
-        </div>
+        <SegmentedControl
+          fullWidth
+          size="sm"
+          value={activeTab}
+          onChange={(tab) => {
+            sfx.tap();
+            setActiveTab(tab);
+          }}
+          ariaLabel={t('auction.arenaTab')}
+          className="max-w-sm"
+          options={[
+            {
+              value: 'arena',
+              label: t('auction.arenaTab'),
+              icon: <AppIcon icon={Crosshair} size={14} weight="bold" />,
+              badge:
+                activeTab === 'pitch' && isActive && !myLocked ? (
+                  <span className="inline-block h-2 w-2 rounded-full bg-game-accent animate-pulse motion-reduce:animate-none" />
+                ) : undefined,
+            },
+            {
+              value: 'pitch',
+              label: t('auction.squadTab', { count: signedCount, total: totalRounds }),
+              icon: <AppIcon icon={Shield} size={14} weight="bold" />,
+            },
+          ]}
+        />
       </footer>
-    </article>
+    </GameArenaShell>
   );
 }

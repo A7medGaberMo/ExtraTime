@@ -1,5 +1,5 @@
 import type { Icon } from '@phosphor-icons/react';
-import { Crosshair, Ranking, Lightning, Vault } from '@phosphor-icons/react';
+import { Crosshair, Ranking, Vault } from '@phosphor-icons/react';
 
 /**
  * Single source of truth for every game mode.
@@ -8,7 +8,7 @@ import { Crosshair, Ranking, Lightning, Vault } from '@phosphor-icons/react';
  * src/styles/theme.css where [data-game="..."] blocks define per-game tokens.
  * Home cards, the header channels, hub pages and routers must read from here.
  */
-export type GameId = 'snipe' | 'rank' | 'draft' | 'bank';
+export type GameId = 'snipe' | 'rank' | 'bank';
 
 export interface GameDefinition {
   id: GameId;
@@ -49,16 +49,6 @@ export const GAMES: Record<GameId, GameDefinition> = {
     taglineKey: 'game.rank.tagline',
     showOnHome: true,
   },
-  draft: {
-    id: 'draft',
-    href: '/draft',
-    createHref: '/create-room?mode=draft',
-    joinHref: '/draft',
-    icon: Lightning,
-    titleKey: 'game.draft.title',
-    taglineKey: 'game.draft.tagline',
-    showOnHome: true,
-  },
   bank: {
     id: 'bank',
     href: '/bank',
@@ -87,7 +77,6 @@ export const GAME_IDS = Object.keys(GAMES) as GameId[];
  */
 const GAME_TYPE_TO_ID: Record<string, GameId> = {
   hidden_bid: 'snipe',
-  classic_draft: 'draft',
   bank_it: 'bank',
 };
 

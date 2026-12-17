@@ -1,8 +1,8 @@
-import { mutation } from '../_generated/server';
+import { internalMutation } from '../_generated/server';
 import { v } from 'convex/values';
 import questionsData from '../../data/bank/questions.json';
 
-export const seedBankQuestions = mutation({
+export const seedBankQuestions = internalMutation({
   args: {},
   handler: async (ctx) => {
     const existing = await ctx.db.query('bankQuestions').collect();
@@ -23,6 +23,7 @@ export const seedBankQuestions = mutation({
         category: q.category,
         difficulty: q.difficulty as 'easy' | 'medium' | 'hard',
         isActive: true,
+        randomKey: existingDoc?.randomKey ?? Math.random(),
       };
 
       if (existingDoc) {
@@ -51,7 +52,7 @@ export const seedBankQuestions = mutation({
 /**
  * Seeds ONLY NEW bank questions without updating or deleting existing records.
  */
-export const seedNewBankQuestionsOnly = mutation({
+export const seedNewBankQuestionsOnly = internalMutation({
   args: {
     questions: v.optional(
       v.array(
@@ -96,6 +97,7 @@ export const seedNewBankQuestionsOnly = mutation({
         category: q.category,
         difficulty: q.difficulty as 'easy' | 'medium' | 'hard',
         isActive: q.isActive ?? true,
+        randomKey: Math.random(),
       };
 
       await ctx.db.insert('bankQuestions', doc);
@@ -109,7 +111,7 @@ export const seedNewBankQuestionsOnly = mutation({
 });
 
 
-export const clearBankQuestions = mutation({
+export const clearBankQuestions = internalMutation({
   args: {},
   handler: async (ctx) => {
     const all = await ctx.db.query('bankQuestions').collect();

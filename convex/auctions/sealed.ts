@@ -166,6 +166,23 @@ async function resolveSealedRoundCore(
   const nextRoundNum = auction.currentRound + 1;
   const nextDeadline = Date.now() + 30000;
 
+  if (auction.scheduledJobId) {
+    try {
+      await ctx.scheduler.cancel(auction.scheduledJobId);
+    } catch {
+      // already fired or canceled
+    }
+  }
+
+  let nextScheduledJobId = undefined;
+  if (!completed) {
+    nextScheduledJobId = await ctx.scheduler.runAt(
+      nextDeadline + 500,
+      internal.auctions.sealed.authoritativeExpireRound,
+      { roomId, expectedRound: nextRoundNum },
+    );
+  }
+
   await ctx.db.patch(auction._id, {
     status: completed ? 'completed' : 'active',
     currentRound: completed ? auction.currentRound : nextRoundNum,
@@ -175,6 +192,7 @@ async function resolveSealedRoundCore(
     frozenEffect: undefined,
     bidDeadline: completed ? undefined : nextDeadline,
     roundHistory: history,
+    scheduledJobId: nextScheduledJobId,
     currentBidding: {
       highestBid: 0,
       highestBidderId: undefined,
@@ -187,14 +205,6 @@ async function resolveSealedRoundCore(
       firstPassUserId: undefined,
     },
   });
-
-  if (!completed) {
-    await ctx.scheduler.runAt(
-      nextDeadline + 500,
-      internal.auctions.sealed.authoritativeExpireRound,
-      { roomId, expectedRound: nextRoundNum },
-    );
-  }
 
   if (completed) {
     await ctx.db.patch(roomId, { status: 'completed' });
@@ -253,6 +263,10 @@ export const submitSealedBid = mutation({
   handler: async (ctx, args) => {
     await verifyGuestSession(ctx, args.userId, args.sessionToken);
     const auction = await getActiveAuction(ctx, args.roomId);
+
+    if (!isAuctionParticipant(auction, args.userId)) {
+      throw new ConvexError('Forbidden: Player is not a participant in this auction');
+    }
 
     const isHost = auction.host.userId === args.userId;
     const me = isHost ? auction.host : auction.guest;
@@ -397,11 +411,12 @@ export const authoritativeExpireRound = internalMutation({
     // If deadline was extended (e.g. by perk boost), reschedule rather than expiring early
     const now = Date.now();
     if (auction.bidDeadline && now < auction.bidDeadline - 500) {
-      await ctx.scheduler.runAt(
+      const rescheduledJobId = await ctx.scheduler.runAt(
         auction.bidDeadline + 500,
         internal.auctions.sealed.authoritativeExpireRound,
         { roomId: args.roomId, expectedRound: args.expectedRound },
       );
+      await ctx.db.patch(auction._id, { scheduledJobId: rescheduledJobId });
       return;
     }
 

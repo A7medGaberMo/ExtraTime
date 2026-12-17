@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore, useCallback } from 'react';
+import { useEffect, useRef, useSyncExternalStore, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useMutation } from 'convex/react';
 import { api } from '../../convex/_generated/api';
@@ -33,11 +33,38 @@ export function useGuestSession(redirectToHomeIfMissing = false) {
   const rawToken = useSyncExternalStore(subscribe, () => readStorage(SESSION_TOKEN_KEY), () => null);
   const guestId = (rawId as Id<'guestUsers'> | null) ?? null;
 
+  const upgradingRef = useRef(false);
+
+  // Auto-upgrade legacy browsers that hold a guestId without a sessionToken
+  // so fail-closed backend auth never leaves returning players stranded.
   useEffect(() => {
-    if (redirectToHomeIfMissing && typeof window !== 'undefined' && !readStorage(GUEST_ID_KEY)) {
+    if (typeof window === 'undefined') return;
+    if (rawId && !rawToken && !upgradingRef.current) {
+      upgradingRef.current = true;
+      const savedName = readStorage(GUEST_NAME_KEY)?.trim() || 'Guest Manager';
+      void ensureGuest({
+        existingId: rawId,
+        sessionToken: undefined,
+        nickname: savedName,
+        avatarSeed: savedName,
+      })
+        .then((res) => {
+          localStorage.setItem(GUEST_ID_KEY, res.guestId);
+          if (res.sessionToken) localStorage.setItem(SESSION_TOKEN_KEY, res.sessionToken);
+          window.dispatchEvent(new Event('storage'));
+        })
+        .catch(() => {
+          // Will retry on next user action
+        })
+        .finally(() => {
+          upgradingRef.current = false;
+        });
+      return;
+    }
+    if (redirectToHomeIfMissing && !readStorage(GUEST_ID_KEY)) {
       router.push('/');
     }
-  }, [redirectToHomeIfMissing, router]);
+  }, [rawId, rawToken, ensureGuest, redirectToHomeIfMissing, router]);
 
   const saveGuestSession = useCallback((id: Id<'guestUsers'>, token?: string) => {
     try {

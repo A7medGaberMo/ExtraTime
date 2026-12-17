@@ -11,11 +11,9 @@ export function MainWrapper({ children }: { children: React.ReactNode }) {
   const isZeroScrollArena =
     pathname === '/' ||
     pathname === '/snipe' ||
-    pathname === '/draft' ||
     pathname === '/rank' ||
     pathname === '/bank' ||
     pathname === '/create-room' ||
-    (pathname.startsWith('/draft/') && pathname !== '/draft') ||
     pathname.startsWith('/auction/') ||
     (pathname.startsWith('/rank/') && pathname !== '/rank') ||
     (pathname.startsWith('/bank/') && pathname !== '/bank') ||

@@ -5,7 +5,7 @@ export interface RankAnswerInput {
   name: { en: string; ar: string };
   subText?: { en: string; ar: string };
   media: {
-    type: "player" | "club" | "nation" | "tournament" | "custom" | "stint";
+    type: "player" | "club" | "nation" | "tournament" | "custom" | "stint" | "flag";
     primaryUrl?: string;
     secondaryBadgeUrl?: string;
     fallbackText?: string;

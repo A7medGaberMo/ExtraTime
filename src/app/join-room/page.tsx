@@ -8,7 +8,6 @@ import { Id } from '../../../convex/_generated/dataModel';
 import { useToast } from '@/components/shared/toast';
 import {
   Shuffle,
-  Lightning,
   Users,
   ShieldCheck,
   Crosshair,
@@ -43,7 +42,6 @@ export default function JoinRoomPage() {
   const ensureGuest = useMutation(api.guests.mutations.ensure);
   const joinSnipeRoom = useMutation(api.rooms.mutations.join);
   const joinRankDuel = useMutation(api.rank.mutations.joinDuelPrivateRoom);
-  const joinDraftRoom = useMutation(api.draft.mutations.joinDraftByCode);
   const joinBankRoom = useMutation(api.bank.mutations.joinDuelPrivateRoom);
 
   const [nickname, setNickname] = useGuestNickname();
@@ -67,29 +65,22 @@ export default function JoinRoomPage() {
     isCodeComplete ? { code: normalizedCode } : 'skip',
   );
 
-  const draftRoom = useQuery(
-    api.draft.queries.getByCode,
-    isCodeComplete ? { code: normalizedCode } : 'skip',
-  );
 
   const bankRoom = useQuery(
     api.bank.queries.getByCode,
     isCodeComplete ? { code: normalizedCode } : 'skip',
   );
 
-  const isSnipe = Boolean(snipeRoom && snipeRoom.status === 'waiting' && !snipeRoom.guestId);
+  const isSnipe = Boolean(snipeRoom && snipeRoom.status === 'waiting' && !snipeRoom.isFull);
   const isRank = Boolean(rankRoom && rankRoom.status === 'waiting' && !rankRoom.isFull);
-  const isDraft = Boolean(draftRoom && draftRoom.status === 'waiting' && !draftRoom.isFull);
   const isBank = Boolean(bankRoom && bankRoom.status === 'waiting' && !bankRoom.isFull);
-  const canJoin = isSnipe || isRank || isDraft || isBank;
+  const canJoin = isSnipe || isRank || isBank;
 
   const detectedGame: GameId | null = isSnipe
     ? 'snipe'
     : isRank
       ? 'rank'
-      : isDraft
-        ? 'draft'
-        : isBank
+      : isBank
           ? 'bank'
           : null;
 
@@ -97,7 +88,6 @@ export default function JoinRoomPage() {
     isCodeComplete &&
     snipeRoom === undefined &&
     rankRoom === undefined &&
-    draftRoom === undefined &&
     bankRoom === undefined;
 
   const isInvalid = isCodeComplete && !isChecking && !canJoin;
@@ -143,6 +133,7 @@ export default function JoinRoomPage() {
           localStorage.setItem('extratime_sessionToken', res.sessionToken);
         }
         localStorage.setItem('extratime_guestName', activeName);
+        window.dispatchEvent(new Event('storage'));
       }
 
       const validGuestId = res.guestId as Id<'guestUsers'>;
@@ -162,13 +153,6 @@ export default function JoinRoomPage() {
           code: normalizedCode,
         });
         router.push(`/rank/${result.gameId}`);
-      } else if (isDraft && draftRoom) {
-        const result = await joinDraftRoom({
-          guestId: validGuestId,
-          sessionToken: validSessionToken,
-          code: normalizedCode,
-        });
-        router.push(`/draft/${result.gameId}`);
       } else if (isBank && bankRoom) {
         const result = await joinBankRoom({
           guestId: validGuestId,
@@ -203,14 +187,10 @@ export default function JoinRoomPage() {
             ? isRtl
               ? 'تم العثور على تحدي رتّب 1 ضد 1'
               : 'Rank Stat Duel Found'
-            : isDraft
-              ? isRtl
-                ? 'تم العثور على ديربي درافت'
-                : 'Pro Draft Arena Found'
-              : isRtl
+            : isRtl
                 ? 'تم العثور على خزينة بَنِّك'
                 : 'Bank Vault Duel Found'
-        : snipeRoom || rankRoom || draftRoom || bankRoom
+        : snipeRoom || rankRoom || bankRoom
           ? t('joinRoom.roomFull')
           : t('joinRoom.roomNotFound');
 
@@ -223,17 +203,13 @@ export default function JoinRoomPage() {
         ? isRtl
           ? `المضيف: ${rankRoom?.hostName || 'المدرب'} • ${rankRoom?.roundCount || 3} جولات ترتيب`
           : `Host: ${rankRoom?.hostName || 'Manager'} • ${rankRoom?.roundCount || 3} Stat Rounds`
-        : isDraft
-          ? isRtl
-            ? `المضيف: ${draftRoom?.hostName || 'المدرب'} • درافت 14 اختيار مع كيمياء`
-            : `Host: ${draftRoom?.hostName || 'Manager'} • 14 Picks Synergy Derby`
-          : isRtl
+        : isRtl
             ? `المضيف: ${bankRoom?.hostName || 'المدرب'} • 12 سؤالاً في صالة بَنِّك`
             : `Host: ${bankRoom?.hostName || 'Manager'} • 12 Questions Vault Duel`
     : !isCodeComplete
       ? isRtl
-        ? 'يدعم غرف سنايب، درافت، رتّب، وبَنِّك'
-        : 'Supports Snipe, Draft, Rank, and Bank It'
+        ? 'يدعم غرف سنايب، رتّب، وبَنِّك'
+        : 'Supports Snipe, Rank, and Bank It'
       : isChecking
         ? isRtl
           ? 'يتم التحقق من الخوادم لايف'
@@ -375,9 +351,7 @@ export default function JoinRoomPage() {
               icon={
                 detectedGame === 'snipe'
                   ? Crosshair
-                  : detectedGame === 'draft'
-                    ? Lightning
-                    : detectedGame === 'rank'
+                : detectedGame === 'rank'
                       ? Ranking
                       : detectedGame === 'bank'
                         ? Vault
@@ -429,11 +403,7 @@ export default function JoinRoomPage() {
                 ? isRtl
                   ? 'ادخل مزاد سنايب'
                   : 'ENTER SNIPE MATCH'
-                : detectedGame === 'draft'
-                  ? isRtl
-                    ? 'ادخل ديربي درافت'
-                    : 'ENTER DRAFT DUEL'
-                  : detectedGame === 'rank'
+                : detectedGame === 'rank'
                     ? isRtl
                       ? 'ادخل تحدي رتّب'
                       : 'ENTER RANK DUEL'
@@ -465,14 +435,14 @@ export default function JoinRoomPage() {
       <RulesStrip
         items={[
           {
-            icon: Lightning,
+            icon: Crosshair,
             title: isRtl ? 'دخول مباشر' : 'Direct Connect',
             subtitle: isRtl ? 'بدون انتظار' : 'Instant 1v1 Sync',
           },
           {
             icon: ShieldCheck,
             title: isRtl ? 'كود موحد' : 'Universal PIN',
-            subtitle: isRtl ? 'سنايب · درافت · رتّب · بَنِّك' : 'All 4 Games Supported',
+            subtitle: isRtl ? 'سنايب · رتّب · بَنِّك' : 'Snipe, Rank, and Bank Supported',
           },
           {
             icon: Users,

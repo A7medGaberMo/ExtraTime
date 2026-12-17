@@ -1,0 +1,103 @@
+@import './game-hub.css';
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Snipe Arena & Result Styling System
+   Extends game-hub.css tokens so post-hub gameplay & result screens
+   share the exact same visual language as /snipe and /.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.arena-surface {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.arena-surface-elevated {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.arena-surface-accent {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--hub-accent) 12%, rgba(255, 255, 255, 0.03)) 0%,
+    color-mix(in srgb, var(--hub-accent) 4%, rgba(7, 9, 15, 0.85)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--hub-accent) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 32px var(--hub-accent-glow);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+
+/* Compact metallic CTA for Arena & Result actions (inherits .hub-cta-btn) */
+.arena-cta-btn {
+  height: 52px;
+}
+
+@media (min-width: 640px) {
+  .arena-cta-btn {
+    height: 56px;
+  }
+}
+
+/* Broadcast Tactical Pitch Turf (Mowed stripes + subtle depth) */
+.arena-pitch-turf {
+  background-color: #080e16;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 42%,
+      color-mix(in srgb, var(--hub-accent) 11%, transparent) 0%,
+      transparent 72%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 22px,
+      rgba(0, 0, 0, 0.12) 22px,
+      rgba(0, 0, 0, 0.12) 44px
+    ),
+    linear-gradient(180deg, #0b1420 0%, #080e17 50%, #060a11 100%);
+}
+
+/* Calm Radar Ping for Active Live Pitch Slot */
+@keyframes arenaTargetPing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.arena-target-ping {
+  animation: arenaTargetPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-target-ping,
+  .hub-cta-shine,
+  .hub-cta-progress::after,
+  .hub-title-sheen,
+  .hub-core-glow,
+  .hub-live-ping {
+    animation: none !important;
+  }
+}

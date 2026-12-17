@@ -36,7 +36,9 @@ export default function RoomLobbyPage({ params }: { params: Promise<{ roomId: st
 
   const state = useQuery(
     api.auctions.queries.getState,
-    guestId && roomId ? { roomId: roomId as Id<'rooms'>, userId: guestId } : 'skip',
+    guestId && roomId
+      ? { roomId: roomId as Id<'rooms'>, userId: guestId, sessionToken: sessionToken ?? undefined }
+      : 'skip',
   );
 
   const abandonMatch = useMutation(api.rooms.mutations.abandonUserActiveMatch);

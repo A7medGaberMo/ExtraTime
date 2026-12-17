@@ -2,7 +2,8 @@ import { query } from '../_generated/server';
 import { Id, DataModel } from '../_generated/dataModel';
 import { v } from 'convex/values';
 import { GenericQueryCtx } from 'convex/server';
-import { toPublicAuction } from './sealedView';
+import { isAuctionParticipant, toPublicAuction } from './sealedView';
+import { verifyGuestSessionQuery } from '../lib/auth';
 
 // ── Hydration Helpers ──────────────────────────────────────
 
@@ -24,7 +25,7 @@ async function hydratePlayer(ctx: GenericQueryCtx<DataModel>, playerId: Id<'play
 }
 
 type SquadSlot = {
-  roundNumber: number;
+  roundNumber?: number;
   playerId: Id<'players'>;
   position: string;
   isSub: boolean;
@@ -74,49 +75,54 @@ async function hydrateSquad(ctx: GenericQueryCtx<DataModel>, squad: SquadSlot[] 
 
 // ── Queries ────────────────────────────────────────────────
 
-export const getByRoom = query({
-  args: { roomId: v.id('rooms') },
-  handler: async (ctx, args) => {
-    const auction = await ctx.db
-      .query('auctions')
-      .withIndex('by_room', (q) => q.eq('roomId', args.roomId))
-      .first();
-    return auction ? toPublicAuction(auction) : null;
-  },
-});
-
 export const getState = query({
-  args: { roomId: v.id('rooms'), userId: v.id('guestUsers') },
+  args: {
+    roomId: v.id('rooms'),
+    userId: v.optional(v.id('guestUsers')),
+    sessionToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
-    const room = await ctx.db.get(args.roomId);
-    const auction = await ctx.db
-      .query('auctions')
-      .withIndex('by_room', (q) => q.eq('roomId', args.roomId))
-      .first();
+    const [room, auction] = await Promise.all([
+      ctx.db.get(args.roomId),
+      ctx.db
+        .query('auctions')
+        .withIndex('by_room', (q) => q.eq('roomId', args.roomId))
+        .first(),
+    ]);
     if (!room || !auction) return null;
 
+    const verifiedGuest = await verifyGuestSessionQuery(ctx, args.userId, args.sessionToken);
+    const verifiedParticipant =
+      verifiedGuest !== null && isAuctionParticipant(auction, verifiedGuest._id);
+
+    // Strictly lock active/waiting games to verified participants.
+    // Completed matches allow sanitized read-only result viewing (shareable result links).
+    if (!verifiedParticipant && auction.status !== 'completed') {
+      return null;
+    }
+
+    const isHost = verifiedParticipant ? auction.host.userId === verifiedGuest!._id : true;
+    const me = verifiedParticipant ? (isHost ? auction.host : auction.guest) : auction.host;
+    const opponent = verifiedParticipant ? (isHost ? auction.guest : auction.host) : auction.guest;
+
     const currentRound = auction.rounds[auction.currentRound - 1] ?? null;
-    const mainPlayer = currentRound ? await hydratePlayer(ctx, currentRound.mainPlayerId) : null;
 
-    const isHost = auction.host.userId === args.userId;
-    const isGuest = auction.guest?.userId === args.userId;
-    const isParticipant = isHost || isGuest;
-
-    const me = isParticipant ? (isHost ? auction.host : auction.guest) : null;
-    const opponent = isParticipant ? (isHost ? auction.guest : auction.host) : null;
-
-    // Fetch user profiles once for display & winner calculation
-    const [hostUser, guestUser] = await Promise.all([
+    // Fetch mainPlayer (only needed while active) & display names in parallel
+    const [mainPlayer, hostUser, guestUser] = await Promise.all([
+      auction.status === 'active' && currentRound
+        ? hydratePlayer(ctx, currentRound.mainPlayerId)
+        : null,
       ctx.db.get(auction.host.userId),
       auction.guest?.userId ? ctx.db.get(auction.guest.userId) : null,
     ]);
     const hostName = hostUser?.nickname ?? 'Host';
     const guestName = guestUser?.nickname ?? 'Opponent';
 
-    // ── Perk-revealed data ──
-    // If SPY perk was used IN THIS ROUND → spy on the hidden sub player
+    // ── Perk-revealed data (only for verified participants during active round) ──
     let revealedSubPlayer = null;
     if (
+      verifiedParticipant &&
+      auction.status === 'active' &&
       me?.perkUsed &&
       me?.perkUsedRound === auction.currentRound &&
       me?.perk === 'SPY' &&
@@ -125,11 +131,12 @@ export const getState = query({
       revealedSubPlayer = await hydratePlayer(ctx, currentRound.subPlayerId);
     }
 
-    // If SCOUT perk was used IN THIS ROUND → scout ahead to see next round's main player
     let revealedNextMainPlayer = null;
     let nextRoundInfo = null;
-    const nextRound = auction.rounds[auction.currentRound] ?? null; // next round (0-indexed from currentRound)
+    const nextRound = auction.rounds[auction.currentRound] ?? null;
     if (
+      verifiedParticipant &&
+      auction.status === 'active' &&
       me?.perkUsed &&
       me?.perkUsedRound === auction.currentRound &&
       me?.perk === 'SCOUT' &&
@@ -139,13 +146,12 @@ export const getState = query({
       nextRoundInfo = { position: nextRound.position, roundNumber: nextRound.roundNumber };
     }
 
-    // ── Last completed round data for reveal overlay ──
-    // Use roundNumber-based matching instead of position-string matching
+    // ── Last completed round data for reveal overlay (only needed while active / final reveal) ──
     let lastCompletedRound = null;
     const completedRoundNum =
       auction.status === 'completed' ? auction.rounds.length : auction.currentRound - 1;
 
-    if (completedRoundNum >= 1) {
+    if (completedRoundNum >= 1 && (auction.status === 'active' || auction.status === 'completed')) {
       const lastRound = auction.rounds[completedRoundNum - 1];
       if (lastRound) {
         const [lastMainPlayer, lastSubPlayer] = await Promise.all([
@@ -153,11 +159,9 @@ export const getState = query({
           hydratePlayer(ctx, lastRound.subPlayerId),
         ]);
 
-        // Find picks by roundNumber — the correct, unambiguous way
         const hostPick = auction.host.squad?.find((s) => s.roundNumber === completedRoundNum);
         const guestPick = auction.guest?.squad?.find((s) => s.roundNumber === completedRoundNum);
 
-        // Winner is whoever got the main player (isSub === false)
         const hostWonMain = hostPick && !hostPick.isSub;
         const guestWonMain = guestPick && !guestPick.isSub;
         const winnerUserId = hostWonMain
@@ -165,9 +169,8 @@ export const getState = query({
           : guestWonMain
             ? auction.guest?.userId
             : null;
-        const winnerIsMe = winnerUserId === args.userId;
+        const winnerIsMe = verifiedParticipant && winnerUserId === verifiedGuest!._id;
 
-        // ── Sealed-bid reveal data (from the permanent round history) ──
         const historyEntry = (auction.roundHistory ?? []).find(
           (h) => h.roundNumber === completedRoundNum,
         );
@@ -192,8 +195,6 @@ export const getState = query({
         lastCompletedRound = {
           roundNumber: lastRound.roundNumber,
           position: lastRound.position,
-          mainPlayer: lastMainPlayer,
-          subPlayer: lastSubPlayer,
           myBid,
           opponentBid,
           wasTieLottery,
@@ -211,7 +212,6 @@ export const getState = query({
                 player: opponentPickData.isSub ? lastSubPlayer : lastMainPlayer,
               }
             : null,
-          winnerUserId,
           winnerIsMe,
           winnerName,
           winningBid: (hostWonMain ? hostPick?.cost : guestPick?.cost) ?? 0,
@@ -220,13 +220,15 @@ export const getState = query({
     }
 
     const isFrozen = Boolean(
-      auction.frozenEffect &&
+      verifiedParticipant &&
+        auction.frozenEffect &&
         auction.frozenEffect.roundNumber === auction.currentRound &&
-        auction.frozenEffect.targetUserId === args.userId,
+        auction.frozenEffect.targetUserId === verifiedGuest!._id,
     );
 
     const opponentFrozen = Boolean(
-      auction.frozenEffect &&
+      verifiedParticipant &&
+        auction.frozenEffect &&
         auction.frozenEffect.roundNumber === auction.currentRound &&
         opponent &&
         auction.frozenEffect.targetUserId === opponent.userId,
@@ -234,26 +236,52 @@ export const getState = query({
 
     const freezeMaxBid = auction.frozenEffect?.maxBid ?? 15;
 
+    // Defer opponentSquad hydration until auction is completed (never displayed during active bidding — saves ~30 DB reads per bid)
+    const [mySquad, opponentSquad] = await Promise.all([
+      auction.status === 'pending' ? Promise.resolve([]) : hydrateSquad(ctx, me?.squad as SquadSlot[]),
+      auction.status === 'completed'
+        ? hydrateSquad(ctx, opponent?.squad as SquadSlot[])
+        : Promise.resolve([]),
+    ]);
+
     return {
-      room,
-      // Never leak sealed bid amounts before round resolution.
+      room: {
+        _id: room._id,
+        code: room.code,
+        status: room.status,
+        guestId: room.guestId ? ('occupied' as const) : undefined,
+        settings: room.settings,
+      },
+      // Never leak sealed bid amounts, seed, or opponent secret perks.
       auction: toPublicAuction(auction),
-      currentRound,
       mainPlayer,
       revealedSubPlayer,
       revealedNextMainPlayer,
       nextRoundInfo,
       lastCompletedRound,
-      mySquad: await hydrateSquad(ctx, me?.squad as SquadSlot[]),
-      opponentSquad: await hydrateSquad(ctx, opponent?.squad as SquadSlot[]),
-      me,
-      opponent,
+      mySquad,
+      opponentSquad,
+      me: me
+        ? {
+            budget: me.budget,
+            passesUsed: me.passesUsed ?? 0,
+            perk: verifiedParticipant ? me.perk : undefined,
+            perkUsed: me.perkUsed,
+            perkUsedRound: me.perkUsedRound,
+          }
+        : null,
+      // Minimal opponent DTO: never leak opponent.perk or secret metadata
+      opponent: opponent
+        ? {
+            budget: opponent.budget,
+          }
+        : null,
       isHost,
       isFrozen,
       opponentFrozen,
       freezeMaxBid,
-      hostName: hostUser?.nickname ?? 'Host',
-      guestName: guestUser?.nickname ?? 'Opponent',
+      hostName,
+      guestName,
     };
   },
 });

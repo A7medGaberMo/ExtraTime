@@ -13,7 +13,6 @@ export function useIsGameplay(): boolean {
     pathname.startsWith('/room/') ||
     pathname.startsWith('/result/') ||
     (pathname.startsWith('/rank/') && pathname !== '/rank') ||
-    (pathname.startsWith('/draft/') && pathname !== '/draft') ||
     (pathname.startsWith('/bank/') && pathname !== '/bank')
   );
 }

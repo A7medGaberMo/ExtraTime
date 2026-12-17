@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import '@/styles/snipe-arena.css';
 
 export const metadata: Metadata = {
   title: 'Live Snipe Auction Matchday | ExtraTime',

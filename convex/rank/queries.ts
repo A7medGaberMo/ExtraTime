@@ -1,6 +1,8 @@
 import { query } from "../_generated/server";
 import { Id } from "../_generated/dataModel";
 import { v } from "convex/values";
+import { verifyGuestSessionQuery } from "../lib/auth";
+import { PUBLIC_QUEUE_SUMMARY_CAP, PUBLIC_QUEUE_TTL_MS } from "../lib/queue";
 
 /**
  * Seeded deterministic shuffle helper to guarantee all players in a match see the exact
@@ -29,33 +31,52 @@ function seededShuffle<T>(array: T[], seedStr: string): T[] {
 export const getGameState = query({
   args: {
     gameId: v.id("rankGames"),
-    guestId: v.id("guestUsers"),
+    guestId: v.optional(v.id("guestUsers")),
+    sessionToken: v.optional(v.string()),
     locale: v.optional(v.union(v.literal("en"), v.literal("ar"))),
   },
   handler: async (ctx, args) => {
     const game = await ctx.db.get(args.gameId);
     if (!game) return null;
 
+    const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
+    const verifiedParticipant =
+      verifiedGuest !== null && game.participants.some((p) => p.guestId === verifiedGuest._id);
+
+    // Strictly lock active/waiting games to verified participants; allow sanitized read-only view once completed
+    if (!verifiedParticipant && game.status !== "completed") {
+      return null;
+    }
+
+    const viewerId = verifiedParticipant ? verifiedGuest!._id : null;
     const locale = args.locale ?? "en";
     const currentQId = game.questionIds[game.currentRoundIndex];
     const rawQuestion = currentQId ? await ctx.db.get(currentQId) : null;
 
-    // Check if user is in this game
-    const player = game.participants.find((p) => p.guestId === args.guestId);
-    const isPlayer = !!player;
+    const isPlayer = verifiedParticipant;
+    const isHost = viewerId !== null && game.participants[0]?.guestId === viewerId;
 
-    const isHost = game.participants[0]?.guestId === args.guestId;
-
-    // Helper to sanitize participant for client view
-    const formatParticipant = (p: typeof game.participants[0]) => {
-      const isSelf = p.guestId === args.guestId;
+    // Helper to sanitize participant for client view (prevents active-round order & score leaks)
+    const formatParticipant = (p: (typeof game.participants)[0]) => {
+      const isSelf = viewerId !== null && p.guestId === viewerId;
       const isRevealOrDone = game.status === "round_reveal" || game.status === "completed";
+
+      // During round_active, withhold the opponent's just-submitted round score until reveal
+      const visibleRoundScores =
+        !isSelf && game.status === "round_active"
+          ? p.roundScores.slice(0, game.currentRoundIndex)
+          : p.roundScores;
+      const visibleTotalScore =
+        !isSelf && game.status === "round_active"
+          ? visibleRoundScores.reduce((sum, s) => sum + s, 0)
+          : p.totalScore;
+
       return {
         guestId: p.guestId,
         name: p.name,
         avatarSeed: p.avatarSeed,
-        totalScore: p.totalScore,
-        roundScores: p.roundScores,
+        totalScore: visibleTotalScore,
+        roundScores: visibleRoundScores,
         hasSubmittedCurrentRound: p.hasSubmittedCurrentRound,
         submittedOrder: isSelf || isRevealOrDone ? p.submittedOrder : undefined,
         submittedAt: isSelf || isRevealOrDone ? p.submittedAt : undefined,
@@ -91,15 +112,13 @@ export const getGameState = query({
 
     // ── 2. ACTIVE ROUND (Cheat-Proof Sanitized DTO) ───────────────────
     if (game.status === "round_active" && rawQuestion) {
-      // Deterministically scramble cards using game code, round index, and question ID
       const roundSeed = `${game.code}_round${game.currentRoundIndex}_${rawQuestion._id}`;
       const scrambledCards = seededShuffle(rawQuestion.answers, roundSeed);
 
       const sanitizedAnswers = scrambledCards.map((ans) => {
         let cleanSubText = ans.subText ? ans.subText[locale] : undefined;
         if (cleanSubText) {
-          // Defense-in-depth: strip any leading numbers or naked stat counts during active guessing
-          cleanSubText = cleanSubText.replace(/^\d+.*$/g, '').trim() || undefined;
+          cleanSubText = cleanSubText.replace(/^\d+.*$/g, "").trim() || undefined;
         }
 
         return {
@@ -111,7 +130,6 @@ export const getGameState = query({
       });
 
       return {
-
         _id: game._id,
         code: game.code,
         mode: game.mode,
@@ -182,15 +200,14 @@ export const getGameState = query({
 export const getPublicQueueSummary = query({
   args: {},
   handler: async (ctx) => {
-    const now = Date.now();
-    const waitingRooms = await ctx.db
+    const cutoff = Date.now() - PUBLIC_QUEUE_TTL_MS;
+    const freshRooms = await ctx.db
       .query("rankGames")
-      .withIndex("by_public_status", (q) =>
-        q.eq("isPublic", true).eq("status", "waiting").eq("mode", "duel_public")
+      .withIndex("by_public_status_created", (q) =>
+        q.eq("isPublic", true).eq("status", "waiting").eq("mode", "duel_public").gt("createdAt", cutoff)
       )
-      .take(100);
-
-    const freshRooms = waitingRooms.filter((r) => r.createdAt > now - 3 * 60 * 1000);
+      .order("desc")
+      .take(PUBLIC_QUEUE_SUMMARY_CAP);
 
     return {
       waitingCount: freshRooms.length,
@@ -255,54 +272,60 @@ export const getRematchState = query({
   args: {
     gameId: v.id("rankGames"),
     guestId: v.id("guestUsers"),
+    sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const verified = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
+    if (!verified) return { status: "none" as const };
+
     const game = await ctx.db.get(args.gameId);
-    if (!game) return { status: 'none' as const };
+    if (!game) return { status: "none" as const };
+    if (!game.participants.some((p) => p.guestId === verified._id)) {
+      return { status: "none" as const };
+    }
 
-    const rematchGameId = (game as Record<string, unknown>).rematchGameId as Id<"rankGames"> | undefined;
-    if (!rematchGameId) return { status: 'none' as const };
+    const rematchGameId = game.rematchGameId;
+    if (!rematchGameId) return { status: "none" as const };
 
-    const rematchGame = await ctx.db.get(rematchGameId);
-    if (!rematchGame) return { status: 'none' as const };
+    const rematchGame = await ctx.db.get(rematchGameId as Id<"rankGames">);
+    if (!rematchGame) return { status: "none" as const };
 
-    const inviterId = (game as Record<string, unknown>).rematchInviterId as Id<"guestUsers"> | undefined;
-    const iAmInviter = inviterId === args.guestId;
+    const inviterId = game.rematchInviterId;
+    const iAmInviter = inviterId === verified._id;
 
-    let inviterName = 'Opponent';
+    let inviterName = "Opponent";
     if (inviterId) {
       const inviterUser = await ctx.db.get(inviterId);
       if (inviterUser?.nickname) inviterName = inviterUser.nickname;
     }
 
-    if (rematchGame.status === 'round_active' || rematchGame.status === 'round_reveal') {
+    if (rematchGame.status === "round_active" || rematchGame.status === "round_reveal") {
       return {
-        status: 'accepted' as const,
+        status: "accepted" as const,
         rematchGameId: rematchGame._id,
         iAmInviter,
         inviterName,
       };
     }
 
-    if (rematchGame.status === 'abandoned') {
+    if (rematchGame.status === "abandoned") {
       return {
-        status: 'declined' as const,
+        status: "declined" as const,
         rematchGameId: rematchGame._id,
         iAmInviter,
         inviterName,
       };
     }
 
-    if (rematchGame.status === 'waiting') {
+    if (rematchGame.status === "waiting") {
       return {
-        status: 'pending' as const,
+        status: "pending" as const,
         rematchGameId: rematchGame._id,
         iAmInviter,
         inviterName,
       };
     }
 
-    return { status: 'none' as const };
+    return { status: "none" as const };
   },
 });
-

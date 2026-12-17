@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     'Create a custom multiplayer Snipe match room. Customize budget ($100M-$200M), squad size (11v11 or 5v5), and player pools (Active, Global, Premier League, Legends).',
   keywords: [
     'Create Football Auction Room',
-    'Custom Football Draft',
+    'Create a Football Match',
     'Snipe 11v11 Room',
     'Futsal 5v5 Room',
     'Football Strategy Multiplayer',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Create Snipe Match | ExtraTime',
-    description: 'Customize match rules and draft legendary squads in real-time.',
+    description: 'Customize Snipe match rules and challenge a friend.',
     images: ['/ExtraTimeLogo.png'],
   },
 };

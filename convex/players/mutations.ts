@@ -1,9 +1,9 @@
-import { mutation, internalMutation } from '../_generated/server';
+import { internalMutation } from '../_generated/server';
 import { Doc } from '../_generated/dataModel';
 import { v, ConvexError } from 'convex/values';
 import { tierValidator } from '../lib/constants';
 
-export const create = mutation({
+export const create = internalMutation({
   args: {
     name: v.string(),
     position: v.string(),

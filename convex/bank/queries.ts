@@ -1,15 +1,72 @@
 import { query } from '../_generated/server';
 import { v } from 'convex/values';
 import { Id } from '../_generated/dataModel';
+import { verifyGuestSessionQuery } from '../lib/auth';
+import { PUBLIC_QUEUE_SUMMARY_CAP, PUBLIC_QUEUE_TTL_MS } from '../lib/queue';
 
 /**
- * Returns full reactive game state for Bank It.
+ * Returns full reactive game state for Bank It — including the sanitized
+ * `currentQuestion` (without `correctId`) so clients only need ONE WebSocket
+ * subscription per active game instead of two.
+ *
+ * Strictly enforces participant auth during active/waiting states and
+ * isolates sudden-death golden questions to the verified active player.
  */
 export const getGame = query({
-  args: { gameId: v.id('bankGames') },
+  args: {
+    gameId: v.id('bankGames'),
+    guestId: v.optional(v.union(v.id('guestUsers'), v.string())),
+    sessionToken: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const game = await ctx.db.get(args.gameId);
     if (!game) return null;
+
+    const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
+    const verifiedParticipant =
+      verifiedGuest !== null && game.participants.some((p) => p.guestId === verifiedGuest._id);
+
+    // Strictly lock active/waiting games to verified participants; completed games allow sanitized read-only view
+    if (!verifiedParticipant && game.status !== 'completed') {
+      return null;
+    }
+
+    // Fetch sanitized active question inside the same query (cuts active subscriptions & bankGames reads in half)
+    let currentQuestion: {
+      _id: Id<'bankQuestions'>;
+      question: { en: string; ar: string };
+      options: { id: string; text: { en: string; ar: string } }[];
+      type: 'mcq' | 'tf';
+      category?: string;
+      difficulty: 'easy' | 'medium' | 'hard';
+    } | null = null;
+
+    let targetQuestionId: Id<'bankQuestions'> | undefined;
+    if (verifiedParticipant && game.status === 'sudden_death' && game.suddenDeathState) {
+      const activeGuestId = game.participants[game.activeTurnPlayerIndex]?.guestId;
+      // Strictly isolate sudden-death golden question to the verified active player
+      if (verifiedGuest!._id === activeGuestId) {
+        const sd = game.suddenDeathState;
+        const isPlayer0 = game.activeTurnPlayerIndex === 0;
+        targetQuestionId = isPlayer0 ? sd.questionIds[0] : (sd.questionIds[1] ?? sd.questionIds[0]);
+      }
+    } else if (verifiedParticipant && game.status === 'in_progress') {
+      targetQuestionId = game.turnQuestionIds[game.currentQuestionIndex];
+    }
+
+    if (targetQuestionId) {
+      const rawQuestion = await ctx.db.get(targetQuestionId);
+      if (rawQuestion) {
+        currentQuestion = {
+          _id: rawQuestion._id,
+          question: rawQuestion.question,
+          options: rawQuestion.options,
+          type: rawQuestion.type,
+          category: rawQuestion.category,
+          difficulty: rawQuestion.difficulty,
+        };
+      }
+    }
 
     // Sanitize game document for the client
     const sanitizedParticipants = game.participants.map((p) => ({
@@ -48,6 +105,7 @@ export const getGame = query({
             player2Correct: game.suddenDeathState.player2Correct,
           }
         : undefined,
+      currentQuestion,
       winnerId: game.winnerId,
       isDraw: game.isDraw,
       abandonedBy: game.abandonedBy,
@@ -60,30 +118,35 @@ export const getGame = query({
 
 /**
  * Strips correctId from bank question for client security.
- * Spectators and active players only see question & options.
- * Restricts sudden death golden question visibility strictly to the active player.
+ * Enforces verified participant session and strict sudden-death turn isolation.
  */
 export const getCurrentQuestion = query({
   args: {
     gameId: v.id('bankGames'),
     guestId: v.optional(v.union(v.id('guestUsers'), v.string())),
+    sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
+    if (!verifiedGuest) return null;
+
     const game = await ctx.db.get(args.gameId);
     if (!game) return null;
+    if (!game.participants.some((p) => p.guestId === verifiedGuest._id)) {
+      return null;
+    }
 
     let targetQuestionId: Id<'bankQuestions'> | undefined;
 
     if (game.status === 'sudden_death' && game.suddenDeathState) {
       const activeGuestId = game.participants[game.activeTurnPlayerIndex]?.guestId;
-      // Strictly restrict sudden death question visibility only to the active player
-      if (!args.guestId || args.guestId !== activeGuestId) {
+      if (verifiedGuest._id !== activeGuestId) {
         return null;
       }
 
       const sd = game.suddenDeathState;
       const isPlayer0 = game.activeTurnPlayerIndex === 0;
-      targetQuestionId = isPlayer0 ? sd.questionIds[0] : sd.questionIds[1] ?? sd.questionIds[0];
+      targetQuestionId = isPlayer0 ? sd.questionIds[0] : (sd.questionIds[1] ?? sd.questionIds[0]);
     } else if (game.status === 'in_progress') {
       targetQuestionId = game.turnQuestionIds[game.currentQuestionIndex];
     }
@@ -105,15 +168,19 @@ export const getCurrentQuestion = query({
 });
 
 /**
- * Returns active waiting public duel queues.
+ * Returns bounded active waiting public duel count (indexed by freshness).
  */
 export const getPublicQueueSummary = query({
   args: {},
   handler: async (ctx) => {
+    const cutoff = Date.now() - PUBLIC_QUEUE_TTL_MS;
     const waiting = await ctx.db
       .query('bankGames')
-      .withIndex('by_public_waiting', (q) => q.eq('mode', 'duel_public').eq('status', 'waiting'))
-      .collect();
+      .withIndex('by_public_waiting_created', (q) =>
+        q.eq('mode', 'duel_public').eq('status', 'waiting').gt('createdAt', cutoff),
+      )
+      .order('desc')
+      .take(PUBLIC_QUEUE_SUMMARY_CAP);
 
     return {
       waitingCount: waiting.length,
@@ -176,24 +243,30 @@ export const getByCode = query({
   },
 });
 
-
 export const getRematchState = query({
   args: {
     gameId: v.id('bankGames'),
     guestId: v.id('guestUsers'),
+    sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const verified = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
+    if (!verified) return { status: 'none' as const };
+
     const game = await ctx.db.get(args.gameId);
     if (!game) return { status: 'none' as const };
+    if (!game.participants.some((p) => p.guestId === verified._id)) {
+      return { status: 'none' as const };
+    }
 
-    const rematchGameId = (game as Record<string, unknown>).rematchGameId as Id<'bankGames'> | undefined;
+    const rematchGameId = game.rematchGameId;
     if (!rematchGameId) return { status: 'none' as const };
 
-    const rematchGame = await ctx.db.get(rematchGameId);
+    const rematchGame = await ctx.db.get(rematchGameId as Id<'bankGames'>);
     if (!rematchGame) return { status: 'none' as const };
 
-    const inviterId = (game as Record<string, unknown>).rematchInviterId as Id<'guestUsers'> | undefined;
-    const iAmInviter = inviterId === args.guestId;
+    const inviterId = game.rematchInviterId;
+    const iAmInviter = inviterId === verified._id;
 
     let inviterName = 'Opponent';
     if (inviterId) {

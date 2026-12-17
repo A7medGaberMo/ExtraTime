@@ -41,9 +41,15 @@ export function RankHeader({
   const { t } = useI18n();
   const [secondsRemaining, setSecondsRemaining] = useState<number>(45);
   const prevTickSec = useRef<number | null>(null);
+  const onTimeExpiredRef = useRef(onTimeExpired);
+
+  useEffect(() => {
+    onTimeExpiredRef.current = onTimeExpired;
+  }, [onTimeExpired]);
 
   useEffect(() => {
     if (!deadline) return;
+    prevTickSec.current = null;
 
     const interval = setInterval(() => {
       const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -58,12 +64,12 @@ export function RankHeader({
 
       if (remaining === 0) {
         clearInterval(interval);
-        onTimeExpired?.();
+        onTimeExpiredRef.current?.();
       }
     }, 250);
 
     return () => clearInterval(interval);
-  }, [deadline, onTimeExpired]);
+  }, [deadline]);
 
   const opponent = participants?.find((p) => p.guestId !== currentGuestId);
   const user = participants?.find((p) => p.guestId === currentGuestId);

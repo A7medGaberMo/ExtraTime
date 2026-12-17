@@ -71,6 +71,7 @@ export default function RankHubPage() {
         localStorage.setItem('extratime_sessionToken', res.sessionToken);
       }
       localStorage.setItem('extratime_guestName', name);
+      window.dispatchEvent(new Event('storage'));
     }
 
     return res.guestId as Id<'guestUsers'>;

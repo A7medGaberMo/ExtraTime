@@ -65,17 +65,12 @@ export function formatDisplayName(fullName: string): string {
   return trimmed;
 }
 
-export function getDynamicNameSizeClass(displayName: string, size: 'pitch' | 'draft' | 'xs' | 'sm' | 'md' | 'lg'): string {
+export function getDynamicNameSizeClass(displayName: string, size: 'pitch' | 'xs' | 'sm' | 'md' | 'lg'): string {
   const len = displayName.length;
   if (size === 'pitch') {
     if (len > 12) return 'text-[4.5px] sm:text-[6px] tracking-tighter leading-none whitespace-nowrap';
     if (len > 8) return 'text-[5px] sm:text-[7px] tracking-tight leading-none whitespace-nowrap';
     return 'text-[6px] sm:text-[7.5px] tracking-tight leading-none whitespace-nowrap';
-  }
-  if (size === 'draft') {
-    if (len > 12) return 'text-[4.5px] xs:text-[5px] sm:text-[7px] md:text-[8.5px] lg:text-[10px] xl:text-[11px] tracking-tighter leading-none whitespace-nowrap';
-    if (len > 8) return 'text-[5px] xs:text-[5.5px] sm:text-[7.5px] md:text-[9px] lg:text-[10.5px] xl:text-[11.5px] tracking-tight leading-none whitespace-nowrap';
-    return 'text-[5.5px] xs:text-[6.5px] sm:text-[8.5px] md:text-[10px] lg:text-[11px] xl:text-[12px] tracking-tight leading-none whitespace-nowrap';
   }
   if (size === 'xs') {
     if (len > 13) return 'text-[7px] sm:text-[8px] tracking-tighter leading-none whitespace-nowrap';
@@ -100,7 +95,7 @@ export function getDynamicNameSizeClass(displayName: string, size: 'pitch' | 'dr
 
 interface PlayerCardProps extends React.HTMLAttributes<HTMLDivElement> {
   player: PlayerCardData;
-  size?: 'pitch' | 'draft' | 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'pitch' | 'xs' | 'sm' | 'md' | 'lg';
 }
 
 export function PlayerCard({
@@ -138,23 +133,6 @@ export function PlayerCard({
       nameWrap: 'h-3 sm:h-4 px-0.5 flex items-center justify-center overflow-hidden',
       tierContainer: 'hidden',
       tierBadge: 'px-1 py-0 text-[4px] sm:text-[5px] tracking-[0.1em]',
-    },
-    draft: {
-      card: 'w-[64px] h-[98px] xs:w-[70px] xs:h-[108px] sm:w-[102px] sm:h-[156px] md:w-[124px] md:h-[190px] lg:w-[148px] lg:h-[226px] xl:w-[164px] xl:h-[250px]',
-      framePad: 'p-[1px] xs:p-[1.2px] sm:p-[1.5px] md:p-[2px]',
-      inner: 'p-1 xs:p-1 sm:p-1.5 md:p-2',
-      header: 'h-3 xs:h-3.5 sm:h-4.5 md:h-6 lg:h-7 xl:h-8',
-      num: 'text-[12px] xs:text-[14px] sm:text-[18px] md:text-[24px] lg:text-[28px] xl:text-[32px] font-black font-card-num',
-      etBadge: 'h-3 w-3 xs:h-3.5 xs:w-3.5 sm:h-4.5 sm:w-4.5 md:h-6 md:w-6 lg:h-7 lg:w-7 p-0.5',
-      etLogoSize: 10,
-      avatarRing: 'mt-0.5 h-[34px] w-[34px] xs:h-[38px] xs:w-[38px] sm:h-[54px] sm:w-[54px] md:h-[68px] md:w-[68px] lg:h-[82px] lg:w-[82px] xl:h-[94px] xl:w-[94px] p-[1.2px] sm:p-[1.5px] md:p-[2px]',
-      infoPill: 'mt-0.5 h-3 xs:h-3.5 sm:h-4.5 md:h-5.5 lg:h-6.5 px-1 xs:px-1.5 sm:px-2 gap-0.5 xs:gap-1 sm:gap-1.5 text-[5.5px] xs:text-[6.5px] sm:text-[8px] md:text-[9.5px] lg:text-xs',
-      flag: 'h-2 w-3 xs:h-2.5 xs:w-3.5 sm:h-3 sm:w-4.5 md:h-3.5 md:w-5.5 lg:h-4 lg:w-6',
-      club: 'h-2.5 w-2.5 xs:h-3 xs:w-3 sm:h-3.5 sm:w-3.5 md:h-4.5 md:w-4.5 lg:h-5 lg:w-5',
-      posBadge: 'h-2.5 min-w-3 xs:h-3 xs:min-w-3.5 sm:h-3.5 sm:min-w-5 md:h-4 md:min-w-6 lg:h-4.5 lg:min-w-7 px-0.5 sm:px-1 text-[5.5px] xs:text-[6.5px] sm:text-[8px] md:text-[9px] lg:text-[10px] font-black',
-      nameWrap: 'h-3.5 xs:h-4 sm:h-5 md:h-6 px-0.5 xs:px-1 sm:px-1.5 flex items-center justify-center overflow-hidden',
-      tierContainer: 'pt-0.5 pb-0 hidden sm:block',
-      tierBadge: 'px-1 sm:px-2 md:px-2.5 py-0 sm:py-0.5 text-[5px] sm:text-[7px] md:text-[8px] lg:text-[9px] tracking-[0.16em]',
     },
     xs: {
       card: 'w-24 h-[148px] sm:w-28 sm:h-[174px]',
@@ -403,7 +381,7 @@ export function PlayerCard({
                 )}
                 style={{
                   borderColor: isLightCard ? `${tierStyle.accent}80` : `${tierStyle.accent}60`,
-                  borderRadius: (size === 'pitch' || size === 'draft') ? '5px 5px 4px 4px' : '999px 999px 12px 12px',
+                  borderRadius: size === 'pitch' ? '5px 5px 4px 4px' : '999px 999px 12px 12px',
                   background: isLightCard
                     ? 'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(246,239,226,0.92) 100%)'
                     : 'linear-gradient(180deg, rgba(12,18,30,0.92) 0%, rgba(2,5,12,0.96) 100%)',
@@ -429,7 +407,7 @@ export function PlayerCard({
                 <h3
                   className={cn(
                     'font-card font-extrabold relative z-10 w-full max-w-full truncate text-center uppercase whitespace-nowrap overflow-hidden text-ellipsis block leading-none',
-                    (size === 'pitch' || size === 'draft') ? 'px-0.5' : 'px-1',
+                    size === 'pitch' ? 'px-0.5' : 'px-1',
                     getDynamicNameSizeClass(displayName, size),
                   )}
                   style={{

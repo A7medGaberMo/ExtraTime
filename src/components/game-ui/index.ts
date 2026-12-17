@@ -1,6 +1,6 @@
 /**
  * Game UI barrel — every game imports its chrome from here so that only the
- * surrounding `data-game` scope differs between Snipe, Rank, Draft and Bank.
+ * surrounding `data-game` scope differs between Snipe, Rank and Bank.
  */
 export { GameShell, type GameShellProps } from './game-shell';
 export { GameRail, type GameRailProps } from './game-rail';
