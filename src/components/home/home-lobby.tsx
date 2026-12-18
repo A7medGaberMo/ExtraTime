@@ -71,7 +71,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
       <h1 className="sr-only">ExtraTime - {t('home.heroBadge')}</h1>
 
       {/* Main Accordion Container (The Cards) */}
-      <div className="flex-1 min-h-0 lg:min-h-[320px] w-full max-w-7xl mx-auto px-3 sm:px-8 pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+3.75rem)] sm:pt-20 pb-2 sm:pb-6 flex flex-col lg:flex-row gap-2 sm:gap-4 relative z-10">
+      <div className="flex-1 min-h-0 lg:min-h-[320px] w-full max-w-7xl mx-auto px-3 sm:px-8 pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+3.75rem)] sm:pt-20 pb-2 sm:pb-6 flex flex-col lg:flex-row justify-center lg:justify-start gap-2.5 sm:gap-4 relative z-10">
         {HOME_GAMES.map((modeDef) => {
           const isActive = activeMode === modeDef.id;
           const qc = queueCounts[modeDef.id] || 0;
@@ -85,8 +85,8 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
               className={cn(
                 "group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem] border transition-[flex,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer flex flex-col lg:flex-row",
                 isActive
-                  ? cn("flex-1 min-h-0 lg:flex-[5] bg-surface shadow-2xl", "border-game-accent/50")
-                  : "flex-none h-11 sm:h-12 lg:flex-1 lg:h-auto bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-game-accent/35"
+                  ? cn("flex-none lg:flex-[5] bg-surface shadow-2xl", "border-game-accent/50")
+                  : "flex-1 min-h-11 max-h-18 lg:flex-1 lg:h-auto lg:max-h-none bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-game-accent/35"
               )}
             >
               {/* Background Glow — game gradient from this card's own data-game scope */}
@@ -108,7 +108,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
 
               {/* Active State Content */}
               <div className={cn(
-                "relative flex flex-col justify-center lg:justify-between gap-3.5 sm:gap-6 lg:gap-4 h-full w-full p-4 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "relative flex flex-col justify-center lg:justify-between gap-4 sm:gap-6 lg:gap-4 h-full w-full p-5 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 isActive ? "opacity-100 translate-y-0 lg:translate-x-0 delay-75" : "opacity-0 translate-y-3 lg:translate-y-0 lg:translate-x-3 pointer-events-none absolute"
               )}>
                 {/* Giant faded watermark icon (anchored to card so it never crowds Hub/CTA) */}
