@@ -24,8 +24,8 @@ interface HomeLobbyProps {
 
 const STATS_SLIDES = [
   { id: 'players', stat: '+5000', titleAr: 'لاعب رسمي', titleEn: 'Official Players', icon: Database, color: 'text-avatar-2-light' },
-  { id: 'bank', stat: '+900', titleAr: 'سؤال بنكي', titleEn: 'Bank Questions', icon: Vault, color: 'text-avatar-3-light' },
-  { id: 'rank', stat: '+250', titleAr: 'تحدي ترتيب', titleEn: 'Rank Challenges', icon: Ranking, color: 'text-avatar-4-light' },
+  { id: 'bank', stat: '939', titleAr: 'سؤال بنكي', titleEn: 'Bank Questions', icon: Vault, color: 'text-avatar-3-light' },
+  { id: 'rank', stat: '252', titleAr: 'تحدي ترتيب', titleEn: 'Rank Challenges', icon: Ranking, color: 'text-avatar-4-light' },
 ];
 
 /** Pulsing emerald live-status dot, anchored to the vertical middle of the right edge. */

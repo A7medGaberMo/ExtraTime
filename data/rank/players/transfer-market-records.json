@@ -1,49 +1,51 @@
 [
   {
     "title": {
-      "en": "Rank these 5 club-record Premier League signings by transfer fee in Euros (€)",
-      "ar": "رتّب الصفقات القياسية لأندية البريميرليج الخمسة حسب قيمة الانتقال باليورو (€)"
+      "en": "Rank these 5 club-record Premier League signings by transfer fee in Euros (€) (as of December 2026)",
+      "ar": "رتّب الصفقات القياسية لأندية البريميرليغ الخمسة حسب قيمة الانتقال باليورو (€) (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Record single-player acquisition fee for each club",
+      "ar": "الصفقة القياسية الأغلى في تاريخ كل نادٍ باليورو"
     },
     "category": "transfers",
     "answers": [
       {
-        "answerKey": "rec_che_enzo",
+        "answerKey": "rec_liv_isak",
         "name": {
-          "en": "Enzo Fernández (Chelsea)",
-          "ar": "إنزو فيرنانديز (تشيلسي)"
+          "en": "Alexander Isak (Liverpool)",
+          "ar": "ألكسندر إيزاك (ليفربول)"
+        },
+        "subText": {
+          "en": "Newcastle → Liverpool (2025)",
+          "ar": "من نيوكاسل إلى ليفربول (2025)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
-          "fallbackText": "EF8"
+          "fallbackText": "AI"
         },
         "stat": {
-          "en": "€121 Million",
-          "ar": "121 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica → Chelsea (2023)",
-          "ar": "من بنفيكا إلى تشيلسي (2023)"
+          "en": "€145 Million",
+          "ar": "145 مليون يورو"
         }
       },
       {
-        "answerKey": "rec_mc_grealish",
+        "answerKey": "rec_che_rogers",
         "name": {
-          "en": "Jack Grealish (Man City)",
-          "ar": "جاك جريليش (مانشستر سيتي)"
+          "en": "Morgan Rogers (Chelsea)",
+          "ar": "مورغان روجرز (تشيلسي)"
+        },
+        "subText": {
+          "en": "Aston Villa → Chelsea (2026)",
+          "ar": "من أستون فيلا إلى تشيلسي (2026)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "JG10"
+          "fallbackText": "MR"
         },
         "stat": {
-          "en": "€117.5 Million",
-          "ar": "117.5 مليون يورو"
-        },
-        "subText": {
-          "en": "Aston Villa → Man City (2021)",
-          "ar": "من أستون فيلا إلى مان سيتي (2021)"
+          "en": "€138 Million",
+          "ar": "138 مليون يورو"
         }
       },
       {
@@ -52,18 +54,18 @@
           "en": "Declan Rice (Arsenal)",
           "ar": "ديكلان رايس (أرسنال)"
         },
+        "subText": {
+          "en": "West Ham → Arsenal (2023)",
+          "ar": "من وست هام إلى أرسنال (2023)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
           "fallbackText": "DR41"
         },
         "stat": {
-          "en": "€116 Million",
-          "ar": "116 مليون يورو"
-        },
-        "subText": {
-          "en": "West Ham → Arsenal (2023)",
-          "ar": "من وست هام إلى أرسنال (2023)"
+          "en": "€116.6 Million",
+          "ar": "116.6 مليون يورو"
         }
       },
       {
@@ -71,6 +73,10 @@
         "name": {
           "en": "Paul Pogba (Man United)",
           "ar": "بول بوغبا (مانشستر يونايتد)"
+        },
+        "subText": {
+          "en": "Juventus → Man United (2016)",
+          "ar": "من يوفنتوس إلى مان يونايتد (2016)"
         },
         "media": {
           "type": "player",
@@ -80,50 +86,69 @@
         "stat": {
           "en": "€105 Million",
           "ar": "105 مليون يورو"
-        },
-        "subText": {
-          "en": "Juventus → Man United (2016)",
-          "ar": "من يوفنتوس إلى مان يونايتد (2016)"
         }
       },
       {
-        "answerKey": "rec_liv_vandijk",
+        "answerKey": "rec_new_woltemade",
         "name": {
-          "en": "Virgil van Dijk (Liverpool)",
-          "ar": "فيرجيل فان دايك (ليفربول)"
+          "en": "Nick Woltemade (Newcastle United)",
+          "ar": "نيك فولتماده (نيوكاسل يونايتد)"
+        },
+        "subText": {
+          "en": "VfB Stuttgart → Newcastle (2025)",
+          "ar": "من شتوتغارت إلى نيوكاسل (2025)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
-          "fallbackText": "VVD"
+          "fallbackText": "NW"
         },
         "stat": {
-          "en": "€84.6 Million",
-          "ar": "84.6 مليون يورو"
-        },
-        "subText": {
-          "en": "Southampton → Liverpool (2018)",
-          "ar": "من ساوثهامبتون إلى ليفربول (2018)"
+          "en": "€75 Million",
+          "ar": "75 مليون يورو"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Record single-player acquisition fee for each club",
-      "ar": "الصفقة القياسية الأغلى في تاريخ كل نادٍ باليورو"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 Golden Boy award winners by career peak Transfermarkt market valuation (€M)",
-      "ar": "رتّب الفائزين بجائزة الفتى الذهبي حسب أعلى قيمة سوقية وصلوا إليها باليورو (€)"
+      "en": "Rank these 5 Golden Boy award winners by career peak Transfermarkt market valuation (€M) (as of December 2026)",
+      "ar": "رتّب الفائزين بجائزة الفتى الذهبي حسب أعلى قيمة سوقية وصلوا إليها باليورو (€) (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Peak career Transfermarkt valuation in Millions of Euros",
+      "ar": "أعلى قيمة تسويقية وصل إليها اللاعب طوال مسيرته بملايين اليورو"
     },
     "category": "transfers",
     "answers": [
+      {
+        "answerKey": "gbv_haaland",
+        "name": {
+          "en": "Erling Haaland (2020 Winner)",
+          "ar": "إيرلينغ هالاند (الفائز 2020)"
+        },
+        "subText": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
+          "fallbackText": "EH9"
+        },
+        "stat": {
+          "en": "€220 Million",
+          "ar": "220 مليون يورو"
+        }
+      },
       {
         "answerKey": "gbv_mbappe",
         "name": {
           "en": "Kylian Mbappé (2017 Winner)",
           "ar": "كيليان مبابي (الفائز 2017)"
+        },
+        "subText": {
+          "en": "PSG",
+          "ar": "باريس سان جيرمان"
         },
         "media": {
           "type": "player",
@@ -133,30 +158,6 @@
         "stat": {
           "en": "€200 Million",
           "ar": "200 مليون يورو"
-        },
-        "subText": {
-          "en": "PSG",
-          "ar": "باريس سان جيرمان"
-        }
-      },
-      {
-        "answerKey": "gbv_haaland",
-        "name": {
-          "en": "Erling Haaland (2020 Winner)",
-          "ar": "إيرلينغ هالاند (الفائز 2020)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "€180 Million",
-          "ar": "180 مليون يورو"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي"
         }
       },
       {
@@ -165,18 +166,18 @@
           "en": "Pedri (2021 Winner)",
           "ar": "بيدري (الفائز 2021)"
         },
+        "subText": {
+          "en": "FC Barcelona",
+          "ar": "برشلونة"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
           "fallbackText": "PED8"
         },
         "stat": {
-          "en": "€100 Million",
-          "ar": "100 مليون يورو"
-        },
-        "subText": {
-          "en": "FC Barcelona",
-          "ar": "برشلونة"
+          "en": "€150 Million",
+          "ar": "150 مليون يورو"
         }
       },
       {
@@ -184,6 +185,10 @@
         "name": {
           "en": "Sergio Agüero (2007 Winner)",
           "ar": "سيرخيو أغويرو (الفائز 2007)"
+        },
+        "subText": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
         },
         "media": {
           "type": "player",
@@ -193,10 +198,6 @@
         "stat": {
           "en": "€80 Million",
           "ar": "80 مليون يورو"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي"
         }
       },
       {
@@ -204,6 +205,10 @@
         "name": {
           "en": "Wayne Rooney (2004 Winner)",
           "ar": "واين روني (الفائز 2004)"
+        },
+        "subText": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
         },
         "media": {
           "type": "player",
@@ -213,22 +218,18 @@
         "stat": {
           "en": "€65 Million",
           "ar": "65 مليون يورو"
-        },
-        "subText": {
-          "en": "Manchester United",
-          "ar": "مانشستر يونايتد"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Peak career Transfermarkt valuation in Millions of Euros",
-      "ar": "أعلى قيمة تسويقية وصل إليها اللاعب طوال مسيرته بملايين اليورو"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 goalkeepers by transfer fee paid in Euros (€)",
       "ar": "رتّب حراس المرمى الخمسة حسب قيمة صفقة انتقالهم باليورو (€)"
+    },
+    "subtitle": {
+      "en": "Initial base transfer fee in Millions of Euros",
+      "ar": "قيمة الصفقة الأساسية بملايين اليورو"
     },
     "category": "transfers",
     "answers": [
@@ -332,16 +333,16 @@
           "ar": "بنفيكا إلى مانشستر سيتي (2017)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Initial base transfer fee in Millions of Euros",
-      "ar": "قيمة الصفقة الأساسية بملايين اليورو"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 defenders by transfer fee paid in Euros (€)",
       "ar": "رتّب المدافعين الخمسة حسب قيمة صفقة انتقالهم باليورو (€)"
+    },
+    "subtitle": {
+      "en": "Recorded transfer fee in Millions of Euros (Transfermarkt)",
+      "ar": "قيمة الصفقة المسجلة بملايين اليورو (ترانسفير ماركت)"
     },
     "category": "transfers",
     "answers": [
@@ -445,16 +446,16 @@
           "ar": "أتلتيكو إلى بايرن ميونخ (2019)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Initial transfer fee in Millions of Euros",
-      "ar": "قيمة الصفقة الأساسية بملايين اليورو"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 Serie A incoming transfers by initial fee paid (€)",
-      "ar": "رتّب صفقات الشراء في الدوري الإيطالي حسب قيمة الانتقال باليورو (€)"
+      "en": "Rank these 5 Serie A incoming transfers by recorded transfer fee (€) (as of December 2026)",
+      "ar": "رتّب صفقات الشراء الخمس في الدوري الإيطالي حسب قيمة الانتقال المسجلة باليورو (€) (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Record transfer fees paid by Italian clubs",
+      "ar": "أعلى صفقات التعاقد في تاريخ الأندية الإيطالية"
     },
     "category": "transfers",
     "answers": [
@@ -464,6 +465,10 @@
           "en": "Cristiano Ronaldo (2018)",
           "ar": "كريستيانو رونالدو (2018)"
         },
+        "subText": {
+          "en": "Real Madrid → Juventus",
+          "ar": "من ريال مدريد إلى يوفنتوس"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
@@ -472,10 +477,6 @@
         "stat": {
           "en": "€117 Million",
           "ar": "117 مليون يورو"
-        },
-        "subText": {
-          "en": "Real Madrid → Juventus",
-          "ar": "من ريال مدريد إلى يوفنتوس"
         }
       },
       {
@@ -483,6 +484,10 @@
         "name": {
           "en": "Gonzalo Higuaín (2016)",
           "ar": "غونزالو هيغواين (2016)"
+        },
+        "subText": {
+          "en": "Napoli → Juventus",
+          "ar": "من نابولي إلى يوفنتوس"
         },
         "media": {
           "type": "player",
@@ -492,10 +497,6 @@
         "stat": {
           "en": "€90 Million",
           "ar": "90 مليون يورو"
-        },
-        "subText": {
-          "en": "Napoli → Juventus",
-          "ar": "من نابولي إلى يوفنتوس"
         }
       },
       {
@@ -503,6 +504,10 @@
         "name": {
           "en": "Matthijs de Ligt (2019)",
           "ar": "ماتيس دي ليخت (2019)"
+        },
+        "subText": {
+          "en": "Ajax → Juventus",
+          "ar": "من أياكس إلى يوفنتوس"
         },
         "media": {
           "type": "player",
@@ -512,10 +517,26 @@
         "stat": {
           "en": "€85.5 Million",
           "ar": "85.5 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "sa_trf_osimhen",
+        "name": {
+          "en": "Victor Osimhen (2020)",
+          "ar": "فيكتور أوسيمين (2020)"
         },
         "subText": {
-          "en": "Ajax → Juventus",
-          "ar": "من أياكس إلى يوفنتوس"
+          "en": "Lille → Napoli",
+          "ar": "من ليل إلى نابولي"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/79.png",
+          "fallbackText": "OSI"
+        },
+        "stat": {
+          "en": "€78.9 Million",
+          "ar": "78.9 مليون يورو"
         }
       },
       {
@@ -523,6 +544,10 @@
         "name": {
           "en": "Romelu Lukaku (2019)",
           "ar": "روميلو لوكاكو (2019)"
+        },
+        "subText": {
+          "en": "Man United → Inter Milan",
+          "ar": "من مان يونايتد إلى إنتر ميلان"
         },
         "media": {
           "type": "player",
@@ -532,42 +557,18 @@
         "stat": {
           "en": "€74 Million",
           "ar": "74 مليون يورو"
-        },
-        "subText": {
-          "en": "Man United → Inter Milan",
-          "ar": "من مان يونايتد إلى إنتر ميلان"
-        }
-      },
-      {
-        "answerKey": "sa_trf_osimhen",
-        "name": {
-          "en": "Victor Osimhen (2020)",
-          "ar": "فيكتور أوسيمين (2020)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/79.png",
-          "fallbackText": "OSI"
-        },
-        "stat": {
-          "en": "€70 Million",
-          "ar": "70 مليون يورو"
-        },
-        "subText": {
-          "en": "Lille → Napoli",
-          "ar": "من ليل إلى نابولي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Record transfer fees paid by Italian clubs",
-      "ar": "أعلى صفقات التعاقد في تاريخ الأندية الإيطالية"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 Bundesliga incoming transfers by initial fee paid (€)",
-      "ar": "رتّب صفقات الشراء في الدوري الألماني حسب قيمة الانتقال باليورو (€)"
+      "en": "Rank these 5 Bundesliga incoming transfers by initial fee paid (€) (as of December 2026)",
+      "ar": "رتّب صفقات الشراء في الدوري الألماني حسب قيمة الانتقال باليورو (€) (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Record transfer fees paid by German clubs",
+      "ar": "أعلى صفقات الشراء في تاريخ الدوري الألماني"
     },
     "category": "transfers",
     "answers": [
@@ -671,137 +672,28 @@
           "ar": "من مان سيتي إلى بايرن ميونخ"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Record transfer fees paid by German clubs",
-      "ar": "أعلى صفقات الشراء في تاريخ الدوري الألماني"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 players by total cumulative transfer fees generated in their career",
-      "ar": "رتّب اللاعبين الخمسة حسب إجمالي مبالغ انتقالاتهم التراكمية طوال مسيرتهم"
-    },
-    "category": "transfers",
-    "answers": [
-      {
-        "answerKey": "cum_neymar",
-        "name": {
-          "en": "Neymar Jr",
-          "ar": "نيمار"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bra-Cos_%281%29_%28cropped%29.jpg",
-          "fallbackText": "NJR"
-        },
-        "stat": {
-          "en": "€400 Million",
-          "ar": "400 مليون يورو"
-        },
-        "subText": {
-          "en": "Santos → Barca → PSG → Al Hilal",
-          "ar": "سانتوس ← برشلونة ← باريس ← الهلال"
-        }
-      },
-      {
-        "answerKey": "cum_lukaku",
-        "name": {
-          "en": "Romelu Lukaku",
-          "ar": "روميلو لوكاكو"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Romelu_Lukaku_2018.jpg",
-          "fallbackText": "LUK"
-        },
-        "stat": {
-          "en": "€339 Million",
-          "ar": "339 مليون يورو"
-        },
-        "subText": {
-          "en": "Chelsea, Everton, Man Utd, Inter, Napoli",
-          "ar": "تشيلسي وإيفرتون والمان وإنتر ونابولي"
-        }
-      },
-      {
-        "answerKey": "cum_cr7",
-        "name": {
-          "en": "Cristiano Ronaldo",
-          "ar": "كريستيانو رونالدو"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
-          "fallbackText": "CR7"
-        },
-        "stat": {
-          "en": "€247 Million",
-          "ar": "247 مليون يورو"
-        },
-        "subText": {
-          "en": "Sporting, Man Utd, Real Madrid, Juventus",
-          "ar": "سبورتينغ والمان وريال مدريد ويوفنتوس"
-        }
-      },
-      {
-        "answerKey": "cum_dembele",
-        "name": {
-          "en": "Ousmane Dembélé",
-          "ar": "عثمان ديمبيلي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Ousmane_Demb%C3%A9l%C3%A9_2018.jpg",
-          "fallbackText": "DEM"
-        },
-        "stat": {
-          "en": "€220 Million",
-          "ar": "220 مليون يورو"
-        },
-        "subText": {
-          "en": "Rennes → Dortmund → Barca → PSG",
-          "ar": "رين ← دورتموند ← برشلونة ← باريس"
-        }
-      },
-      {
-        "answerKey": "cum_morata",
-        "name": {
-          "en": "Álvaro Morata",
-          "ar": "ألفارو موراتا"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/59.png",
-          "fallbackText": "MOR"
-        },
-        "stat": {
-          "en": "€189 Million",
-          "ar": "189 مليون يورو"
-        },
-        "subText": {
-          "en": "Real Madrid, Juventus, Chelsea, Atleti, Milan",
-          "ar": "ريال مدريد ويوفنتوس وتشيلسي وأتلتيكو وميلان"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Total combined fees generated across all career moves (€M)",
-      "ar": "مجموع رسوم الانتقالات في جميع صفقات اللاعب عبر مسيرته (€)"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 blockbuster moves by transfer fee (€ Millions)",
       "ar": "رتّب الصفقات الخمس القياسية حسب قيمة الانتقال (بالملايين يورو)"
     },
+    "subtitle": {
+      "en": "Initial transfer fee in Millions of Euros",
+      "ar": "قيمة الصفقة الأساسية بملايين اليورو"
+    },
     "category": "transfers",
     "answers": [
       {
         "answerKey": "trf_neymar_psg",
         "name": {
-          "en": "Neymar Jr (2017)",
+          "en": "Neymar Jr. (2017)",
           "ar": "نيمار (2017)"
+        },
+        "subText": {
+          "en": "Barcelona ➔ PSG",
+          "ar": "برشلونة ➔ باريس سان جيرمان"
         },
         "media": {
           "type": "player",
@@ -811,10 +703,6 @@
         "stat": {
           "en": "€222 Million",
           "ar": "222 مليون يورو"
-        },
-        "subText": {
-          "en": "Barcelona ➔ PSG",
-          "ar": "برشلونة ➔ باريس سان جيرمان"
         }
       },
       {
@@ -822,6 +710,10 @@
         "name": {
           "en": "Kylian Mbappé (2018)",
           "ar": "كيليان مبابي (2018)"
+        },
+        "subText": {
+          "en": "Monaco ➔ PSG",
+          "ar": "موناكو ➔ باريس سان جيرمان"
         },
         "media": {
           "type": "player",
@@ -831,30 +723,6 @@
         "stat": {
           "en": "€180 Million",
           "ar": "180 مليون يورو"
-        },
-        "subText": {
-          "en": "Monaco ➔ PSG",
-          "ar": "موناكو ➔ باريس سان جيرمان"
-        }
-      },
-      {
-        "answerKey": "trf_coutinho_barca",
-        "name": {
-          "en": "Philippe Coutinho (2018)",
-          "ar": "فيليب كوتينيو (2018)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "PC10"
-        },
-        "stat": {
-          "en": "€135 Million",
-          "ar": "135 مليون يورو"
-        },
-        "subText": {
-          "en": "Liverpool ➔ Barcelona",
-          "ar": "ليفربول ➔ برشلونة"
         }
       },
       {
@@ -863,18 +731,18 @@
           "en": "João Félix (2019)",
           "ar": "جواو فيليكس (2019)"
         },
+        "subText": {
+          "en": "Benfica ➔ Atlético Madrid",
+          "ar": "بنفيكا ➔ أتلتيكو مدريد"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
           "fallbackText": "JF7"
         },
         "stat": {
-          "en": "€127 Million",
-          "ar": "127 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica ➔ Atlético Madrid",
-          "ar": "بنفيكا ➔ أتلتيكو مدريد"
+          "en": "€126 Million",
+          "ar": "126 مليون يورو"
         }
       },
       {
@@ -883,38 +751,9 @@
           "en": "Enzo Fernández (2023)",
           "ar": "إنزو فيرنانديز (2023)"
         },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
-          "fallbackText": "EF8"
-        },
-        "stat": {
-          "en": "€121 Million",
-          "ar": "121 مليون يورو"
-        },
         "subText": {
           "en": "Benfica ➔ Chelsea",
           "ar": "بنفيكا ➔ تشيلسي"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Initial transfer fee in Millions of Euros",
-      "ar": "قيمة الصفقة الأساسية بملايين اليورو"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 Premier League signings by transfer fee (€ Millions)",
-      "ar": "رتّب صفقات الدوري الإنجليزي الممتاز الخمس حسب قيمة الانتقال (بالملايين يورو)"
-    },
-    "category": "transfers",
-    "answers": [
-      {
-        "answerKey": "plt_enzo",
-        "name": {
-          "en": "Enzo Fernández (2023)",
-          "ar": "إنزو فيرنانديز (2023)"
         },
         "media": {
           "type": "player",
@@ -924,223 +763,50 @@
         "stat": {
           "en": "€121 Million",
           "ar": "121 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica ➔ Chelsea",
-          "ar": "بنفيكا ➔ تشيلسي"
         }
       },
       {
-        "answerKey": "plt_grealish",
+        "answerKey": "trf_coutinho_barca",
         "name": {
-          "en": "Jack Grealish (2021)",
-          "ar": "جاك غريليش (2021)"
+          "en": "Philippe Coutinho (2018)",
+          "ar": "فيليب كوتينيو (2018)"
+        },
+        "subText": {
+          "en": "Liverpool ➔ Barcelona",
+          "ar": "ليفربول ➔ برشلونة"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/66.png",
-          "fallbackText": "JG10"
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "PC10"
         },
         "stat": {
-          "en": "€117 Million",
-          "ar": "117 مليون يورو"
-        },
-        "subText": {
-          "en": "Aston Villa ➔ Man City",
-          "ar": "أستون فيلا ➔ مانشستر سيتي"
-        }
-      },
-      {
-        "answerKey": "plt_rice",
-        "name": {
-          "en": "Declan Rice (2023)",
-          "ar": "ديكلان رايس (2023)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
-          "fallbackText": "DR41"
-        },
-        "stat": {
-          "en": "€116 Million",
-          "ar": "116 مليون يورو"
-        },
-        "subText": {
-          "en": "West Ham ➔ Arsenal",
-          "ar": "وست هام ➔ أرسنال"
-        }
-      },
-      {
-        "answerKey": "plt_lukaku",
-        "name": {
-          "en": "Romelu Lukaku (2021)",
-          "ar": "روميلو لوكاكو (2021)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
-          "fallbackText": "RL9"
-        },
-        "stat": {
-          "en": "€113 Million",
-          "ar": "113 مليون يورو"
-        },
-        "subText": {
-          "en": "Inter Milan ➔ Chelsea",
-          "ar": "إنتر ميلان ➔ تشيلسي"
-        }
-      },
-      {
-        "answerKey": "plt_pogba",
-        "name": {
-          "en": "Paul Pogba (2016)",
-          "ar": "بول بوغبا (2016)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
-          "fallbackText": "PP6"
-        },
-        "stat": {
-          "en": "€105 Million",
-          "ar": "105 ملايين يورو"
-        },
-        "subText": {
-          "en": "Juventus ➔ Man United",
-          "ar": "يوفنتوس ➔ مانشستر يونايتد"
+          "en": "€120 Million",
+          "ar": "120 مليون يورو"
         }
       }
-    ],
-    "subtitle": {
-      "en": "All-time record Premier League arrivals",
-      "ar": "الصفقات الأغلى في تاريخ الدوري الإنجليزي الممتاز"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 teenage signings (Under-20) by transfer fee (€ Millions)",
-      "ar": "رتّب صفقات المواهب الشابة (تحت 20 عامًا) حسب قيمة الانتقال (بالملايين يورو)"
+      "en": "Rank these 5 players by total cumulative career transfer fees generated (€ Millions) (as of December 2026)",
+      "ar": "رتّب اللاعبين الخمسة حسب إجمالي الأموال المدفوعة في صفقات انتقالهم طوال مسيرتهم (حتى ديسمبر 2026)"
     },
-    "category": "transfers",
-    "answers": [
-      {
-        "answerKey": "tng_mbappe",
-        "name": {
-          "en": "Kylian Mbappé (19 yo)",
-          "ar": "كيليان مبابي (19 عامًا)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg",
-          "fallbackText": "KM7"
-        },
-        "stat": {
-          "en": "€180 Million",
-          "ar": "180 مليون يورو"
-        },
-        "subText": {
-          "en": "Monaco ➔ PSG (2018)",
-          "ar": "موناكو ➔ باريس سان جيرمان"
-        }
-      },
-      {
-        "answerKey": "tng_felix",
-        "name": {
-          "en": "João Félix (19 yo)",
-          "ar": "جواو فيليكس (19 عامًا)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1243.png",
-          "fallbackText": "JF7"
-        },
-        "stat": {
-          "en": "€127 Million",
-          "ar": "127 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica ➔ Atlético Madrid (2019)",
-          "ar": "بنفيكا ➔ أتلتيكو مدريد"
-        }
-      },
-      {
-        "answerKey": "tng_bellingham",
-        "name": {
-          "en": "Jude Bellingham (19 yo)",
-          "ar": "جود بيلينجهام (19 عامًا)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Jude_Bellingham_2023.jpg",
-          "fallbackText": "JB5"
-        },
-        "stat": {
-          "en": "€103 Million",
-          "ar": "103 ملايين يورو"
-        },
-        "subText": {
-          "en": "Dortmund ➔ Real Madrid (2023)",
-          "ar": "دورتموند ➔ ريال مدريد"
-        }
-      },
-      {
-        "answerKey": "tng_deligt",
-        "name": {
-          "en": "Matthijs de Ligt (19 yo)",
-          "ar": "ماتيس دي ليخت (19 عامًا)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/538.png",
-          "fallbackText": "MDL4"
-        },
-        "stat": {
-          "en": "€85 Million",
-          "ar": "85 مليون يورو"
-        },
-        "subText": {
-          "en": "Ajax ➔ Juventus (2019)",
-          "ar": "أياكس ➔ يوفنتوس"
-        }
-      },
-      {
-        "answerKey": "tng_martial",
-        "name": {
-          "en": "Anthony Martial (19 yo)",
-          "ar": "أنتوني مارسيال (19 عامًا)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/902.png",
-          "fallbackText": "AM9"
-        },
-        "stat": {
-          "en": "€60 Million",
-          "ar": "60 مليون يورو"
-        },
-        "subText": {
-          "en": "Monaco ➔ Man United (2015)",
-          "ar": "موناكو ➔ مانشستر يونايتد"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Record transfer fees paid for teenage footballers",
-      "ar": "أعلى قيم انتقالات دُفعت للاعبين تحت سن العشرين"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 players by total cumulative career transfer fees generated (€ Millions)",
-      "ar": "رتّب اللاعبين الخمسة حسب إجمالي الأموال المدفوعة في صفقات انتقالهم طوال مسيرتهم"
+      "en": "Sum total of all transfer fees across entire career",
+      "ar": "مجموع رسوم الانتقالات المدفوعة في كافة محطات المسيرة"
     },
     "category": "transfers",
     "answers": [
       {
         "answerKey": "ctf_neymar",
         "name": {
-          "en": "Neymar Jr",
+          "en": "Neymar Jr.",
           "ar": "نيمار"
+        },
+        "subText": {
+          "en": "Santos ➔ Barca ➔ PSG ➔ Al Hilal",
+          "ar": "سانتوس ➔ برشلونة ➔ باريس ➔ الهلال"
         },
         "media": {
           "type": "player",
@@ -1150,10 +816,6 @@
         "stat": {
           "en": "€400 Million",
           "ar": "400 مليون يورو"
-        },
-        "subText": {
-          "en": "Santos ➔ Barca ➔ PSG ➔ Al Hilal",
-          "ar": "سانتوس ➔ برشلونة ➔ باريس ➔ الهلال"
         }
       },
       {
@@ -1162,18 +824,18 @@
           "en": "Romelu Lukaku",
           "ar": "روميلو لوكاكو"
         },
+        "subText": {
+          "en": "Anderlecht ➔ Chelsea ➔ Everton ➔ Man Utd ➔ Inter ➔ Napoli ➔ Fenerbahçe",
+          "ar": "أندرلخت ➔ تشيلسي ➔ إيفرتون ➔ مان يونايتد ➔ إنتر ➔ نابولي ➔ فنربخشة"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Romelu_Lukaku_2018.jpg",
           "fallbackText": "RL9"
         },
         "stat": {
-          "en": "€369 Million",
-          "ar": "369 مليون يورو"
-        },
-        "subText": {
-          "en": "Anderlecht ➔ Chelsea ➔ Everton ➔ Man Utd ➔ Inter ➔ Napoli",
-          "ar": "أندرلخت ➔ تشيلسي ➔ إيفرتون ➔ مان يونايتد ➔ إنتر ➔ نابولي"
+          "en": "€375 Million",
+          "ar": "375 مليون يورو"
         }
       },
       {
@@ -1181,6 +843,10 @@
         "name": {
           "en": "Cristiano Ronaldo",
           "ar": "كريستيانو رونالدو"
+        },
+        "subText": {
+          "en": "Sporting ➔ Man Utd ➔ Real Madrid ➔ Juventus",
+          "ar": "سبورتينغ ➔ مان يونايتد ➔ ريال مدريد ➔ يوفنتوس"
         },
         "media": {
           "type": "player",
@@ -1190,10 +856,6 @@
         "stat": {
           "en": "€247 Million",
           "ar": "247 مليون يورو"
-        },
-        "subText": {
-          "en": "Sporting ➔ Man Utd ➔ Real Madrid ➔ Juventus",
-          "ar": "سبورتينغ ➔ مان يونايتد ➔ ريال مدريد ➔ يوفنتوس"
         }
       },
       {
@@ -1202,18 +864,18 @@
           "en": "Ousmane Dembélé",
           "ar": "عثمان ديمبيلي"
         },
+        "subText": {
+          "en": "Rennes ➔ Dortmund ➔ Barcelona ➔ PSG",
+          "ar": "رين ➔ دورتموند ➔ برشلونة ➔ باريس"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Ousmane_Demb%C3%A9l%C3%A9_2018.jpg",
           "fallbackText": "OD7"
         },
         "stat": {
-          "en": "€220 Million",
-          "ar": "220 مليون يورو"
-        },
-        "subText": {
-          "en": "Rennes ➔ Dortmund ➔ Barcelona ➔ PSG",
-          "ar": "رين ➔ دورتموند ➔ برشلونة ➔ باريس"
+          "en": "€233 Million",
+          "ar": "233 مليون يورو"
         }
       },
       {
@@ -1222,264 +884,61 @@
           "en": "Álvaro Morata",
           "ar": "ألفارو موراتا"
         },
+        "subText": {
+          "en": "Real Madrid ➔ Juventus ➔ Chelsea ➔ Atlético ➔ Milan ➔ Como",
+          "ar": "ريال مدريد ➔ يوفنتوس ➔ تشيلسي ➔ أتلتيكو ➔ ميلان ➔ كومو"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/59.png",
           "fallbackText": "AM7"
         },
         "stat": {
-          "en": "€208 Million",
-          "ar": "208 ملايين يورو"
-        },
-        "subText": {
-          "en": "Real Madrid ➔ Juventus ➔ Chelsea ➔ Atlético ➔ Milan",
-          "ar": "ريال مدريد ➔ يوفنتوس ➔ تشيلسي ➔ أتلتيكو ➔ ميلان"
+          "en": "€224 Million",
+          "ar": "224 مليون يورو"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Sum total of all transfer fees across entire career",
-      "ar": "مجموع رسوم الانتقالات المدفوعة في كافة محطات المسيرة"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 goalkeepers by historic transfer fee (€ Millions)",
-      "ar": "رتّب حراس المرمى الخمسة حسب قيمة الانتقال التاريخية (بالملايين يورو)"
+      "en": "Rank these 5 British players by transfer fee (€ Millions) (as of December 2026)",
+      "ar": "رتّب اللاعبين البريطانيين الخمسة حسب قيمة الانتقال (بالملايين يورو) (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Most expensive British transfers in history",
+      "ar": "أغلى صفقات اللاعبين البريطانيين في التاريخ"
     },
     "category": "transfers",
     "answers": [
       {
-        "answerKey": "gkt_kepa",
+        "answerKey": "brt_rogers",
         "name": {
-          "en": "Kepa Arrizabalaga (2018)",
-          "ar": "كيبا أريزابالاغا (2018)"
+          "en": "Morgan Rogers (2026)",
+          "ar": "مورغان روجرز (2026)"
+        },
+        "subText": {
+          "en": "Aston Villa ➔ Chelsea",
+          "ar": "أستون فيلا ➔ تشيلسي"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/531.png",
-          "fallbackText": "KA1"
+          "fallbackText": "MR"
         },
         "stat": {
-          "en": "€80 Million",
-          "ar": "80 مليون يورو"
-        },
-        "subText": {
-          "en": "Athletic Bilbao ➔ Chelsea",
-          "ar": "أتلتيك بيلباو ➔ تشيلسي"
+          "en": "€138 Million",
+          "ar": "138 مليون يورو"
         }
       },
-      {
-        "answerKey": "gkt_alisson",
-        "name": {
-          "en": "Alisson Becker (2018)",
-          "ar": "أليسون بيكر (2018)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/497.png",
-          "fallbackText": "AB1"
-        },
-        "stat": {
-          "en": "€62 Million",
-          "ar": "62 مليون يورو"
-        },
-        "subText": {
-          "en": "AS Roma ➔ Liverpool",
-          "ar": "روما ➔ ليفربول"
-        }
-      },
-      {
-        "answerKey": "gkt_buffon",
-        "name": {
-          "en": "Gianluigi Buffon (2001)",
-          "ar": "جانلويجي بوفون (2001)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
-          "fallbackText": "GIGI"
-        },
-        "stat": {
-          "en": "€52 Million",
-          "ar": "52 مليون يورو"
-        },
-        "subText": {
-          "en": "Parma ➔ Juventus",
-          "ar": "بارما ➔ يوفنتوس"
-        }
-      },
-      {
-        "answerKey": "gkt_onana",
-        "name": {
-          "en": "André Onana (2023)",
-          "ar": "أندريه أونانا (2023)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
-          "fallbackText": "AO24"
-        },
-        "stat": {
-          "en": "€50 Million",
-          "ar": "50 مليون يورو"
-        },
-        "subText": {
-          "en": "Inter Milan ➔ Man United",
-          "ar": "إنتر ميلان ➔ مانشستر يونايتد"
-        }
-      },
-      {
-        "answerKey": "gkt_ederson",
-        "name": {
-          "en": "Ederson Moraes (2017)",
-          "ar": "إيدرسون مورايس (2017)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
-          "fallbackText": "EM31"
-        },
-        "stat": {
-          "en": "€40 Million",
-          "ar": "40 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica ➔ Man City",
-          "ar": "بنفيكا ➔ مانشستر سيتي"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Most expensive goalkeeper transfers in football history",
-      "ar": "أغلى صفقات حراس المرمى في تاريخ كرة القدم"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 defenders by historic transfer fee (€ Millions)",
-      "ar": "رتّب المدافعين الخمسة حسب قيمة الانتقال التاريخية (بالملايين يورو)"
-    },
-    "category": "transfers",
-    "answers": [
-      {
-        "answerKey": "dft_gvardiol",
-        "name": {
-          "en": "Joško Gvardiol (2023)",
-          "ar": "يوشكو غفارديول (2023)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/173.png",
-          "fallbackText": "JG24"
-        },
-        "stat": {
-          "en": "€90 Million",
-          "ar": "90 مليون يورو"
-        },
-        "subText": {
-          "en": "RB Leipzig ➔ Man City",
-          "ar": "لايبزيج ➔ مانشستر سيتي"
-        }
-      },
-      {
-        "answerKey": "dft_maguire",
-        "name": {
-          "en": "Harry Maguire (2019)",
-          "ar": "هاري ماغواير (2019)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/46.png",
-          "fallbackText": "HM5"
-        },
-        "stat": {
-          "en": "€87 Million",
-          "ar": "87 مليون يورو"
-        },
-        "subText": {
-          "en": "Leicester City ➔ Man United",
-          "ar": "ليستر سيتي ➔ مانشستر يونايتد"
-        }
-      },
-      {
-        "answerKey": "dft_deligt",
-        "name": {
-          "en": "Matthijs de Ligt (2019)",
-          "ar": "ماتيس دي ليخت (2019)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
-          "fallbackText": "MDL4"
-        },
-        "stat": {
-          "en": "€85 Million",
-          "ar": "85 مليون يورو"
-        },
-        "subText": {
-          "en": "Ajax ➔ Juventus",
-          "ar": "أياكس ➔ يوفنتوس"
-        }
-      },
-      {
-        "answerKey": "dft_vandijk",
-        "name": {
-          "en": "Virgil van Dijk (2018)",
-          "ar": "فيرجيل فان دايك (2018)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
-          "fallbackText": "VVD4"
-        },
-        "stat": {
-          "en": "€84 Million",
-          "ar": "84 مليون يورو"
-        },
-        "subText": {
-          "en": "Southampton ➔ Liverpool",
-          "ar": "ساوثهامبتون ➔ ليفربول"
-        }
-      },
-      {
-        "answerKey": "dft_fofana",
-        "name": {
-          "en": "Wesley Fofana (2022)",
-          "ar": "ويسلي فوفانا (2022)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
-          "fallbackText": "WF33"
-        },
-        "stat": {
-          "en": "€80 Million",
-          "ar": "80 مليون يورو"
-        },
-        "subText": {
-          "en": "Leicester City ➔ Chelsea",
-          "ar": "ليستر سيتي ➔ تشيلسي"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Most expensive defender signings in football history",
-      "ar": "أغلى صفقات المدافعين في تاريخ كرة القدم"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 British players by transfer fee (€ Millions)",
-      "ar": "رتّب اللاعبين البريطانيين الخمسة حسب قيمة الانتقال (بالملايين يورو)"
-    },
-    "category": "transfers",
-    "answers": [
       {
         "answerKey": "brt_grealish",
         "name": {
           "en": "Jack Grealish (2021)",
           "ar": "جاك غريليش (2021)"
+        },
+        "subText": {
+          "en": "Aston Villa ➔ Man City",
+          "ar": "أستون فيلا ➔ مانشستر سيتي"
         },
         "media": {
           "type": "player",
@@ -1489,10 +948,6 @@
         "stat": {
           "en": "€117 Million",
           "ar": "117 مليون يورو"
-        },
-        "subText": {
-          "en": "Aston Villa ➔ Man City",
-          "ar": "أستون فيلا ➔ مانشستر سيتي"
         }
       },
       {
@@ -1500,6 +955,10 @@
         "name": {
           "en": "Declan Rice (2023)",
           "ar": "ديكلان رايس (2023)"
+        },
+        "subText": {
+          "en": "West Ham ➔ Arsenal",
+          "ar": "وست هام ➔ أرسنال"
         },
         "media": {
           "type": "player",
@@ -1509,17 +968,17 @@
         "stat": {
           "en": "€116 Million",
           "ar": "116 مليون يورو"
-        },
-        "subText": {
-          "en": "West Ham ➔ Arsenal",
-          "ar": "وست هام ➔ أرسنال"
         }
       },
       {
         "answerKey": "brt_bellingham",
         "name": {
           "en": "Jude Bellingham (2023)",
-          "ar": "جود بيلينجهام (2023)"
+          "ar": "جود بيلينغهام (2023)"
+        },
+        "subText": {
+          "en": "Dortmund ➔ Real Madrid",
+          "ar": "دورتموند ➔ ريال مدريد"
         },
         "media": {
           "type": "player",
@@ -1529,10 +988,6 @@
         "stat": {
           "en": "€103 Million",
           "ar": "103 ملايين يورو"
-        },
-        "subText": {
-          "en": "Dortmund ➔ Real Madrid",
-          "ar": "دورتموند ➔ ريال مدريد"
         }
       },
       {
@@ -1540,6 +995,10 @@
         "name": {
           "en": "Gareth Bale (2013)",
           "ar": "غاريث بيل (2013)"
+        },
+        "subText": {
+          "en": "Tottenham ➔ Real Madrid",
+          "ar": "توتنهام ➔ ريال مدريد"
         },
         "media": {
           "type": "player",
@@ -1549,50 +1008,30 @@
         "stat": {
           "en": "€101 Million",
           "ar": "101 مليون يورو"
-        },
-        "subText": {
-          "en": "Tottenham ➔ Real Madrid",
-          "ar": "توتنهام ➔ ريال مدريد"
-        }
-      },
-      {
-        "answerKey": "brt_kane",
-        "name": {
-          "en": "Harry Kane (2023)",
-          "ar": "هاري كين (2023)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
-          "fallbackText": "HK9"
-        },
-        "stat": {
-          "en": "€95 Million",
-          "ar": "95 مليون يورو"
-        },
-        "subText": {
-          "en": "Tottenham ➔ Bayern Munich",
-          "ar": "توتنهام ➔ بايرن ميونخ"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Most expensive British transfers in history",
-      "ar": "أغلى صفقات اللاعبين البريطانيين في التاريخ"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 South American players by historic transfer fee (€ Millions)",
-      "ar": "رتّب نجوم أمريكا الجنوبية الخمسة حسب قيمة الانتقال التاريخية (بالملايين يورو)"
+      "en": "Rank these 5 South American players by historic transfer fee (€ Millions) (as of December 2026)",
+      "ar": "رتّب نجوم أمريكا الجنوبية الخمسة حسب قيمة الانتقال التاريخية (بالملايين يورو) (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest transfer fees paid for South American footballers",
+      "ar": "أعلى صفقات الانتقال للاعبي أمريكا الجنوبية"
     },
     "category": "transfers",
     "answers": [
       {
         "answerKey": "sat_neymar",
         "name": {
-          "en": "Neymar Jr (2017)",
+          "en": "Neymar Jr. (2017)",
           "ar": "نيمار (2017)"
+        },
+        "subText": {
+          "en": "Barcelona ➔ PSG",
+          "ar": "برشلونة ➔ باريس سان جيرمان"
         },
         "media": {
           "type": "player",
@@ -1602,10 +1041,26 @@
         "stat": {
           "en": "€222 Million",
           "ar": "222 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "sat_enzo",
+        "name": {
+          "en": "Enzo Fernández (2026)",
+          "ar": "إنزو فيرنانديز (2026)"
         },
         "subText": {
-          "en": "Barcelona ➔ PSG",
-          "ar": "برشلونة ➔ باريس سان جيرمان"
+          "en": "Chelsea ➔ Man City",
+          "ar": "تشيلسي ➔ مانشستر سيتي"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "EF8"
+        },
+        "stat": {
+          "en": "€145 Million",
+          "ar": "145 مليون يورو"
         }
       },
       {
@@ -1613,6 +1068,10 @@
         "name": {
           "en": "Philippe Coutinho (2018)",
           "ar": "فيليب كوتينيو (2018)"
+        },
+        "subText": {
+          "en": "Liverpool ➔ Barcelona",
+          "ar": "ليفربول ➔ برشلونة"
         },
         "media": {
           "type": "player",
@@ -1622,30 +1081,6 @@
         "stat": {
           "en": "€135 Million",
           "ar": "135 مليون يورو"
-        },
-        "subText": {
-          "en": "Liverpool ➔ Barcelona",
-          "ar": "ليفربول ➔ برشلونة"
-        }
-      },
-      {
-        "answerKey": "sat_enzo",
-        "name": {
-          "en": "Enzo Fernández (2023)",
-          "ar": "إنزو فيرنانديز (2023)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
-          "fallbackText": "EF8"
-        },
-        "stat": {
-          "en": "€121 Million",
-          "ar": "121 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica ➔ Chelsea",
-          "ar": "بنفيكا ➔ تشيلسي"
         }
       },
       {
@@ -1653,6 +1088,10 @@
         "name": {
           "en": "Moisés Caicedo (2023)",
           "ar": "مويسيس كايسيدو (2023)"
+        },
+        "subText": {
+          "en": "Brighton ➔ Chelsea",
+          "ar": "برايتون ➔ تشيلسي"
         },
         "media": {
           "type": "player",
@@ -1662,155 +1101,37 @@
         "stat": {
           "en": "€116 Million",
           "ar": "116 مليون يورو"
-        },
-        "subText": {
-          "en": "Brighton ➔ Chelsea",
-          "ar": "برايتون ➔ تشيلسي"
         }
       },
       {
-        "answerKey": "sat_higuain",
+        "answerKey": "sat_antony",
         "name": {
-          "en": "Gonzalo Higuaín (2016)",
-          "ar": "غونزالو هيغواين (2016)"
+          "en": "Antony (2022)",
+          "ar": "أنتوني (2022)"
+        },
+        "subText": {
+          "en": "Ajax ➔ Man Utd",
+          "ar": "أياكس ➔ مانشستر يونايتد"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
-          "fallbackText": "GH9"
+          "fallbackText": "ANT"
         },
         "stat": {
-          "en": "€90 Million",
-          "ar": "90 مليون يورو"
-        },
-        "subText": {
-          "en": "Napoli ➔ Juventus",
-          "ar": "نابولي ➔ يوفنتوس"
+          "en": "€95 Million",
+          "ar": "95 مليون يورو"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Highest transfer fees paid for South American footballers",
-      "ar": "أعلى صفقات الانتقال للاعبي أمريكا الجنوبية"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 blockbuster transfers by transfer fee in Euros (€)",
-      "ar": "رتّب الصفقات التاريخية الخمسة حسب قيمة الانتقال باليورو (€)"
-    },
-    "category": "transfers",
-    "answers": [
-      {
-        "answerKey": "tf_neymar",
-        "name": {
-          "en": "Neymar Jr (2017)",
-          "ar": "نيمار (2017)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "NJR"
-        },
-        "stat": {
-          "en": "€222M",
-          "ar": "222 مليون €"
-        },
-        "subText": {
-          "en": "Barcelona → PSG",
-          "ar": "من برشلونة إلى باريس"
-        }
-      },
-      {
-        "answerKey": "tf_mbappe",
-        "name": {
-          "en": "Kylian Mbappé (2018)",
-          "ar": "كيليان مبابي (2018)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/91.png",
-          "fallbackText": "KM7"
-        },
-        "stat": {
-          "en": "€180M",
-          "ar": "180 مليون €"
-        },
-        "subText": {
-          "en": "Monaco → PSG",
-          "ar": "من موناكو إلى باريس"
-        }
-      },
-      {
-        "answerKey": "tf_coutinho",
-        "name": {
-          "en": "Philippe Coutinho (2018)",
-          "ar": "فيليبي كوتينيو (2018)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "PC10"
-        },
-        "stat": {
-          "en": "€135M",
-          "ar": "135 مليون €"
-        },
-        "subText": {
-          "en": "Liverpool → Barcelona",
-          "ar": "من ليفربول إلى برشلونة"
-        }
-      },
-      {
-        "answerKey": "tf_joao",
-        "name": {
-          "en": "João Félix (2019)",
-          "ar": "جواو فيليكس (2019)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
-          "fallbackText": "JF7"
-        },
-        "stat": {
-          "en": "€127M",
-          "ar": "127 مليون €"
-        },
-        "subText": {
-          "en": "Benfica → Atlético Madrid",
-          "ar": "من بنفيكا إلى أتلتيكو"
-        }
-      },
-      {
-        "answerKey": "tf_rice",
-        "name": {
-          "en": "Declan Rice (2023)",
-          "ar": "ديكلان رايس (2023)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
-          "fallbackText": "DR41"
-        },
-        "stat": {
-          "en": "€116M",
-          "ar": "116 مليون €"
-        },
-        "subText": {
-          "en": "West Ham → Arsenal",
-          "ar": "من وست هام إلى أرسنال"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Base initial transfer fee in Millions of Euros",
-      "ar": "قيمة الصفقة الأساسية بملايين اليورو"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Premier League arrivals by transfer fee in Pounds (£)",
-      "ar": "رتّب تعاقدات البريميرليج الخمسة حسب قيمة الصفقة بالجنيه الإسترليني (£)"
+      "ar": "رتّب تعاقدات البريميرليغ الخمسة حسب قيمة الصفقة بالجنيه الإسترليني (£)"
+    },
+    "subtitle": {
+      "en": "Total potential transfer fee in Millions of Pounds (£) (including add-ons)",
+      "ar": "إجمالي قيمة الصفقة المحتملة بملايين الجنيهات الإسترلينية (شاملاً الإضافات)"
     },
     "category": "transfers",
     "answers": [
@@ -1820,6 +1141,10 @@
           "en": "Moisés Caicedo (2023)",
           "ar": "مويسيس كايسيدو (2023)"
         },
+        "subText": {
+          "en": "Brighton → Chelsea",
+          "ar": "من برايتون إلى تشيلسي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/51.png",
@@ -1828,10 +1153,6 @@
         "stat": {
           "en": "£115M",
           "ar": "115 مليون £"
-        },
-        "subText": {
-          "en": "Brighton → Chelsea",
-          "ar": "من برايتون إلى تشيلسي"
         }
       },
       {
@@ -1840,18 +1161,18 @@
           "en": "Enzo Fernández (2023)",
           "ar": "إنزو فيرنانديز (2023)"
         },
+        "subText": {
+          "en": "Benfica → Chelsea",
+          "ar": "من بنفيكا إلى تشيلسي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
           "fallbackText": "EF8"
         },
         "stat": {
-          "en": "£107M",
-          "ar": "107 مليون £"
-        },
-        "subText": {
-          "en": "Benfica → Chelsea",
-          "ar": "من بنفيكا إلى تشيلسي"
+          "en": "£106.8M",
+          "ar": "106.8 مليون £"
         }
       },
       {
@@ -1860,6 +1181,10 @@
           "en": "Declan Rice (2023)",
           "ar": "ديكلان رايس (2023)"
         },
+        "subText": {
+          "en": "West Ham → Arsenal",
+          "ar": "من وست هام إلى أرسنال"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
@@ -1867,18 +1192,18 @@
         },
         "stat": {
           "en": "£105M",
-          "ar": "105 مليون £"
-        },
-        "subText": {
-          "en": "West Ham → Arsenal",
-          "ar": "من وست هام إلى أرسنال"
+          "ar": "105 ملايين £"
         }
       },
       {
         "answerKey": "plf_grealish",
         "name": {
           "en": "Jack Grealish (2021)",
-          "ar": "جاك جريليش (2021)"
+          "ar": "جاك غريليش (2021)"
+        },
+        "subText": {
+          "en": "Aston Villa → Man City",
+          "ar": "من أستون فيلا إلى مانشستر سيتي"
         },
         "media": {
           "type": "player",
@@ -1888,10 +1213,6 @@
         "stat": {
           "en": "£100M",
           "ar": "100 مليون £"
-        },
-        "subText": {
-          "en": "Aston Villa → Man City",
-          "ar": "من أستون فيلا إلى مانشستر سيتي"
         }
       },
       {
@@ -1899,6 +1220,10 @@
         "name": {
           "en": "Romelu Lukaku (2021)",
           "ar": "روميلو لوكاكو (2021)"
+        },
+        "subText": {
+          "en": "Inter Milan → Chelsea",
+          "ar": "من إنتر إلى تشيلسي"
         },
         "media": {
           "type": "player",
@@ -1908,135 +1233,18 @@
         "stat": {
           "en": "£97.5M",
           "ar": "97.5 مليون £"
-        },
-        "subText": {
-          "en": "Inter Milan → Chelsea",
-          "ar": "من إنتر إلى تشيلسي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Initial transfer fee in Millions of Pounds (£)",
-      "ar": "قيمة الصفقة الأساسية بملايين الجنيهات الإسترلينية"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 blockbusters by initial transfer fee paid (€)",
-      "ar": "رتّب الصفقات الخمسة حسب قيمة الانتقال الأساسية باليورو (€)"
+      "en": "Rank these wonderkids by their transfer fee when signed as a teenager (Under 20) (as of December 2026)",
+      "ar": "رتّب هؤلاء المواهب حسب قيمة صفقة انتقالهم عندما كانوا في سن المراهقة (تحت 20 عاماً) (حتى ديسمبر 2026)"
     },
-    "category": "transfers",
-    "answers": [
-      {
-        "answerKey": "trf_neymar_psg",
-        "name": {
-          "en": "Neymar Jr",
-          "ar": "نيمار"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Bra-Cos_%281%29_%28cropped%29.jpg",
-          "fallbackText": "NJR"
-        },
-        "stat": {
-          "en": "€222 Million",
-          "ar": "222 مليون يورو"
-        },
-        "subText": {
-          "en": "Barcelona → PSG (2017)",
-          "ar": "برشلونة ← باريس سان جيرمان (2017)"
-        }
-      },
-      {
-        "answerKey": "trf_mbappe_psg",
-        "name": {
-          "en": "Kylian Mbappé",
-          "ar": "كيليان مبابي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/278.png",
-          "fallbackText": "KM"
-        },
-        "stat": {
-          "en": "€180 Million",
-          "ar": "180 مليون يورو"
-        },
-        "subText": {
-          "en": "Monaco → PSG (2018)",
-          "ar": "موناكو ← باريس سان جيرمان (2018)"
-        }
-      },
-      {
-        "answerKey": "trf_coutinho_barca",
-        "name": {
-          "en": "Philippe Coutinho",
-          "ar": "فيليب كوتينيو"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Philippe_Coutinho_2018.jpg/330px-Philippe_Coutinho_2018.jpg",
-          "fallbackText": "PC"
-        },
-        "stat": {
-          "en": "€135 Million",
-          "ar": "135 مليون يورو"
-        },
-        "subText": {
-          "en": "Liverpool → Barcelona (2018)",
-          "ar": "ليفربول ← برشلونة (2018)"
-        }
-      },
-      {
-        "answerKey": "trf_bellingham_real",
-        "name": {
-          "en": "Jude Bellingham",
-          "ar": "جود بيلينغهام"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/157052.png",
-          "fallbackText": "JB"
-        },
-        "stat": {
-          "en": "€103 Million",
-          "ar": "103 مليون يورو"
-        },
-        "subText": {
-          "en": "Dortmund → Real Madrid (2023)",
-          "ar": "دورتموند ← ريال مدريد (2023)"
-        }
-      },
-      {
-        "answerKey": "trf_cr7_real",
-        "name": {
-          "en": "Cristiano Ronaldo",
-          "ar": "كريستيانو رونالدو"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
-          "fallbackText": "CR7"
-        },
-        "stat": {
-          "en": "€94 Million",
-          "ar": "94 مليون يورو"
-        },
-        "subText": {
-          "en": "Man United → Real Madrid (2009)",
-          "ar": "مان يونايتد ← ريال مدريد (2009)"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Guaranteed initial fee in Euros, excluding variable add-ons",
-      "ar": "قيمة الصفقة الثابتة المضمونة باليورو (دون احتساب الحوافز المتغيرة)"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these wonderkids by their transfer fee when signed as a teenager (Under 20)",
-      "ar": "رتب هؤلاء المواهب حسب قيمة صفقة انتقالهم عندما كانوا في سن المراهقة (تحت 20 عاماً)"
+      "en": "Highest initial transfer fees paid for teenagers in football history",
+      "ar": "أعلى رسوم انتقال مدفوعة للاعبين مراهقين في تاريخ كرة القدم"
     },
     "category": "players",
     "answers": [
@@ -2046,6 +1254,10 @@
           "en": "Kylian Mbappé",
           "ar": "كيليان مبابي"
         },
+        "subText": {
+          "en": "Monaco to PSG (Age 19)",
+          "ar": "من موناكو إلى باريس سان جيرمان (عمر 19)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/278.png",
@@ -2054,10 +1266,6 @@
         "stat": {
           "en": "€180 Million (Teen Record)",
           "ar": "180 مليون يورو (رقم قياسي للمراهقين)"
-        },
-        "subText": {
-          "en": "Monaco to PSG (Age 19)",
-          "ar": "من موناكو إلى باريس سان جيرمان (عمر 19)"
         }
       },
       {
@@ -2066,18 +1274,37 @@
           "en": "João Félix",
           "ar": "جواو فيليكس"
         },
+        "subText": {
+          "en": "Benfica to Atlético Madrid (Age 19)",
+          "ar": "من بنفيكا إلى أتلتيكو مدريد (عمر 19)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/153.png",
           "fallbackText": "JF"
         },
         "stat": {
-          "en": "€127.2 Million",
-          "ar": "127.2 مليون يورو"
+          "en": "€126 Million",
+          "ar": "126 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "yan-diomande",
+        "name": {
+          "en": "Yan Diomandé",
+          "ar": "يان ديوماندي"
         },
         "subText": {
-          "en": "Benfica to Atlético Madrid (Age 19)",
-          "ar": "من بنفيكا إلى أتلتيكو مدريد (عمر 19)"
+          "en": "RB Leipzig to Real Madrid (Age 19)",
+          "ar": "من لايبزيغ إلى ريال مدريد (عمر 19)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "YD"
+        },
+        "stat": {
+          "en": "€125 Million",
+          "ar": "125 مليون يورو"
         }
       },
       {
@@ -2086,177 +1313,591 @@
           "en": "Matthijs de Ligt",
           "ar": "ماتيس دي ليخت"
         },
+        "subText": {
+          "en": "Ajax to Juventus (Age 19)",
+          "ar": "من أياكس إلى يوفنتوس (عمر 19)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/538.png",
           "fallbackText": "MD"
         },
         "stat": {
-          "en": "€85.5 Million",
-          "ar": "85.5 مليون يورو"
-        },
-        "subText": {
-          "en": "Ajax to Juventus (Age 19)",
-          "ar": "من أياكس إلى يوفنتوس (عمر 19)"
+          "en": "€75 Million",
+          "ar": "75 مليون يورو"
         }
       },
       {
-        "answerKey": "anthony-martial",
+        "answerKey": "joao-neves",
         "name": {
-          "en": "Anthony Martial",
-          "ar": "أنتوني مارسيال"
+          "en": "João Neves",
+          "ar": "جواو نيفيس"
+        },
+        "subText": {
+          "en": "Benfica to PSG (Age 19)",
+          "ar": "من بنفيكا إلى باريس سان جيرمان (عمر 19)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/901.png",
-          "fallbackText": "AM"
+          "fallbackText": "JN"
         },
         "stat": {
           "en": "€60 Million",
           "ar": "60 مليون يورو"
-        },
-        "subText": {
-          "en": "Monaco to Manchester United (Age 19)",
-          "ar": "من موناكو إلى مانشستر يونايتد (عمر 19)"
-        }
-      },
-      {
-        "answerKey": "vinicius-junior",
-        "name": {
-          "en": "Vinícius Júnior",
-          "ar": "فينيسيوس جونيور"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/50134.png",
-          "fallbackText": "VJ"
-        },
-        "stat": {
-          "en": "€45 Million",
-          "ar": "45 مليون يورو"
-        },
-        "subText": {
-          "en": "Flamengo to Real Madrid (Age 18)",
-          "ar": "من فلامنغو إلى ريال مدريد (عمر 18)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Highest initial transfer fees paid for teenagers in football history",
-      "ar": "أعلى رسوم انتقال مدفوعة للاعبين مراهقين في تاريخ كرة القدم"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these shot-stoppers by their record transfer fees paid",
-      "ar": "رتب حراس المرمى هؤلاء حسب قيمة صفقات انتقالهم القياسية"
+      "en": "Rank the top 5 French players by recorded transfer fee paid in Euros (as of December 2026)",
+      "ar": "رتّب اللاعبين الفرنسيين الخمسة الأعلى قيمةً في رسوم الانتقال المسجّلة باليورو (حتى ديسمبر 2026)"
     },
-    "category": "players",
+    "subtitle": {
+      "en": "From highest to lowest transfer fee (€M)",
+      "ar": "من الأعلى إلى الأقل في قيمة الانتقال (مليون يورو)"
+    },
+    "category": "transfers",
     "answers": [
       {
-        "answerKey": "kepa-arrizabalaga",
+        "answerKey": "fr_trf_mbappe",
         "name": {
-          "en": "Kepa Arrizabalaga",
-          "ar": "كيبا أريزابالاغا"
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        },
+        "subText": {
+          "en": "Monaco to PSG (2018)",
+          "ar": "موناكو إلى باريس سان جيرمان (2018)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/2280.png",
-          "fallbackText": "KA"
+          "primaryUrl": "https://media.api-sports.io/football/players/278.png",
+          "fallbackText": "KM7"
         },
         "stat": {
-          "en": "€80 Million (GK Record)",
-          "ar": "80 مليون يورو (رقم قياسي للحراس)"
-        },
-        "subText": {
-          "en": "Athletic Bilbao to Chelsea (2018)",
-          "ar": "من أتلتيك بيلباو إلى تشيلسي (2018)"
+          "en": "€180M",
+          "ar": "180 مليون يورو"
         }
       },
       {
-        "answerKey": "alisson-becker",
+        "answerKey": "fr_trf_dembele",
         "name": {
-          "en": "Alisson Becker",
-          "ar": "أليسون بيكر"
+          "en": "Ousmane Dembélé",
+          "ar": "عثمان ديمبيلي"
+        },
+        "subText": {
+          "en": "Dortmund to Barcelona (2017)",
+          "ar": "بوروسيا دورتموند إلى برشلونة (2017)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/280.png",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Ousmane_Demb%C3%A9l%C3%A9_2018.jpg",
+          "fallbackText": "OD7"
+        },
+        "stat": {
+          "en": "€135M",
+          "ar": "135 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_barcola",
+        "name": {
+          "en": "Bradley Barcola",
+          "ar": "برادلي باركولا"
+        },
+        "subText": {
+          "en": "PSG to Liverpool (2026)",
+          "ar": "باريس سان جيرمان إلى ليفربول (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BB"
+        },
+        "stat": {
+          "en": "€125M",
+          "ar": "125 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_griezmann",
+        "name": {
+          "en": "Antoine Griezmann",
+          "ar": "أنطوان غريزمان"
+        },
+        "subText": {
+          "en": "Atlético Madrid to Barcelona (2019)",
+          "ar": "أتلتيكو مدريد إلى برشلونة (2019)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/56.png",
+          "fallbackText": "GRI"
+        },
+        "stat": {
+          "en": "€120M",
+          "ar": "120 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_pogba",
+        "name": {
+          "en": "Paul Pogba",
+          "ar": "بول بوغبا"
+        },
+        "subText": {
+          "en": "Juventus to Man United (2016)",
+          "ar": "يوفنتوس إلى مانشستر يونايتد (2016)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/33.png",
+          "fallbackText": "PP6"
+        },
+        "stat": {
+          "en": "€105M",
+          "ar": "105 ملايين يورو"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Ligue 1 incoming transfers by recorded transfer fee paid in Euros (as of December 2026)",
+      "ar": "رتّب صفقات الاستقطاب الخمس الأعلى قيمةً في الدوري الفرنسي باليورو (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "From highest to lowest transfer fee (€M)",
+      "ar": "من الأعلى إلى الأقل في قيمة الانتقال (مليون يورو)"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "l1_trf_neymar",
+        "name": {
+          "en": "Neymar Jr.",
+          "ar": "نيمار جونيور"
+        },
+        "subText": {
+          "en": "Barcelona to PSG (2017)",
+          "ar": "برشلونة إلى باريس سان جيرمان (2017)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg/330px-Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg",
+          "fallbackText": "NJ10"
+        },
+        "stat": {
+          "en": "€222M",
+          "ar": "222 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_mbappe",
+        "name": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        },
+        "subText": {
+          "en": "Monaco to PSG (2018)",
+          "ar": "موناكو إلى باريس سان جيرمان (2018)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/278.png",
+          "fallbackText": "KM7"
+        },
+        "stat": {
+          "en": "€180M",
+          "ar": "180 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_kolo_muani",
+        "name": {
+          "en": "Randal Kolo Muani",
+          "ar": "راندال كولو مواني"
+        },
+        "subText": {
+          "en": "Frankfurt to PSG (2023)",
+          "ar": "فرانكفورت إلى باريس سان جيرمان (2023)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RM"
+        },
+        "stat": {
+          "en": "€95M",
+          "ar": "95 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_kvaratskhelia",
+        "name": {
+          "en": "Khvicha Kvaratskhelia",
+          "ar": "خفيتشا كفاراتسخيليا"
+        },
+        "subText": {
+          "en": "Napoli to PSG (2025)",
+          "ar": "نابولي إلى باريس سان جيرمان (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "KK"
+        },
+        "stat": {
+          "en": "€70M",
+          "ar": "70 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_hakimi",
+        "name": {
+          "en": "Achraf Hakimi",
+          "ar": "أشرف حكيمي"
+        },
+        "subText": {
+          "en": "Inter Milan to PSG (2021)",
+          "ar": "إنتر ميلان إلى باريس سان جيرمان (2021)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AH"
+        },
+        "stat": {
+          "en": "€68M",
+          "ar": "68 مليون يورو"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank Benfica's top 5 all-time biggest player sales in Euros (as of December 2026)",
+      "ar": "رتّب الصفقات الخمس الأعلى قيمةً في تاريخ مبيعات نادي بنفيكا باليورو (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "From highest to lowest initial transfer fee (€M)",
+      "ar": "من الأعلى إلى الأقل في قيمة الانتقال الأساسية (مليون يورو)"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "slb_trf_felix",
+        "name": {
+          "en": "João Félix",
+          "ar": "جواو فيليكس"
+        },
+        "subText": {
+          "en": "To Atlético Madrid (2019)",
+          "ar": "إلى أتلتيكو مدريد (2019)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "JF7"
+        },
+        "stat": {
+          "en": "€126M",
+          "ar": "126 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_fernandez",
+        "name": {
+          "en": "Enzo Fernández",
+          "ar": "إنزو فرنانديز"
+        },
+        "subText": {
+          "en": "To Chelsea (2023)",
+          "ar": "إلى تشيلسي (2023)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "EF8"
+        },
+        "stat": {
+          "en": "€121M",
+          "ar": "121 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_nunez",
+        "name": {
+          "en": "Darwin Núñez",
+          "ar": "داروين نونيز"
+        },
+        "subText": {
+          "en": "To Liverpool (2022)",
+          "ar": "إلى ليفربول (2022)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "DN"
+        },
+        "stat": {
+          "en": "€75M",
+          "ar": "75 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_dias",
+        "name": {
+          "en": "Rúben Dias",
+          "ar": "روبن دياز"
+        },
+        "subText": {
+          "en": "To Man City (2020)",
+          "ar": "إلى مانشستر سيتي (2020)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RD"
+        },
+        "stat": {
+          "en": "€68M",
+          "ar": "68 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_ramos",
+        "name": {
+          "en": "Gonçalo Ramos",
+          "ar": "غونسالو راموس"
+        },
+        "subText": {
+          "en": "To PSG (2023–24)",
+          "ar": "إلى باريس سان جيرمان (2023–24)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "GR"
+        },
+        "stat": {
+          "en": "€65M",
+          "ar": "65 مليون يورو"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Top 5 Liverpool FC incoming transfers by initial fee (as of December 2026)",
+      "ar": "أغلى 5 صفقات لليفربول من حيث الرسوم الأساسية (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Ranked by guaranteed initial transfer fee paid in pounds (£M)",
+      "ar": "مرتّبة حسب الرسوم الأساسية المضمونة المدفوعة بالجنيه الإسترليني"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "alexander_isak",
+        "name": {
+          "en": "Alexander Isak",
+          "ar": "ألكسندر إيساك"
+        },
+        "subText": {
+          "en": "From Newcastle United (2025)",
+          "ar": "من نيوكاسل يونايتد (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AI"
+        },
+        "stat": {
+          "en": "£125M",
+          "ar": "125 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "bradley_barcola",
+        "name": {
+          "en": "Bradley Barcola",
+          "ar": "برادلي باركولا"
+        },
+        "subText": {
+          "en": "From Paris Saint-Germain (2026)",
+          "ar": "من باريس سان جيرمان (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BB"
+        },
+        "stat": {
+          "en": "£106M",
+          "ar": "106 ملايين جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "florian_wirtz",
+        "name": {
+          "en": "Florian Wirtz",
+          "ar": "فلوريان فيرتز"
+        },
+        "subText": {
+          "en": "From Bayer Leverkusen (2025)",
+          "ar": "من باير ليفركوزن (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "FW"
+        },
+        "stat": {
+          "en": "£100M",
+          "ar": "100 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "virgil_van_dijk",
+        "name": {
+          "en": "Virgil van Dijk",
+          "ar": "فيرجيل فان دايك"
+        },
+        "subText": {
+          "en": "From Southampton (2018)",
+          "ar": "من ساوثهامبتون (2018)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/290.png",
+          "fallbackText": "VVD"
+        },
+        "stat": {
+          "en": "£75M",
+          "ar": "75 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "hugo_ekitike",
+        "name": {
+          "en": "Hugo Ekitike",
+          "ar": "هوغو إيكيتيكي"
+        },
+        "subText": {
+          "en": "From Eintracht Frankfurt (2025)",
+          "ar": "من آينتراخت فرانكفورت (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "HE"
+        },
+        "stat": {
+          "en": "£69M",
+          "ar": "69 مليون جنيه إسترليني"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Top 5 Manchester City incoming transfers by initial fee (as of December 2026)",
+      "ar": "أغلى 5 صفقات لمانشستر سيتي من حيث الرسوم الأساسية (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Ranked by guaranteed initial transfer fee paid in pounds (£M)",
+      "ar": "مرتّبة حسب الرسوم الأساسية المضمونة المدفوعة بالجنيه الإسترليني"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "enzo_fernandez",
+        "name": {
+          "en": "Enzo Fernández",
+          "ar": "إنزو فرنانديز"
+        },
+        "subText": {
+          "en": "From Chelsea (2026)",
+          "ar": "من تشيلسي (2026)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "EF8"
+        },
+        "stat": {
+          "en": "£125M",
+          "ar": "125 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "elliot_anderson",
+        "name": {
+          "en": "Elliot Anderson",
+          "ar": "إليوت أندرسون"
+        },
+        "subText": {
+          "en": "From Nottingham Forest (2026)",
+          "ar": "من نوتنغهام فورست (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "EA"
+        },
+        "stat": {
+          "en": "£116M",
+          "ar": "116 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "jack_grealish",
+        "name": {
+          "en": "Jack Grealish",
+          "ar": "جاك غريليش"
+        },
+        "subText": {
+          "en": "From Aston Villa (2021)",
+          "ar": "من أستون فيلا (2021)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/66.png",
+          "fallbackText": "JG10"
+        },
+        "stat": {
+          "en": "£100M",
+          "ar": "100 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "ayyoub_bouaddi",
+        "name": {
+          "en": "Ayyoub Bouaddi",
+          "ar": "أيوب بوعدي"
+        },
+        "subText": {
+          "en": "From Lille (2026)",
+          "ar": "من ليل (2026)"
+        },
+        "media": {
+          "type": "player",
           "fallbackText": "AB"
         },
         "stat": {
-          "en": "€62.5 Million",
-          "ar": "62.5 مليون يورو"
-        },
-        "subText": {
-          "en": "Roma to Liverpool (2018)",
-          "ar": "من روما إلى ليفربول (2018)"
+          "en": "£81.3M",
+          "ar": "81.3 مليون جنيه إسترليني"
         }
       },
       {
-        "answerKey": "gianluigi-buffon",
+        "answerKey": "josko_gvardiol",
         "name": {
-          "en": "Gianluigi Buffon",
-          "ar": "جانلويجي بوفون"
+          "en": "Joško Gvardiol",
+          "ar": "يوشكو غفارديول"
+        },
+        "subText": {
+          "en": "From RB Leipzig (2023)",
+          "ar": "من لايبزيغ (2023)"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gianluigi_Buffon_2017.jpg/330px-Gianluigi_Buffon_2017.jpg",
-          "fallbackText": "GB"
+          "primaryUrl": "https://media.api-sports.io/football/players/129033.png",
+          "fallbackText": "GVA"
         },
         "stat": {
-          "en": "€52.8 Million",
-          "ar": "52.8 مليون يورو"
-        },
-        "subText": {
-          "en": "Parma to Juventus (2001)",
-          "ar": "من بارما إلى يوفنتوس (2001)"
-        }
-      },
-      {
-        "answerKey": "ederson",
-        "name": {
-          "en": "Ederson",
-          "ar": "إيدرسون"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/617.png",
-          "fallbackText": "EDE"
-        },
-        "stat": {
-          "en": "€40 Million",
-          "ar": "40 مليون يورو"
-        },
-        "subText": {
-          "en": "Benfica to Manchester City (2017)",
-          "ar": "من بنفيكا إلى مانشستر سيتي (2017)"
-        }
-      },
-      {
-        "answerKey": "thibaut-courtois",
-        "name": {
-          "en": "Thibaut Courtois",
-          "ar": "تيبو كورتوا"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/733.png",
-          "fallbackText": "TC"
-        },
-        "stat": {
-          "en": "€35 Million",
-          "ar": "35 مليون يورو"
-        },
-        "subText": {
-          "en": "Chelsea to Real Madrid (2018)",
-          "ar": "من تشيلسي إلى ريال مدريد (2018)"
+          "en": "£77.6M",
+          "ar": "77.6 مليون جنيه إسترليني"
         }
       }
-    ],
-    "subtitle": {
-      "en": "The most expensive goalkeepers in world football history",
-      "ar": "أغلى صفقات انتقال حراس المرمى في تاريخ الساحرة المستديرة"
-    }
+    ]
   }
 ]

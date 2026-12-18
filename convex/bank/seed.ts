@@ -2,22 +2,110 @@ import { internalMutation } from '../_generated/server';
 import { v } from 'convex/values';
 import questionsData from '../../data/bank/questions.json';
 
+type BankOption = { id: string; text: { en: string; ar: string } };
+
+function stripTimeAnchorEn(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/^as of december 2026,\s*/i, '');
+}
+
+function stripTimeAnchorAr(text: string): string {
+  return text.trim().replace(/^حتى ديسمبر 2026،\s*/, '');
+}
+
+function sameOptions(a: BankOption[], b: BankOption[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (
+      a[i].id !== b[i].id ||
+      a[i].text.en !== b[i].text.en ||
+      a[i].text.ar !== b[i].text.ar
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isSameBankDoc(
+  existingDoc: {
+    question: { en: string; ar: string };
+    options: BankOption[];
+    correctId: string;
+    type: 'mcq' | 'tf';
+    category?: string;
+    difficulty: 'easy' | 'medium' | 'hard';
+    isActive: boolean;
+  },
+  nextDoc: {
+    question: { en: string; ar: string };
+    options: BankOption[];
+    correctId: string;
+    type: 'mcq' | 'tf';
+    category?: string;
+    difficulty: 'easy' | 'medium' | 'hard';
+    isActive: boolean;
+  }
+): boolean {
+  return (
+    existingDoc.question.en === nextDoc.question.en &&
+    existingDoc.question.ar === nextDoc.question.ar &&
+    existingDoc.correctId === nextDoc.correctId &&
+    existingDoc.type === nextDoc.type &&
+    (existingDoc.category ?? undefined) === (nextDoc.category ?? undefined) &&
+    existingDoc.difficulty === nextDoc.difficulty &&
+    existingDoc.isActive === nextDoc.isActive &&
+    sameOptions(existingDoc.options, nextDoc.options)
+  );
+}
+
 export const seedBankQuestions = internalMutation({
-  args: {},
-  handler: async (ctx) => {
+  args: {
+    dryRun: v.optional(v.boolean()),
+  },
+  handler: async (ctx, args) => {
+    const dryRun = args.dryRun ?? false;
     const existing = await ctx.db.query('bankQuestions').collect();
-    const existingMap = new Map(existing.map((q) => [q.question.en.trim().toLowerCase(), q]));
+    const matchedIds = new Set<string>();
+
+    const byExactEn = new Map<string, (typeof existing)[number]>();
+    const byAnchorFreeEn = new Map<string, (typeof existing)[number]>();
+    const byAnchorFreeAr = new Map<string, (typeof existing)[number]>();
+
+    for (const doc of existing) {
+      const enKey = doc.question.en.trim().toLowerCase();
+      if (!byExactEn.has(enKey)) byExactEn.set(enKey, doc);
+      const baseEn = stripTimeAnchorEn(doc.question.en);
+      if (!byAnchorFreeEn.has(baseEn)) byAnchorFreeEn.set(baseEn, doc);
+      const baseAr = stripTimeAnchorAr(doc.question.ar);
+      if (!byAnchorFreeAr.has(baseAr)) byAnchorFreeAr.set(baseAr, doc);
+    }
 
     let inserted = 0;
     let updated = 0;
+    let skippedUnchanged = 0;
 
     for (const q of questionsData) {
-      const key = q.question.en.trim().toLowerCase();
-      const existingDoc = existingMap.get(key);
+      const exactKey = q.question.en.trim().toLowerCase();
+      const baseEnKey = stripTimeAnchorEn(q.question.en);
+      const baseArKey = stripTimeAnchorAr(q.question.ar);
+
+      let existingDoc = byExactEn.get(exactKey);
+      if (!existingDoc || matchedIds.has(existingDoc._id)) {
+        const candidateEn = byAnchorFreeEn.get(baseEnKey);
+        if (candidateEn && !matchedIds.has(candidateEn._id)) {
+          existingDoc = candidateEn;
+        } else {
+          const candidateAr = byAnchorFreeAr.get(baseArKey);
+          existingDoc = candidateAr && !matchedIds.has(candidateAr._id) ? candidateAr : undefined;
+        }
+      }
 
       const doc = {
         question: q.question,
-        options: q.options as { id: string; text: { en: string; ar: string } }[],
+        options: q.options as BankOption[],
         correctId: q.correctId,
         type: q.type as 'mcq' | 'tf',
         category: q.category,
@@ -27,25 +115,44 @@ export const seedBankQuestions = internalMutation({
       };
 
       if (existingDoc) {
-        await ctx.db.patch(existingDoc._id, doc);
-        updated++;
+        matchedIds.add(existingDoc._id);
+        if (isSameBankDoc(existingDoc, doc)) {
+          skippedUnchanged++;
+        } else {
+          if (!dryRun) {
+            await ctx.db.patch(existingDoc._id, doc);
+          }
+          updated++;
+        }
       } else {
-        await ctx.db.insert('bankQuestions', doc);
+        if (!dryRun) {
+          await ctx.db.insert('bankQuestions', doc);
+        }
         inserted++;
       }
     }
 
-    // Clean up questions removed from seed bank
-    const validQuestions = new Set(questionsData.map((q) => q.question.en.trim().toLowerCase()));
+    // Clean up existing DB records not matched by any surviving/new question
     let deleted = 0;
     for (const dbQ of existing) {
-      if (!validQuestions.has(dbQ.question.en.trim().toLowerCase())) {
-        await ctx.db.delete(dbQ._id);
+      if (!matchedIds.has(dbQ._id)) {
+        if (!dryRun) {
+          await ctx.db.delete(dbQ._id);
+        }
         deleted++;
       }
     }
 
-    return { total: questionsData.length, inserted, updated, deleted };
+    return {
+      dryRun,
+      total: questionsData.length,
+      reads: existing.length,
+      writes: updated + inserted + deleted,
+      skippedUnchanged,
+      updated,
+      inserted,
+      deleted,
+    };
   },
 });
 

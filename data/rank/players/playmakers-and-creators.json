@@ -1,8 +1,12 @@
 [
   {
     "title": {
-      "en": "Rank these 5 legends by career UEFA Champions League assists provided",
-      "ar": "رتّب هؤلاء الأساطير الخمسة حسب إجمالي التمريرات الحاسمة في دوري أبطال أوروبا"
+      "en": "Rank these 5 legends by career UEFA Champions League assists provided (as of December 2026)",
+      "ar": "رتّب هؤلاء الأساطير الخمسة حسب إجمالي التمريرات الحاسمة في دوري أبطال أوروبا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "UEFA official Champions League career assist tally",
+      "ar": "إجمالي التمريرات الحاسمة الرسمية في تاريخ المسابقة"
     },
     "category": "players",
     "answers": [
@@ -12,6 +16,10 @@
           "en": "Cristiano Ronaldo",
           "ar": "كريستيانو رونالدو"
         },
+        "subText": {
+          "en": "Man United, Real Madrid & Juventus",
+          "ar": "مانشستر يونايتد، ريال مدريد ويوفنتوس"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
@@ -20,10 +28,26 @@
         "stat": {
           "en": "42 Assists",
           "ar": "42 تمريرة حاسمة"
+        }
+      },
+      {
+        "answerKey": "ucl_ast_dimaria",
+        "name": {
+          "en": "Ángel Di María",
+          "ar": "أنخيل دي ماريا"
         },
         "subText": {
-          "en": "Man United, Real Madrid & Juventus",
-          "ar": "مانشستر يونايتد، ريال مدريد ويوفنتوس"
+          "en": "Real Madrid, PSG, Benfica & Juventus",
+          "ar": "ريال مدريد، سان جيرمان، بنفيكا ويوفنتوس"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NIG-ARG_%285%29.jpg/330px-NIG-ARG_%285%29.jpg",
+          "fallbackText": "ADM"
+        },
+        "stat": {
+          "en": "41 Assists",
+          "ar": "41 تمريرة حاسمة"
         }
       },
       {
@@ -31,6 +55,10 @@
         "name": {
           "en": "Lionel Messi",
           "ar": "ليونيل ميسي"
+        },
+        "subText": {
+          "en": "FC Barcelona & PSG",
+          "ar": "برشلونة وباريس سان جيرمان"
         },
         "media": {
           "type": "player",
@@ -40,37 +68,17 @@
         "stat": {
           "en": "40 Assists",
           "ar": "40 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "FC Barcelona & PSG",
-          "ar": "برشلونة وباريس سان جيرمان"
-        }
-      },
-      {
-        "answerKey": "ucl_ast_dimaria",
-        "name": {
-          "en": "Ángel Di María",
-          "ar": "أنخيل دي ماريا"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NIG-ARG_%285%29.jpg/330px-NIG-ARG_%285%29.jpg",
-          "fallbackText": "ADM"
-        },
-        "stat": {
-          "en": "39 Assists",
-          "ar": "39 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Real Madrid, PSG, Benfica & Juventus",
-          "ar": "ريال مدريد، سان جيرمان، بنفيكا ويوفنتوس"
         }
       },
       {
         "answerKey": "ucl_ast_neymar",
         "name": {
-          "en": "Neymar Jr",
-          "ar": "نيمار دا سيلفا"
+          "en": "Neymar Jr.",
+          "ar": "نيمار"
+        },
+        "subText": {
+          "en": "FC Barcelona & PSG",
+          "ar": "برشلونة وباريس سان جيرمان"
         },
         "media": {
           "type": "player",
@@ -80,10 +88,6 @@
         "stat": {
           "en": "33 Assists",
           "ar": "33 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "FC Barcelona & PSG",
-          "ar": "برشلونة وباريس سان جيرمان"
         }
       },
       {
@@ -91,6 +95,10 @@
         "name": {
           "en": "Ryan Giggs",
           "ar": "رايان غيغز"
+        },
+        "subText": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
         },
         "media": {
           "type": "player",
@@ -100,135 +108,18 @@
         "stat": {
           "en": "31 Assists",
           "ar": "31 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Manchester United",
-          "ar": "مانشستر يونايتد"
         }
       }
-    ],
-    "subtitle": {
-      "en": "UEFA official Champions League career assist tally",
-      "ar": "إجمالي التمريرات الحاسمة الرسمية في تاريخ المسابقة"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 playmakers by all-time FIFA World Cup assists provided",
-      "ar": "رتّب صناع اللعب الخمسة حسب عدد التمريرات الحاسمة في تاريخ نهائيات كأس العالم"
+      "en": "Rank these 5 playmakers by all-time Serie A assists provided (as of December 2026)",
+      "ar": "رتّب صانعي الألعاب الخمسة حسب عدد التمريرات الحاسمة في تاريخ الدوري الإيطالي (حتى ديسمبر 2026)"
     },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "wca_pele",
-        "name": {
-          "en": "Pelé",
-          "ar": "بيليه"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Pele_con_brasil_%28cropped%29.jpg/330px-Pele_con_brasil_%28cropped%29.jpg",
-          "fallbackText": "PELE"
-        },
-        "stat": {
-          "en": "10 Assists",
-          "ar": "10 تمريرات"
-        },
-        "subText": {
-          "en": "Brazil",
-          "ar": "البرازيل"
-        }
-      },
-      {
-        "answerKey": "wca_messi",
-        "name": {
-          "en": "Lionel Messi",
-          "ar": "ليونيل ميسي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
-          "fallbackText": "LM10"
-        },
-        "stat": {
-          "en": "8 Assists",
-          "ar": "8 تمريرات"
-        },
-        "subText": {
-          "en": "Argentina",
-          "ar": "الأرجنتين"
-        }
-      },
-      {
-        "answerKey": "wca_littbarski",
-        "name": {
-          "en": "Pierre Littbarski",
-          "ar": "بيير ليتبارسكي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Pierre_Littbarski_1982.jpg",
-          "fallbackText": "PL7"
-        },
-        "stat": {
-          "en": "7 Assists",
-          "ar": "7 تمريرات"
-        },
-        "subText": {
-          "en": "West Germany",
-          "ar": "ألمانيا الغربية"
-        }
-      },
-      {
-        "answerKey": "wca_muller",
-        "name": {
-          "en": "Thomas Müller",
-          "ar": "توماس مولر"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/522.png",
-          "fallbackText": "TM25"
-        },
-        "stat": {
-          "en": "6 Assists",
-          "ar": "6 تمريرات"
-        },
-        "subText": {
-          "en": "Germany",
-          "ar": "ألمانيا"
-        }
-      },
-      {
-        "answerKey": "wca_beckham",
-        "name": {
-          "en": "David Beckham",
-          "ar": "ديفيد بيكهام"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/David_Beckham_UNICEF_%28cropped2%29.jpg/330px-David_Beckham_UNICEF_%28cropped2%29.jpg",
-          "fallbackText": "DB7"
-        },
-        "stat": {
-          "en": "5 Assists",
-          "ar": "5 تمريرات"
-        },
-        "subText": {
-          "en": "England",
-          "ar": "إنجلترا"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Official assists in World Cup finals tournaments",
-      "ar": "التمريرات الحاسمة في نهائيات المونديال"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 playmakers by all-time Serie A assists provided",
-      "ar": "رتّب صانعي الألعاب الخمسة حسب عدد التمريرات الحاسمة في تاريخ الدوري الإيطالي"
+      "en": "Official Serie A career assists",
+      "ar": "التمريرات الحاسمة المسجلة في تاريخ الدوري الإيطالي الممتاز"
     },
     "category": "players",
     "answers": [
@@ -238,6 +129,10 @@
           "en": "Francesco Totti",
           "ar": "فرانشيسكو توتي"
         },
+        "subText": {
+          "en": "AS Roma",
+          "ar": "روما"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Francesco_Totti_2017.jpg",
@@ -246,10 +141,6 @@
         "stat": {
           "en": "158 Assists",
           "ar": "158 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "AS Roma",
-          "ar": "روما"
         }
       },
       {
@@ -257,6 +148,10 @@
         "name": {
           "en": "Roberto Baggio",
           "ar": "روبرتو باجيو"
+        },
+        "subText": {
+          "en": "Fiorentina, Juventus, Milan, Bologna, Brescia",
+          "ar": "فيورنتينا ويوفنتوس وميلان وبولونيا وبريشيا"
         },
         "media": {
           "type": "player",
@@ -266,10 +161,6 @@
         "stat": {
           "en": "119 Assists",
           "ar": "119 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Fiorentina, Juventus, Milan, Bologna, Brescia",
-          "ar": "فيورنتينا ويوفنتوس وميلان وبولونيا وبريشيا"
         }
       },
       {
@@ -278,18 +169,18 @@
           "en": "Antonio Candreva",
           "ar": "أنطونيو كاندريفا"
         },
+        "subText": {
+          "en": "Lazio, Inter, Sampdoria, Salernitana",
+          "ar": "لاتسيو وإنتر وسامبدوريا وساليرنيتانا"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/544679.png",
           "fallbackText": "CAN"
         },
         "stat": {
-          "en": "104 Assists",
-          "ar": "104 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Lazio, Inter, Sampdoria, Salernitana",
-          "ar": "لاتسيو وإنتر وسامبدوريا وساليرنيتانا"
+          "en": "101 Assists",
+          "ar": "101 تمريرة حاسمة"
         }
       },
       {
@@ -298,18 +189,18 @@
           "en": "Lorenzo Insigne",
           "ar": "لورينزو إنسيني"
         },
+        "subText": {
+          "en": "Napoli (Il Magnifico)",
+          "ar": "نابولي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/2034.png",
           "fallbackText": "INS"
         },
         "stat": {
-          "en": "85 Assists",
-          "ar": "85 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Napoli (Il Magnifico)",
-          "ar": "نابولي"
+          "en": "74 Assists",
+          "ar": "74 تمريرة حاسمة"
         }
       },
       {
@@ -318,38 +209,62 @@
           "en": "Miralem Pjanić",
           "ar": "ميراليم بيانيتش"
         },
+        "subText": {
+          "en": "AS Roma & Juventus",
+          "ar": "روما ويوفنتوس"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Miralem_Pjani%C4%87_2025.jpg/330px-Miralem_Pjani%C4%87_2025.jpg",
           "fallbackText": "PJA"
         },
         "stat": {
-          "en": "72 Assists",
-          "ar": "72 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "AS Roma & Juventus",
-          "ar": "روما ويوفنتوس"
+          "en": "73 Assists",
+          "ar": "73 تمريرة حاسمة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official Serie A career assists",
-      "ar": "التمريرات الحاسمة المسجلة في تاريخ الدوري الإيطالي الممتاز"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 icons by total assists provided in FIFA World Cup finals tournaments",
-      "ar": "رتّب الأساطير الخمسة حسب عدد التمريرات الحاسمة في نهائيات كأس العالم"
+      "en": "Rank these 5 icons by total assists provided in FIFA World Cup finals tournaments (as of December 2026)",
+      "ar": "رتّب الأساطير الخمسة حسب عدد التمريرات الحاسمة في نهائيات كأس العالم (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "All-time World Cup finals tournament assists",
+      "ar": "إجمالي التمريرات الحاسمة في تاريخ نهائيات كأس العالم"
     },
     "category": "players",
     "answers": [
+      {
+        "answerKey": "wca_messi",
+        "name": {
+          "en": "Lionel Messi",
+          "ar": "ليونيل ميسي"
+        },
+        "subText": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+          "fallbackText": "LM10"
+        },
+        "stat": {
+          "en": "12 Assists",
+          "ar": "12 تمريرة حاسمة"
+        }
+      },
       {
         "answerKey": "wca_pele",
         "name": {
           "en": "Pelé",
           "ar": "بيليه"
+        },
+        "subText": {
+          "en": "Brazil",
+          "ar": "البرازيل"
         },
         "media": {
           "type": "player",
@@ -359,30 +274,26 @@
         "stat": {
           "en": "10 Assists",
           "ar": "10 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Brazil",
-          "ar": "البرازيل"
         }
       },
       {
-        "answerKey": "wca_messi",
+        "answerKey": "wca_maradona",
         "name": {
-          "en": "Lionel Messi",
-          "ar": "ليونيل ميسي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
-          "fallbackText": "LM10"
-        },
-        "stat": {
-          "en": "8 Assists",
-          "ar": "8 تمريرات حاسمة"
+          "en": "Diego Maradona",
+          "ar": "دييغو مارادونا"
         },
         "subText": {
           "en": "Argentina",
           "ar": "الأرجنتين"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Argentina_celebrando_copa_%28cropped%29.jpg/330px-Argentina_celebrando_copa_%28cropped%29.jpg",
+          "fallbackText": "DM10"
+        },
+        "stat": {
+          "en": "8 Assists",
+          "ar": "8 تمريرات حاسمة"
         }
       },
       {
@@ -390,6 +301,10 @@
         "name": {
           "en": "Pierre Littbarski",
           "ar": "بيير ليتبارسكي"
+        },
+        "subText": {
+          "en": "West Germany (1982, 1986, 1990 Champion)",
+          "ar": "ألمانيا الغربية"
         },
         "media": {
           "type": "player",
@@ -399,10 +314,6 @@
         "stat": {
           "en": "7 Assists",
           "ar": "7 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "West Germany (1982, 1986, 1990 Champion)",
-          "ar": "ألمانيا الغربية"
         }
       },
       {
@@ -410,6 +321,10 @@
         "name": {
           "en": "Thomas Müller",
           "ar": "توماس مولر"
+        },
+        "subText": {
+          "en": "Germany (2010, 2014 Champion)",
+          "ar": "ألمانيا"
         },
         "media": {
           "type": "player",
@@ -419,42 +334,18 @@
         "stat": {
           "en": "6 Assists",
           "ar": "6 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Germany (2010, 2014 Champion)",
-          "ar": "ألمانيا"
-        }
-      },
-      {
-        "answerKey": "wca_beckham",
-        "name": {
-          "en": "David Beckham",
-          "ar": "ديفيد بيكهام"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/David_Beckham_UNICEF_%28cropped2%29.jpg/330px-David_Beckham_UNICEF_%28cropped2%29.jpg",
-          "fallbackText": "DB7"
-        },
-        "stat": {
-          "en": "5 Assists",
-          "ar": "5 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "England (1998, 2002, 2006)",
-          "ar": "إنجلترا (1998، 2002، 2006)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "All-time World Cup finals tournament assists",
-      "ar": "إجمالي التمريرات الحاسمة في تاريخ نهائيات كأس العالم"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 stars by official Ligue 1 assists provided",
-      "ar": "رتّب النجوم الخمسة حسب عدد التمريرات الحاسمة في الدوري الفرنسي"
+      "en": "Rank these 5 stars by official Ligue 1 assists provided (as of December 2026)",
+      "ar": "رتّب النجوم الخمسة حسب عدد التمريرات الحاسمة في الدوري الفرنسي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official Ligue 1 career assists",
+      "ar": "التمريرات الحاسمة في تاريخ الدوري الفرنسي"
     },
     "category": "players",
     "answers": [
@@ -464,18 +355,18 @@
           "en": "Dimitri Payet",
           "ar": "ديميتري باييت"
         },
+        "subText": {
+          "en": "Nantes, Saint-Étienne, Lille, Marseille",
+          "ar": "نانت وسانت إتيان وليل ومارسيليا"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/2273.png",
           "fallbackText": "PAY"
         },
         "stat": {
-          "en": "106 Assists",
-          "ar": "106 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Nantes, Saint-Étienne, Lille, Marseille",
-          "ar": "نانت وسانت إتيان وليل ومارسيليا"
+          "en": "101 Assists",
+          "ar": "101 تمريرة حاسمة"
         }
       },
       {
@@ -484,18 +375,18 @@
           "en": "Ángel Di María",
           "ar": "أنخيل دي ماريا"
         },
+        "subText": {
+          "en": "Paris Saint-Germain",
+          "ar": "باريس سان جيرمان (الأكثر صناعة في تاريخ باريس)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NIG-ARG_%285%29.jpg/330px-NIG-ARG_%285%29.jpg",
           "fallbackText": "ADM"
         },
         "stat": {
-          "en": "72 Assists",
-          "ar": "72 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Paris Saint-Germain",
-          "ar": "باريس سان جيرمان (الأكثر صناعة في تاريخ باريس)"
+          "en": "69 Assists",
+          "ar": "69 تمريرة حاسمة"
         }
       },
       {
@@ -504,38 +395,18 @@
           "en": "Kylian Mbappé",
           "ar": "كيليان مبابي"
         },
+        "subText": {
+          "en": "Monaco & Paris Saint-Germain",
+          "ar": "موناكو وباريس سان جيرمان"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/278.png",
           "fallbackText": "KM7"
         },
         "stat": {
-          "en": "58 Assists",
-          "ar": "58 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Monaco & Paris Saint-Germain",
-          "ar": "موناكو وباريس سان جيرمان"
-        }
-      },
-      {
-        "answerKey": "l1a_verratti",
-        "name": {
-          "en": "Marco Verratti",
-          "ar": "ماركو فيراتي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/253.png",
-          "fallbackText": "VER"
-        },
-        "stat": {
-          "en": "48 Assists",
-          "ar": "48 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Paris Saint-Germain",
-          "ar": "باريس سان جيرمان"
+          "en": "67 Assists",
+          "ar": "67 تمريرة حاسمة"
         }
       },
       {
@@ -544,143 +415,50 @@
           "en": "Javier Pastore",
           "ar": "خافيير باستوري"
         },
+        "subText": {
+          "en": "Paris Saint-Germain (El Flaco)",
+          "ar": "باريس سان جيرمان"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/258.png",
           "fallbackText": "PAS"
         },
         "stat": {
-          "en": "39 Assists",
-          "ar": "39 تمريرة حاسمة"
+          "en": "38 Assists",
+          "ar": "38 تمريرة حاسمة"
+        }
+      },
+      {
+        "answerKey": "l1a_verratti",
+        "name": {
+          "en": "Marco Verratti",
+          "ar": "ماركو فيراتي"
         },
         "subText": {
-          "en": "Paris Saint-Germain (El Flaco)",
+          "en": "Paris Saint-Germain",
           "ar": "باريس سان جيرمان"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/253.png",
+          "fallbackText": "VER"
+        },
+        "stat": {
+          "en": "36 Assists",
+          "ar": "36 تمريرة حاسمة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official Ligue 1 career assists",
-      "ar": "التمريرات الحاسمة في تاريخ الدوري الفرنسي"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 creators by official Bundesliga assists provided",
-      "ar": "رتّب صانعي الألعاب الخمسة حسب عدد التمريرات الحاسمة في تاريخ البوندسليغا"
+      "en": "Rank these 5 Premier League playmakers by all-time assists provided (as of December 2026)",
+      "ar": "رتّب صُنّاع اللعب الخمسة حسب إجمالي التمريرات الحاسمة في تاريخ البريميرليغ (حتى ديسمبر 2026)"
     },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "bla_muller",
-        "name": {
-          "en": "Thomas Müller",
-          "ar": "توماس مولر"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/522.png",
-          "fallbackText": "TM25"
-        },
-        "stat": {
-          "en": "172 Assists",
-          "ar": "172 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Bayern Munich",
-          "ar": "بايرن ميونخ (الأكثر صناعة في تاريخ البوندسليغا)"
-        }
-      },
-      {
-        "answerKey": "bla_ribery",
-        "name": {
-          "en": "Franck Ribéry",
-          "ar": "فرانك ريبيري"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Franck_Ribery_2019_%28cropped%29.jpg/330px-Franck_Ribery_2019_%28cropped%29.jpg",
-          "fallbackText": "RIB7"
-        },
-        "stat": {
-          "en": "124 Assists",
-          "ar": "124 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Bayern Munich",
-          "ar": "بايرن ميونخ"
-        }
-      },
-      {
-        "answerKey": "bla_reus",
-        "name": {
-          "en": "Marco Reus",
-          "ar": "ماركو رويس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/25.png",
-          "fallbackText": "MR11"
-        },
-        "stat": {
-          "en": "104 Assists",
-          "ar": "104 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Mönchengladbach & Dortmund",
-          "ar": "مونشنغلادباخ وبوروسيا دورتموند"
-        }
-      },
-      {
-        "answerKey": "bla_zeroberto",
-        "name": {
-          "en": "Zé Roberto",
-          "ar": "زي روبرتو"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/137.png",
-          "fallbackText": "ZER"
-        },
-        "stat": {
-          "en": "88 Assists",
-          "ar": "88 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Leverkusen, Bayern & Hamburg",
-          "ar": "ليفركوزن وبايرن وهامبورغ"
-        }
-      },
-      {
-        "answerKey": "bla_gotze",
-        "name": {
-          "en": "Mario Götze",
-          "ar": "ماريو غوتزه"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/16.png",
-          "fallbackText": "GOT"
-        },
-        "stat": {
-          "en": "72 Assists",
-          "ar": "72 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Dortmund, Bayern & Frankfurt",
-          "ar": "دورتموند وبايرن وفرانكفورت"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Official Bundesliga career assists",
-      "ar": "التمريرات الحاسمة المسجلة في تاريخ الدوري الألماني"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 Premier League playmakers by all-time assists provided",
-      "ar": "رتّب صُنّاع اللعب الخمسة حسب إجمالي التمريرات الحاسمة (الاسيست) في تاريخ البريميرليج"
+      "en": "Official Premier League assists era (1992–December 2026)",
+      "ar": "إجمالي التمريرات الحاسمة في البريميرليغ (1992–ديسمبر 2026)"
     },
     "category": "players",
     "answers": [
@@ -688,7 +466,11 @@
         "answerKey": "ast_giggs",
         "name": {
           "en": "Ryan Giggs",
-          "ar": "ريان غيغز"
+          "ar": "رايان غيغز"
+        },
+        "subText": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
         },
         "media": {
           "type": "player",
@@ -698,10 +480,6 @@
         "stat": {
           "en": "162 Assists",
           "ar": "162 تمريرة"
-        },
-        "subText": {
-          "en": "Manchester United",
-          "ar": "مانشستر يونايتد"
         }
       },
       {
@@ -710,18 +488,18 @@
           "en": "Kevin De Bruyne",
           "ar": "كيفين دي بروين"
         },
+        "subText": {
+          "en": "Chelsea / Man City",
+          "ar": "تشيلسي / مانشستر سيتي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/629.png",
           "fallbackText": "KDB"
         },
         "stat": {
-          "en": "118 Assists",
-          "ar": "118 تمريرة"
-        },
-        "subText": {
-          "en": "Chelsea / Man City",
-          "ar": "تشيلسي / مانشستر سيتي"
+          "en": "119 Assists",
+          "ar": "119 تمريرة"
         }
       },
       {
@@ -729,6 +507,10 @@
         "name": {
           "en": "Cesc Fàbregas",
           "ar": "سيسك فابريغاس"
+        },
+        "subText": {
+          "en": "Arsenal / Chelsea",
+          "ar": "أرسنال / تشيلسي"
         },
         "media": {
           "type": "player",
@@ -738,10 +520,6 @@
         "stat": {
           "en": "111 Assists",
           "ar": "111 تمريرة"
-        },
-        "subText": {
-          "en": "Arsenal / Chelsea",
-          "ar": "أرسنال / تشيلسي"
         }
       },
       {
@@ -749,6 +527,10 @@
         "name": {
           "en": "Wayne Rooney",
           "ar": "واين روني"
+        },
+        "subText": {
+          "en": "Everton / Man United",
+          "ar": "إيفرتون / مانشستر يونايتد"
         },
         "media": {
           "type": "player",
@@ -758,10 +540,6 @@
         "stat": {
           "en": "103 Assists",
           "ar": "103 تمريرات"
-        },
-        "subText": {
-          "en": "Everton / Man United",
-          "ar": "إيفرتون / مانشستر يونايتد"
         }
       },
       {
@@ -769,6 +547,10 @@
         "name": {
           "en": "Frank Lampard",
           "ar": "فرانك لامبارد"
+        },
+        "subText": {
+          "en": "West Ham / Chelsea / Man City",
+          "ar": "وست هام / تشيلسي / السيتي"
         },
         "media": {
           "type": "player",
@@ -778,22 +560,18 @@
         "stat": {
           "en": "102 Assists",
           "ar": "102 تمريرة"
-        },
-        "subText": {
-          "en": "West Ham / Chelsea / Man City",
-          "ar": "وست هام / تشيلسي / السيتي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official Premier League assists era (1992–present)",
-      "ar": "إجمالي التمريرات الحاسمة في البريميرليج (1992–حتى الآن)"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 Premier League creators by career assists provided",
-      "ar": "رتّب صانعي الألعاب الخمسة حسب عدد تمريراتهم الحاسمة في تاريخ البريميرليج"
+      "en": "Rank these 5 Premier League creators by career assists provided (as of December 2026)",
+      "ar": "رتّب صانعي الألعاب الخمسة حسب عدد تمريراتهم الحاسمة في تاريخ البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official Premier League career assists",
+      "ar": "التمريرات الحاسمة المسجلة في تاريخ الدوري الإنجليزي الممتاز"
     },
     "category": "players",
     "answers": [
@@ -801,7 +579,11 @@
         "answerKey": "pla_silva",
         "name": {
           "en": "David Silva",
-          "ar": "دافيد سيلفا"
+          "ar": "ديفيد سيلفا"
+        },
+        "subText": {
+          "en": "Manchester City (El Mago)",
+          "ar": "مانشستر سيتي (الساحر)"
         },
         "media": {
           "type": "player",
@@ -811,10 +593,6 @@
         "stat": {
           "en": "93 Assists",
           "ar": "93 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Manchester City (El Mago)",
-          "ar": "مانشستر سيتي (الساحر)"
         }
       },
       {
@@ -822,6 +600,10 @@
         "name": {
           "en": "Steven Gerrard",
           "ar": "ستيفن جيرارد"
+        },
+        "subText": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
         },
         "media": {
           "type": "player",
@@ -831,10 +613,6 @@
         "stat": {
           "en": "92 Assists",
           "ar": "92 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Liverpool",
-          "ar": "ليفربول"
         }
       },
       {
@@ -843,18 +621,18 @@
           "en": "James Milner",
           "ar": "جيمس ميلنر"
         },
+        "subText": {
+          "en": "Leeds, Villa, City, Liverpool, Brighton",
+          "ar": "ليدز وفيلا والسيتي وليفربول وبرايتون"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/290.png",
           "fallbackText": "MIL"
         },
         "stat": {
-          "en": "89 Assists",
-          "ar": "89 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Leeds, Villa, City, Liverpool, Brighton",
-          "ar": "ليدز وفيلا والسيتي وليفربول وبرايتون"
+          "en": "90 Assists",
+          "ar": "90 تمريرة حاسمة"
         }
       },
       {
@@ -862,6 +640,10 @@
         "name": {
           "en": "David Beckham",
           "ar": "ديفيد بيكهام"
+        },
+        "subText": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
         },
         "media": {
           "type": "player",
@@ -871,10 +653,6 @@
         "stat": {
           "en": "80 Assists",
           "ar": "80 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Manchester United",
-          "ar": "مانشستر يونايتد"
         }
       },
       {
@@ -883,37 +661,37 @@
           "en": "Christian Eriksen",
           "ar": "كريستيان إريكسن"
         },
+        "subText": {
+          "en": "Tottenham, Brentford & Man United",
+          "ar": "توتنهام وبرينتفورد ومان يونايتد"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/174.png",
           "fallbackText": "ERI"
         },
         "stat": {
-          "en": "76 Assists",
-          "ar": "76 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Tottenham, Brentford & Man United",
-          "ar": "توتنهام وبرينتفورد ومان يونايتد"
+          "en": "78 Assists",
+          "ar": "78 تمريرة حاسمة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official Premier League career assists",
-      "ar": "التمريرات الحاسمة المسجلة في تاريخ الدوري الإنجليزي الممتاز"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 playmakers by Champions League assists",
-      "ar": "رتّب صُنّاع اللعب الخمسة حسب عدد التمريرات الحاسمة في دوري أبطال أوروبا"
+      "en": "Rank these 5 playmakers by Champions League assists (as of December 2026)",
+      "ar": "رتّب صُنّاع اللعب الخمسة حسب عدد التمريرات الحاسمة في دوري أبطال أوروبا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Ultra-tight 1-assist margins across Champions League royalty",
+      "ar": "فروقات دقيقة جدًا بتمريرة واحدة بين نجوم دوري الأبطال"
     },
     "category": "players",
     "answers": [
       {
         "answerKey": "ucl_ast_neymar",
         "name": {
-          "en": "Neymar Jr",
+          "en": "Neymar Jr.",
           "ar": "نيمار"
         },
         "media": {
@@ -943,15 +721,15 @@
         }
       },
       {
-        "answerKey": "ucl_ast_kdb",
+        "answerKey": "ucl_ast_giggs",
         "name": {
-          "en": "Kevin De Bruyne",
-          "ar": "كيفين دي بروين"
+          "en": "Ryan Giggs",
+          "ar": "رايان غيغز"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/629.png",
-          "fallbackText": "KDB"
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "GIG"
         },
         "stat": {
           "en": "31 Assists",
@@ -990,129 +768,16 @@
           "ar": "29 تمريرة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Ultra-tight 1-assist margins across Champions League royalty",
-      "ar": "فروقات دقيقة جدًا بتمريرة واحدة بين نجوم دوري الأبطال حتى 2025–26"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 playmakers by all-time Premier League assists provided",
-      "ar": "رتّب هؤلاء صناع اللعب الخمسة حسب إجمالي التمريرات الحاسمة في تاريخ البريميرليج"
+      "en": "Rank these set-piece wizards by career DIRECT FREE-KICK goals scored (as of December 2026)",
+      "ar": "رتّب هؤلاء السحرة حسب عدد الأهداف المسجلة من ركلات حرة مباشرة في مسيرتهم (حتى ديسمبر 2026)"
     },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "ast_giggs",
-        "name": {
-          "en": "Ryan Giggs",
-          "ar": "رايان غيغز"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/33.png",
-          "fallbackText": "RG"
-        },
-        "stat": {
-          "en": "162 Assists",
-          "ar": "162 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Manchester United",
-          "ar": "مانشستر يونايتد"
-        }
-      },
-      {
-        "answerKey": "ast_kdb",
-        "name": {
-          "en": "Kevin De Bruyne",
-          "ar": "كيفين دي بروين"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/629.png",
-          "fallbackText": "KDB"
-        },
-        "stat": {
-          "en": "114 Assists",
-          "ar": "114 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي"
-        }
-      },
-      {
-        "answerKey": "ast_fabregas",
-        "name": {
-          "en": "Cesc Fàbregas",
-          "ar": "سيسك فابريغاس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/2023_-_Cesc_Fabregas_%28cropped%29.jpg/330px-2023_-_Cesc_Fabregas_%28cropped%29.jpg",
-          "fallbackText": "CF"
-        },
-        "stat": {
-          "en": "111 Assists",
-          "ar": "111 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Arsenal / Chelsea",
-          "ar": "أرسنال / تشيلسي"
-        }
-      },
-      {
-        "answerKey": "ast_rooney",
-        "name": {
-          "en": "Wayne Rooney",
-          "ar": "واين روني"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Wayne_Rooney_%2850121495731%29_%28cropped%29.jpg/330px-Wayne_Rooney_%2850121495731%29_%28cropped%29.jpg",
-          "fallbackText": "WR"
-        },
-        "stat": {
-          "en": "103 Assists",
-          "ar": "103 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Everton / Man United",
-          "ar": "إيفرتون / مانشستر يونايتد"
-        }
-      },
-      {
-        "answerKey": "ast_lampard",
-        "name": {
-          "en": "Frank Lampard",
-          "ar": "فرانك لامبارد"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Frank_Lampard_2019.jpg/330px-Frank_Lampard_2019.jpg",
-          "fallbackText": "FL"
-        },
-        "stat": {
-          "en": "102 Assists",
-          "ar": "102 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Chelsea / Man City",
-          "ar": "تشيلسي / مانشستر سيتي"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Premier League official all-time playmaking records",
-      "ar": "أرقام التمريرات الحاسمة الرسمية في تاريخ الدوري الإنجليزي الممتاز"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these set-piece wizards by career DIRECT FREE-KICK goals scored",
-      "ar": "رتب هؤلاء السحرة حسب عدد الأهداف المسجلة من ركلات حرة مباشرة في مسيرتهم"
+      "en": "Official career direct free-kick goals for club and country",
+      "ar": "الأهداف الرسمية المسجلة مباشرة من ضربات حرة للأندية والمنتخبات"
     },
     "category": "players",
     "answers": [
@@ -1176,8 +841,8 @@
           "fallbackText": "CR"
         },
         "stat": {
-          "en": "64 free-kick goals",
-          "ar": "64 هدفاً من ضربة حرة"
+          "en": "65 free-kick goals",
+          "ar": "65 هدفاً من ضربة حرة"
         }
       },
       {
@@ -1196,10 +861,6 @@
           "ar": "49 هدفاً من ضربة حرة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official career direct free-kick goals for club and country",
-      "ar": "الأهداف الرسمية المسجلة مباشرة من ضربات حرة للأندية والمنتخبات"
-    }
+    ]
   }
 ]

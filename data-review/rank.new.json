@@ -1,0 +1,5211 @@
+[
+  {
+    "title": {
+      "en": "Rank the top 5 French players by recorded transfer fee paid in Euros (as of December 2026)",
+      "ar": "رتّب اللاعبين الفرنسيين الخمسة الأعلى قيمةً في رسوم الانتقال المسجّلة باليورو (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "From highest to lowest transfer fee (€M)",
+      "ar": "من الأعلى إلى الأقل في قيمة الانتقال (مليون يورو)"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "fr_trf_mbappe",
+        "name": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        },
+        "subText": {
+          "en": "Monaco to PSG (2018)",
+          "ar": "موناكو إلى باريس سان جيرمان (2018)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/278.png",
+          "fallbackText": "KM7"
+        },
+        "stat": {
+          "en": "€180M",
+          "ar": "180 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_dembele",
+        "name": {
+          "en": "Ousmane Dembélé",
+          "ar": "عثمان ديمبيلي"
+        },
+        "subText": {
+          "en": "Dortmund to Barcelona (2017)",
+          "ar": "بوروسيا دورتموند إلى برشلونة (2017)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Ousmane_Demb%C3%A9l%C3%A9_2018.jpg",
+          "fallbackText": "OD7"
+        },
+        "stat": {
+          "en": "€135M",
+          "ar": "135 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_barcola",
+        "name": {
+          "en": "Bradley Barcola",
+          "ar": "برادلي باركولا"
+        },
+        "subText": {
+          "en": "PSG to Liverpool (2026)",
+          "ar": "باريس سان جيرمان إلى ليفربول (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BB"
+        },
+        "stat": {
+          "en": "€125M",
+          "ar": "125 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_griezmann",
+        "name": {
+          "en": "Antoine Griezmann",
+          "ar": "أنطوان غريزمان"
+        },
+        "subText": {
+          "en": "Atlético Madrid to Barcelona (2019)",
+          "ar": "أتلتيكو مدريد إلى برشلونة (2019)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/56.png",
+          "fallbackText": "GRI"
+        },
+        "stat": {
+          "en": "€120M",
+          "ar": "120 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "fr_trf_pogba",
+        "name": {
+          "en": "Paul Pogba",
+          "ar": "بول بوغبا"
+        },
+        "subText": {
+          "en": "Juventus to Man United (2016)",
+          "ar": "يوفنتوس إلى مانشستر يونايتد (2016)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/33.png",
+          "fallbackText": "PP6"
+        },
+        "stat": {
+          "en": "€105M",
+          "ar": "105 ملايين يورو"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Ligue 1 incoming transfers by recorded transfer fee paid in Euros (as of December 2026)",
+      "ar": "رتّب صفقات الاستقطاب الخمس الأعلى قيمةً في الدوري الفرنسي باليورو (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "From highest to lowest transfer fee (€M)",
+      "ar": "من الأعلى إلى الأقل في قيمة الانتقال (مليون يورو)"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "l1_trf_neymar",
+        "name": {
+          "en": "Neymar Jr.",
+          "ar": "نيمار جونيور"
+        },
+        "subText": {
+          "en": "Barcelona to PSG (2017)",
+          "ar": "برشلونة إلى باريس سان جيرمان (2017)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg/330px-Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg",
+          "fallbackText": "NJ10"
+        },
+        "stat": {
+          "en": "€222M",
+          "ar": "222 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_mbappe",
+        "name": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        },
+        "subText": {
+          "en": "Monaco to PSG (2018)",
+          "ar": "موناكو إلى باريس سان جيرمان (2018)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/278.png",
+          "fallbackText": "KM7"
+        },
+        "stat": {
+          "en": "€180M",
+          "ar": "180 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_kolo_muani",
+        "name": {
+          "en": "Randal Kolo Muani",
+          "ar": "راندال كولو مواني"
+        },
+        "subText": {
+          "en": "Frankfurt to PSG (2023)",
+          "ar": "فرانكفورت إلى باريس سان جيرمان (2023)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RM"
+        },
+        "stat": {
+          "en": "€95M",
+          "ar": "95 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_kvaratskhelia",
+        "name": {
+          "en": "Khvicha Kvaratskhelia",
+          "ar": "خفيتشا كفاراتسخيليا"
+        },
+        "subText": {
+          "en": "Napoli to PSG (2025)",
+          "ar": "نابولي إلى باريس سان جيرمان (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "KK"
+        },
+        "stat": {
+          "en": "€70M",
+          "ar": "70 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "l1_trf_hakimi",
+        "name": {
+          "en": "Achraf Hakimi",
+          "ar": "أشرف حكيمي"
+        },
+        "subText": {
+          "en": "Inter Milan to PSG (2021)",
+          "ar": "إنتر ميلان إلى باريس سان جيرمان (2021)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AH"
+        },
+        "stat": {
+          "en": "€68M",
+          "ar": "68 مليون يورو"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank Benfica's top 5 all-time biggest player sales in Euros (as of December 2026)",
+      "ar": "رتّب الصفقات الخمس الأعلى قيمةً في تاريخ مبيعات نادي بنفيكا باليورو (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "From highest to lowest initial transfer fee (€M)",
+      "ar": "من الأعلى إلى الأقل في قيمة الانتقال الأساسية (مليون يورو)"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "slb_trf_felix",
+        "name": {
+          "en": "João Félix",
+          "ar": "جواو فيليكس"
+        },
+        "subText": {
+          "en": "To Atlético Madrid (2019)",
+          "ar": "إلى أتلتيكو مدريد (2019)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "JF7"
+        },
+        "stat": {
+          "en": "€126M",
+          "ar": "126 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_fernandez",
+        "name": {
+          "en": "Enzo Fernández",
+          "ar": "إنزو فرنانديز"
+        },
+        "subText": {
+          "en": "To Chelsea (2023)",
+          "ar": "إلى تشيلسي (2023)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "EF8"
+        },
+        "stat": {
+          "en": "€121M",
+          "ar": "121 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_nunez",
+        "name": {
+          "en": "Darwin Núñez",
+          "ar": "داروين نونيز"
+        },
+        "subText": {
+          "en": "To Liverpool (2022)",
+          "ar": "إلى ليفربول (2022)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "DN"
+        },
+        "stat": {
+          "en": "€75M",
+          "ar": "75 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_dias",
+        "name": {
+          "en": "Rúben Dias",
+          "ar": "روبن دياز"
+        },
+        "subText": {
+          "en": "To Man City (2020)",
+          "ar": "إلى مانشستر سيتي (2020)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RD"
+        },
+        "stat": {
+          "en": "€68M",
+          "ar": "68 مليون يورو"
+        }
+      },
+      {
+        "answerKey": "slb_trf_ramos",
+        "name": {
+          "en": "Gonçalo Ramos",
+          "ar": "غونسالو راموس"
+        },
+        "subText": {
+          "en": "To PSG (2023–24)",
+          "ar": "إلى باريس سان جيرمان (2023–24)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "GR"
+        },
+        "stat": {
+          "en": "€65M",
+          "ar": "65 مليون يورو"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 clubs by Premier League titles won (as of December 2026)",
+      "ar": "رتّب الأندية الخمسة الأكثر تتويجاً بلقب البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "English top-flight titles since the Premier League era began in 1992–93",
+      "ar": "ألقاب الدوري الإنجليزي الممتاز منذ انطلاق حقبة البريميرليغ في موسم 1992–1993"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "en_pl_man_utd",
+        "name": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
+        },
+        "subText": {
+          "en": "Last title: 2012–13",
+          "ar": "آخر لقب: 2012–2013"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/33.png",
+          "fallbackText": "MU"
+        },
+        "stat": {
+          "en": "13 Titles",
+          "ar": "13 لقباً"
+        }
+      },
+      {
+        "answerKey": "en_pl_man_city",
+        "name": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
+        },
+        "subText": {
+          "en": "Last title: 2023–24",
+          "ar": "آخر لقب: 2023–2024"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
+          "fallbackText": "MCI"
+        },
+        "stat": {
+          "en": "8 Titles",
+          "ar": "8 ألقاب"
+        }
+      },
+      {
+        "answerKey": "en_pl_chelsea",
+        "name": {
+          "en": "Chelsea",
+          "ar": "تشيلسي"
+        },
+        "subText": {
+          "en": "Last title: 2016–17",
+          "ar": "آخر لقب: 2016–2017"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
+          "fallbackText": "CHE"
+        },
+        "stat": {
+          "en": "5 Titles",
+          "ar": "5 ألقاب"
+        }
+      },
+      {
+        "answerKey": "en_pl_arsenal",
+        "name": {
+          "en": "Arsenal",
+          "ar": "أرسنال"
+        },
+        "subText": {
+          "en": "Last title: 2025–26",
+          "ar": "آخر لقب: 2025–2026"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "4 Titles",
+          "ar": "4 ألقاب"
+        }
+      },
+      {
+        "answerKey": "en_pl_liverpool",
+        "name": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        },
+        "subText": {
+          "en": "Last title: 2024–25",
+          "ar": "آخر لقب: 2024–2025"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
+          "fallbackText": "LIV"
+        },
+        "stat": {
+          "en": "2 Titles",
+          "ar": "لقبان"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 French clubs by Ligue 1 championships won (as of December 2026)",
+      "ar": "رتّب هذه الأندية الفرنسية الخمسة حسب عدد ألقاب الدوري الفرنسي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official French top-flight league championships (Division 1 / Ligue 1)",
+      "ar": "الألقاب الرسمية للدوري الفرنسي الدرجة الأولى (ليغ 1)"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "fr_l1_psg",
+        "name": {
+          "en": "Paris Saint-Germain",
+          "ar": "باريس سان جيرمان"
+        },
+        "subText": {
+          "en": "Last title: 2025–26",
+          "ar": "آخر لقب: 2025–2026"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "14 Titles",
+          "ar": "14 لقباً"
+        }
+      },
+      {
+        "answerKey": "fr_l1_saint_etienne",
+        "name": {
+          "en": "AS Saint-Étienne",
+          "ar": "سانت إتيان"
+        },
+        "subText": {
+          "en": "Last title: 1980–81",
+          "ar": "آخر لقب: 1980–1981"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/1063.png",
+          "fallbackText": "AÉ"
+        },
+        "stat": {
+          "en": "10 Titles",
+          "ar": "10 ألقاب"
+        }
+      },
+      {
+        "answerKey": "fr_l1_marseille",
+        "name": {
+          "en": "Olympique de Marseille",
+          "ar": "أولمبيك مرسيليا"
+        },
+        "subText": {
+          "en": "Last title: 2009–10",
+          "ar": "آخر لقب: 2009–2010"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/81.png",
+          "fallbackText": "OM"
+        },
+        "stat": {
+          "en": "9 Titles",
+          "ar": "9 ألقاب"
+        }
+      },
+      {
+        "answerKey": "fr_l1_monaco",
+        "name": {
+          "en": "AS Monaco",
+          "ar": "موناكو"
+        },
+        "subText": {
+          "en": "Last title: 2016–17",
+          "ar": "آخر لقب: 2016–2017"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/91.png",
+          "fallbackText": "AM"
+        },
+        "stat": {
+          "en": "8 Titles",
+          "ar": "8 ألقاب"
+        }
+      },
+      {
+        "answerKey": "fr_l1_lyon",
+        "name": {
+          "en": "Olympique Lyonnais",
+          "ar": "أولمبيك ليون"
+        },
+        "subText": {
+          "en": "Last title: 2007–08",
+          "ar": "آخر لقب: 2007–2008"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/80.png",
+          "fallbackText": "OL"
+        },
+        "stat": {
+          "en": "7 Titles",
+          "ar": "7 ألقاب"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Dutch clubs by top-flight league championships won (as of December 2026)",
+      "ar": "رتّب الأندية الهولندية الخمسة الأكثر تتويجاً ببطولة الدوري الهولندي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "All-time Dutch national football championships (pre-Eredivisie and Eredivisie eras combined)",
+      "ar": "إجمالي ألقاب الدوري الهولندي الممتاز عبر التاريخ (قبل حقبة الإيريديفيزي وخلالها)"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "nl_ere_ajax",
+        "name": {
+          "en": "AFC Ajax",
+          "ar": "أياكس أمستردام"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/194.png",
+          "fallbackText": "AA"
+        },
+        "stat": {
+          "en": "36 Titles",
+          "ar": "36 لقباً"
+        }
+      },
+      {
+        "answerKey": "nl_ere_psv",
+        "name": {
+          "en": "PSV Eindhoven",
+          "ar": "آيندهوفن"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/197.png",
+          "fallbackText": "PSV"
+        },
+        "stat": {
+          "en": "27 Titles",
+          "ar": "27 لقباً"
+        }
+      },
+      {
+        "answerKey": "nl_ere_feyenoord",
+        "name": {
+          "en": "Feyenoord",
+          "ar": "فينورد"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/209.png",
+          "fallbackText": "FEY"
+        },
+        "stat": {
+          "en": "16 Titles",
+          "ar": "16 لقباً"
+        }
+      },
+      {
+        "answerKey": "nl_ere_hvv",
+        "name": {
+          "en": "HVV Den Haag",
+          "ar": "إتش في في دين هاغ"
+        },
+        "media": {
+          "type": "club",
+          "fallbackText": "HH"
+        },
+        "stat": {
+          "en": "10 Titles",
+          "ar": "10 ألقاب"
+        }
+      },
+      {
+        "answerKey": "nl_ere_sparta",
+        "name": {
+          "en": "Sparta Rotterdam",
+          "ar": "سبارتا روتردام"
+        },
+        "media": {
+          "type": "club",
+          "fallbackText": "SR"
+        },
+        "stat": {
+          "en": "6 Titles",
+          "ar": "6 ألقاب"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 clubs by all-time Premier League points (as of December 2026)",
+      "ar": "رتّب الأندية الخمسة الأكثر حصدًا للنقاط في تاريخ البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Cumulative points since 1992–93",
+      "ar": "إجمالي النقاط منذ انطلاق البريميرليغ عام 1992"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "pl_man_utd",
+        "name": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/33.png",
+          "fallbackText": "MU"
+        },
+        "stat": {
+          "en": "2,625 pts",
+          "ar": "2,625 نقطة"
+        }
+      },
+      {
+        "answerKey": "pl_arsenal",
+        "name": {
+          "en": "Arsenal",
+          "ar": "أرسنال"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "2,507 pts",
+          "ar": "2,507 نقاط"
+        }
+      },
+      {
+        "answerKey": "pl_liverpool",
+        "name": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
+          "fallbackText": "LIV"
+        },
+        "stat": {
+          "en": "2,428 pts",
+          "ar": "2,428 نقطة"
+        }
+      },
+      {
+        "answerKey": "pl_chelsea",
+        "name": {
+          "en": "Chelsea",
+          "ar": "تشيلسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
+          "fallbackText": "CHE"
+        },
+        "stat": {
+          "en": "2,389 pts",
+          "ar": "2,389 نقطة"
+        }
+      },
+      {
+        "answerKey": "pl_tottenham",
+        "name": {
+          "en": "Tottenham Hotspur",
+          "ar": "توتنهام هوتسبير"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/47.png",
+          "fallbackText": "TOT"
+        },
+        "stat": {
+          "en": "2,012 pts",
+          "ar": "2,012 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 clubs by all-time La Liga points (as of December 2026)",
+      "ar": "رتّب الأندية الخمسة الأكثر حصدًا للنقاط في تاريخ الليغا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "All-time Primera División cumulative points",
+      "ar": "الرصيد التاريخي في الدرجة الأولى الإسبانية"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "ll_real_madrid",
+        "name": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "5,169 pts",
+          "ar": "5,169 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_barcelona",
+        "name": {
+          "en": "FC Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "5,079 pts",
+          "ar": "5,079 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_atletico_madrid",
+        "name": {
+          "en": "Atlético Madrid",
+          "ar": "أتلتيكو مدريد"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/530.png",
+          "fallbackText": "ATM"
+        },
+        "stat": {
+          "en": "4,157 pts",
+          "ar": "4,157 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_athletic_club",
+        "name": {
+          "en": "Athletic Club",
+          "ar": "أتلتيك بيلباو"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/531.png",
+          "fallbackText": "ATH"
+        },
+        "stat": {
+          "en": "3,874 pts",
+          "ar": "3,874 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_valencia",
+        "name": {
+          "en": "Valencia CF",
+          "ar": "فالنسيا"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/532.png",
+          "fallbackText": "VC"
+        },
+        "stat": {
+          "en": "3,867 pts",
+          "ar": "3,867 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 clubs by all-time Bundesliga points (as of December 2026)",
+      "ar": "رتّب الأندية الخمسة الأكثر حصدًا للنقاط في تاريخ البوندسليغا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Standard 3-points-for-a-win table since 1963",
+      "ar": "وفق قاعدة الثلاث نقاط للفوز منذ 1963"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "bl_bayern_munich",
+        "name": {
+          "en": "Bayern Munich",
+          "ar": "بايرن ميونخ"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "4,264 pts",
+          "ar": "4,264 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_borussia_dortmund",
+        "name": {
+          "en": "Borussia Dortmund",
+          "ar": "بوروسيا دورتموند"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/165.png",
+          "fallbackText": "BVB"
+        },
+        "stat": {
+          "en": "3,302 pts",
+          "ar": "3,302 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_werder_bremen",
+        "name": {
+          "en": "Werder Bremen",
+          "ar": "فيردر بريمن"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/162.png",
+          "fallbackText": "SVW"
+        },
+        "stat": {
+          "en": "3,066 pts",
+          "ar": "3,066 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_vfb_stuttgart",
+        "name": {
+          "en": "VfB Stuttgart",
+          "ar": "شتوتغارت"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/172.png",
+          "fallbackText": "VFB"
+        },
+        "stat": {
+          "en": "2,967 pts",
+          "ar": "2,967 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_gladbach",
+        "name": {
+          "en": "Borussia Mönchengladbach",
+          "ar": "بوروسيا مونشنغلادباخ"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/163.png",
+          "fallbackText": "BM"
+        },
+        "stat": {
+          "en": "2,885 pts",
+          "ar": "2,885 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Arsenal players by all-time goals",
+      "ar": "رتّب هؤلاء اللاعبين الخمسة حسب أهدافهم التاريخية مع أرسنال"
+    },
+    "subtitle": {
+      "en": "All official competitions (non-tied selection)",
+      "ar": "في جميع المسابقات الرسمية (تم استبدال تعادل المركز الخامس 139 هدفًا)"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "ars_henry",
+        "name": {
+          "en": "Thierry Henry",
+          "ar": "تييري هنري"
+        },
+        "subText": {
+          "en": "1999–2007, 2012",
+          "ar": "1999–2007، 2012"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Thierry_Henry_%2851649035951%29_%28cropped%29.jpg/330px-Thierry_Henry_%2851649035951%29_%28cropped%29.jpg",
+          "fallbackText": "TH14"
+        },
+        "stat": {
+          "en": "228 Goals",
+          "ar": "228 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ars_wright",
+        "name": {
+          "en": "Ian Wright",
+          "ar": "إيان رايت"
+        },
+        "subText": {
+          "en": "1991–1998",
+          "ar": "1991–1998"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "WRI"
+        },
+        "stat": {
+          "en": "185 Goals",
+          "ar": "185 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ars_bastin",
+        "name": {
+          "en": "Cliff Bastin",
+          "ar": "كليف باستن"
+        },
+        "subText": {
+          "en": "1929–1947",
+          "ar": "1929–1947"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "CB"
+        },
+        "stat": {
+          "en": "178 Goals",
+          "ar": "178 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ars_radford",
+        "name": {
+          "en": "John Radford",
+          "ar": "جون رادفورد"
+        },
+        "subText": {
+          "en": "1964–1976",
+          "ar": "1964–1976"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "JR"
+        },
+        "stat": {
+          "en": "149 Goals",
+          "ar": "149 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ars_lishman",
+        "name": {
+          "en": "Doug Lishman",
+          "ar": "دوغ ليشمان"
+        },
+        "subText": {
+          "en": "1948–1956",
+          "ar": "1948–1956"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "DL"
+        },
+        "stat": {
+          "en": "137 Goals",
+          "ar": "137 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Chelsea players by all-time goals",
+      "ar": "رتّب هؤلاء اللاعبين الخمسة حسب أهدافهم التاريخية مع تشيلسي"
+    },
+    "subtitle": {
+      "en": "All official competitions (non-tied selection)",
+      "ar": "في جميع المسابقات الرسمية (تم استبدال تعادل المركز الخامس 150 هدفاً)"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "cfc_lampard",
+        "name": {
+          "en": "Frank Lampard",
+          "ar": "فرانك لامبارد"
+        },
+        "subText": {
+          "en": "2001–2014",
+          "ar": "2001–2014"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Frank_Lampard_2019.jpg/330px-Frank_Lampard_2019.jpg",
+          "fallbackText": "LAM8"
+        },
+        "stat": {
+          "en": "211 Goals",
+          "ar": "211 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cfc_tambling",
+        "name": {
+          "en": "Bobby Tambling",
+          "ar": "بوبي تامبلينغ"
+        },
+        "subText": {
+          "en": "1959–1970",
+          "ar": "1959–1970"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BT"
+        },
+        "stat": {
+          "en": "202 Goals",
+          "ar": "202 هدف"
+        }
+      },
+      {
+        "answerKey": "cfc_dixon",
+        "name": {
+          "en": "Kerry Dixon",
+          "ar": "كيري ديكسون"
+        },
+        "subText": {
+          "en": "1983–1992",
+          "ar": "1983–1992"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "KD"
+        },
+        "stat": {
+          "en": "193 Goals",
+          "ar": "193 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cfc_drogba",
+        "name": {
+          "en": "Didier Drogba",
+          "ar": "ديدييه دروغبا"
+        },
+        "subText": {
+          "en": "2004–2012, 2014–2015",
+          "ar": "2004–2012، 2014–2015"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Didier_Drogba_%282019%29_%28cropped2%29.jpg/330px-Didier_Drogba_%282019%29_%28cropped2%29.jpg",
+          "fallbackText": "DD"
+        },
+        "stat": {
+          "en": "164 Goals",
+          "ar": "164 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cfc_greaves",
+        "name": {
+          "en": "Jimmy Greaves",
+          "ar": "جيمي غريفز"
+        },
+        "subText": {
+          "en": "1957–1961",
+          "ar": "1957–1961"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "JG"
+        },
+        "stat": {
+          "en": "132 Goals",
+          "ar": "132 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank Juventus's top 5 all-time leading goalscorers",
+      "ar": "رتّب الهدّافين الخمسة التاريخيين لنادي يوفنتوس"
+    },
+    "subtitle": {
+      "en": "Official goals in all competitions",
+      "ar": "الأهداف في جميع المسابقات الرسمية"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "juv_del_piero",
+        "name": {
+          "en": "Alessandro Del Piero",
+          "ar": "أليساندرو ديل بييرو"
+        },
+        "subText": {
+          "en": "1993–2012",
+          "ar": "1993–2012"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/25th_Laureus_World_Sports_Awards_-_Alessandro_Del_Piero_-_240421_155220_%28cropped%29_%28cropped%29.jpg/330px-25th_Laureus_World_Sports_Awards_-_Alessandro_Del_Piero_-_240421_155220_%28cropped%29_%28cropped%29.jpg",
+          "fallbackText": "ADP10"
+        },
+        "stat": {
+          "en": "290 Goals",
+          "ar": "290 هدفاً"
+        }
+      },
+      {
+        "answerKey": "juv_boniperti",
+        "name": {
+          "en": "Giampiero Boniperti",
+          "ar": "جيامبييرو بونيبيرتي"
+        },
+        "subText": {
+          "en": "1946–1961",
+          "ar": "1946–1961"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "GB"
+        },
+        "stat": {
+          "en": "182 Goals",
+          "ar": "182 هدفاً"
+        }
+      },
+      {
+        "answerKey": "juv_bettega",
+        "name": {
+          "en": "Roberto Bettega",
+          "ar": "روبيرتو بيتيغا"
+        },
+        "subText": {
+          "en": "1970–1983",
+          "ar": "1970–1983"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RB"
+        },
+        "stat": {
+          "en": "178 Goals",
+          "ar": "178 هدفاً"
+        }
+      },
+      {
+        "answerKey": "juv_trezeguet",
+        "name": {
+          "en": "David Trezeguet",
+          "ar": "دافيد تريزيغيه"
+        },
+        "subText": {
+          "en": "2000–2010",
+          "ar": "2000–2010"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "DT"
+        },
+        "stat": {
+          "en": "171 Goals",
+          "ar": "171 هدفاً"
+        }
+      },
+      {
+        "answerKey": "juv_sivori",
+        "name": {
+          "en": "Omar Sívori",
+          "ar": "عمر سيفوري"
+        },
+        "subText": {
+          "en": "1957–1965",
+          "ar": "1957–1965"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "OS"
+        },
+        "stat": {
+          "en": "167 Goals",
+          "ar": "167 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 national teams by total FIFA World Cup matches played (as of December 2026)",
+      "ar": "رتّب المنتخبات الخمسة الأكثر خوضاً للمباريات في تاريخ كأس العالم (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Most to fewest total matches played in FIFA World Cup finals",
+      "ar": "من الأكثر خوضاً للمباريات إلى الأقل ضمن المراكز الخمسة الأولى"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "wc_matches_brazil",
+        "name": {
+          "en": "Brazil",
+          "ar": "البرازيل"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/br.png",
+          "fallbackText": "BRA"
+        },
+        "stat": {
+          "en": "119 Matches",
+          "ar": "119 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_matches_germany",
+        "name": {
+          "en": "Germany",
+          "ar": "ألمانيا"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/de.png",
+          "fallbackText": "GER"
+        },
+        "stat": {
+          "en": "116 Matches",
+          "ar": "116 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_matches_argentina",
+        "name": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/ar.png",
+          "fallbackText": "ARG"
+        },
+        "stat": {
+          "en": "96 Matches",
+          "ar": "96 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_matches_italy",
+        "name": {
+          "en": "Italy",
+          "ar": "إيطاليا"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/it.png",
+          "fallbackText": "ITA"
+        },
+        "stat": {
+          "en": "83 Matches",
+          "ar": "83 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_matches_england",
+        "name": {
+          "en": "England",
+          "ar": "إنجلترا"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/gb-eng.png",
+          "fallbackText": "ENG"
+        },
+        "stat": {
+          "en": "82 Matches",
+          "ar": "82 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 African nations by total AFCON match wins (as of December 2026)",
+      "ar": "رتّب المنتخبات الإفريقية الخمسة الأكثر تحقيقاً للفوز في تاريخ كأس أمم إفريقيا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Most to fewest tournament match wins in Africa Cup of Nations history",
+      "ar": "من الأكثر تحقيقاً للانتصارات إلى الأقل ضمن المراكز الخمسة الأولى"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "afcon_wins_egypt",
+        "name": {
+          "en": "Egypt",
+          "ar": "مصر"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/eg.png",
+          "fallbackText": "EGY"
+        },
+        "stat": {
+          "en": "64 Wins",
+          "ar": "64 فوزاً"
+        }
+      },
+      {
+        "answerKey": "afcon_wins_nigeria",
+        "name": {
+          "en": "Nigeria",
+          "ar": "نيجيريا"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/ng.png",
+          "fallbackText": "NGA"
+        },
+        "stat": {
+          "en": "62 Wins",
+          "ar": "62 فوزاً"
+        }
+      },
+      {
+        "answerKey": "afcon_wins_ghana",
+        "name": {
+          "en": "Ghana",
+          "ar": "غانا"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/gh.png",
+          "fallbackText": "GHA"
+        },
+        "stat": {
+          "en": "54 Wins",
+          "ar": "54 فوزاً"
+        }
+      },
+      {
+        "answerKey": "afcon_wins_ivory_coast",
+        "name": {
+          "en": "Ivory Coast",
+          "ar": "كوت ديفوار"
+        },
+        "media": {
+          "type": "nation",
+          "fallbackText": "IC"
+        },
+        "stat": {
+          "en": "51 Wins",
+          "ar": "51 فوزاً"
+        }
+      },
+      {
+        "answerKey": "afcon_wins_cameroon",
+        "name": {
+          "en": "Cameroon",
+          "ar": "الكاميرون"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/cm.png",
+          "fallbackText": "CMR"
+        },
+        "stat": {
+          "en": "49 Wins",
+          "ar": "49 فوزاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 oldest goalscorers in FIFA World Cup history (as of December 2026)",
+      "ar": "رتّب اللاعبين الخمسة الأكبر سناً تسجيلاً للأهداف في تاريخ كأس العالم (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Oldest to youngest age at time of scoring among the top 5 oldest World Cup goalscorers",
+      "ar": "من الأكبر سناً عند تسجيل الهدف إلى الأصغر ضمن المراكز الخمسة الأولى"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "wc_oldest_milla",
+        "name": {
+          "en": "Roger Milla",
+          "ar": "روجيه ميلا"
+        },
+        "subText": {
+          "en": "1994 vs Russia",
+          "ar": "1994 ضد روسيا"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RM"
+        },
+        "stat": {
+          "en": "42y 39d",
+          "ar": "42 عاماً و39 يوماً"
+        }
+      },
+      {
+        "answerKey": "wc_oldest_ronaldo",
+        "name": {
+          "en": "Cristiano Ronaldo",
+          "ar": "كريستيانو رونالدو"
+        },
+        "subText": {
+          "en": "2026 vs Croatia",
+          "ar": "2026 ضد كرواتيا"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
+          "fallbackText": "CR7"
+        },
+        "stat": {
+          "en": "41y 147d",
+          "ar": "41 عاماً و147 يوماً"
+        }
+      },
+      {
+        "answerKey": "wc_oldest_pepe",
+        "name": {
+          "en": "Pepe",
+          "ar": "بيبي"
+        },
+        "subText": {
+          "en": "2022 vs Switzerland",
+          "ar": "2022 ضد سويسرا"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/212.png",
+          "fallbackText": "PEP"
+        },
+        "stat": {
+          "en": "39y 283d",
+          "ar": "39 عاماً و283 يوماً"
+        }
+      },
+      {
+        "answerKey": "wc_oldest_messi",
+        "name": {
+          "en": "Lionel Messi",
+          "ar": "ليونيل ميسي"
+        },
+        "subText": {
+          "en": "2026 vs Egypt",
+          "ar": "2026 ضد مصر"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+          "fallbackText": "LM10"
+        },
+        "stat": {
+          "en": "39y 13d",
+          "ar": "39 عاماً و13 يوماً"
+        }
+      },
+      {
+        "answerKey": "wc_oldest_gren",
+        "name": {
+          "en": "Gunnar Gren",
+          "ar": "غونار غرين"
+        },
+        "subText": {
+          "en": "1958 vs West Germany",
+          "ar": "1958 ضد ألمانيا الغربية"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "GG"
+        },
+        "stat": {
+          "en": "37y 236d",
+          "ar": "37 عاماً و236 يوماً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 FIFA World Cup editions by total matches played",
+      "ar": "رتّب النسخ الخمس من كأس العالم حسب إجمالي عدد المباريات الملعوبة"
+    },
+    "subtitle": {
+      "en": "Most to fewest total tournament matches played across 5 distinct World Cup eras",
+      "ar": "من الأكثر عدداً للمباريات إلى الأقل عبر خمس حقب مختلفة من البطولة"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "wc_edition_2026",
+        "name": {
+          "en": "2026 FIFA World Cup",
+          "ar": "كأس العالم 2026"
+        },
+        "subText": {
+          "en": "USA, Canada & Mexico",
+          "ar": "الولايات المتحدة وكندا والمكسيك"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "2C"
+        },
+        "stat": {
+          "en": "104 Matches",
+          "ar": "104 مباريات"
+        }
+      },
+      {
+        "answerKey": "wc_edition_2022",
+        "name": {
+          "en": "2022 FIFA World Cup",
+          "ar": "كأس العالم 2022"
+        },
+        "subText": {
+          "en": "Qatar",
+          "ar": "قطر"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "2C"
+        },
+        "stat": {
+          "en": "64 Matches",
+          "ar": "64 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_edition_1982",
+        "name": {
+          "en": "1982 FIFA World Cup",
+          "ar": "كأس العالم 1982"
+        },
+        "subText": {
+          "en": "Spain",
+          "ar": "إسبانيا"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1C"
+        },
+        "stat": {
+          "en": "52 Matches",
+          "ar": "52 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_edition_1974",
+        "name": {
+          "en": "1974 FIFA World Cup",
+          "ar": "كأس العالم 1974"
+        },
+        "subText": {
+          "en": "West Germany",
+          "ar": "ألمانيا الغربية"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1C"
+        },
+        "stat": {
+          "en": "38 Matches",
+          "ar": "38 مباراة"
+        }
+      },
+      {
+        "answerKey": "wc_edition_1958",
+        "name": {
+          "en": "1958 FIFA World Cup",
+          "ar": "كأس العالم 1958"
+        },
+        "subText": {
+          "en": "Sweden",
+          "ar": "السويد"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1C"
+        },
+        "stat": {
+          "en": "35 Matches",
+          "ar": "35 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Copa América all-time top goalscorers (as of December 2026)",
+      "ar": "رتّب هدافي كوبا أمريكا التاريخيين الخمسة حسب عدد الأهداف المسجلة (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest career Copa América goals",
+      "ar": "من الأعلى إلى الأقل في عدد الأهداف التاريخية في كوبا أمريكا"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "ca_scr_mendez",
+        "name": {
+          "en": "Norberto Méndez",
+          "ar": "نوربيرتو مينديز"
+        },
+        "subText": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "NM"
+        },
+        "stat": {
+          "en": "17 Goals",
+          "ar": "17 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ca_scr_varela",
+        "name": {
+          "en": "Severino Varela",
+          "ar": "سيفيرينو فاريلا"
+        },
+        "subText": {
+          "en": "Uruguay",
+          "ar": "أوروغواي"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "SV"
+        },
+        "stat": {
+          "en": "15 Goals",
+          "ar": "15 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ca_scr_messi",
+        "name": {
+          "en": "Lionel Messi",
+          "ar": "ليونيل ميسي"
+        },
+        "subText": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+          "fallbackText": "LM10"
+        },
+        "stat": {
+          "en": "14 Goals",
+          "ar": "14 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ca_scr_batistuta",
+        "name": {
+          "en": "Gabriel Batistuta",
+          "ar": "غابرييل باتيستوتا"
+        },
+        "subText": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Batistuta_2019.jpg/330px-Batistuta_2019.jpg",
+          "fallbackText": "GB9"
+        },
+        "stat": {
+          "en": "13 Goals",
+          "ar": "13 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ca_scr_porta",
+        "name": {
+          "en": "Roberto Porta",
+          "ar": "روبرتو بورتا"
+        },
+        "subText": {
+          "en": "Uruguay",
+          "ar": "أوروغواي"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RP"
+        },
+        "stat": {
+          "en": "12 Goals",
+          "ar": "12 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 nations by CONCACAF Gold Cup finals reached (as of December 2026)",
+      "ar": "رتّب المنتخبات الخمسة حسب عدد مرات الوصول إلى نهائي الكأس الذهبية للكونكاكاف (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Most to fewest CONCACAF Gold Cup final appearances (1991–2025)",
+      "ar": "من الأكثر إلى الأقل وصولاً إلى نهائي الكأس الذهبية للكونكاكاف (1991–2025)"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "gc_fin_usa",
+        "name": {
+          "en": "United States",
+          "ar": "الولايات المتحدة"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/us.png",
+          "fallbackText": "USA"
+        },
+        "stat": {
+          "en": "13 Finals",
+          "ar": "13 نهائياً"
+        }
+      },
+      {
+        "answerKey": "gc_fin_mexico",
+        "name": {
+          "en": "Mexico",
+          "ar": "المكسيك"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/mx.png",
+          "fallbackText": "MEX"
+        },
+        "stat": {
+          "en": "12 Finals",
+          "ar": "12 نهائياً"
+        }
+      },
+      {
+        "answerKey": "gc_fin_panama",
+        "name": {
+          "en": "Panama",
+          "ar": "بنما"
+        },
+        "media": {
+          "type": "nation",
+          "fallbackText": "PAN"
+        },
+        "stat": {
+          "en": "3 Finals",
+          "ar": "3 نهائيات"
+        }
+      },
+      {
+        "answerKey": "gc_fin_brazil",
+        "name": {
+          "en": "Brazil",
+          "ar": "البرازيل"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/br.png",
+          "fallbackText": "BRA"
+        },
+        "stat": {
+          "en": "2 Finals",
+          "ar": "نهائيان"
+        }
+      },
+      {
+        "answerKey": "gc_fin_costa_rica",
+        "name": {
+          "en": "Costa Rica",
+          "ar": "كوستاريكا"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/cr.png",
+          "fallbackText": "CRC"
+        },
+        "stat": {
+          "en": "1 Final",
+          "ar": "نهائي واحد"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Cristiano Ronaldo club seasons by all-competition goals scored",
+      "ar": "رتّب أفضل 5 مواسم لكريستيانو رونالدو مع الأندية حسب الأهداف في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Highest to lowest official club goals in a single season",
+      "ar": "من الأعلى إلى الأقل في إجمالي الأهداف الرسمية مع النادي في موسم واحد"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "cr7_ssn_2014_15",
+        "name": {
+          "en": "2014–15",
+          "ar": "موسم 2014–2015"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "61 Goals",
+          "ar": "61 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2011_12",
+        "name": {
+          "en": "2011–12",
+          "ar": "موسم 2011–2012"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "60 Goals",
+          "ar": "60 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2012_13",
+        "name": {
+          "en": "2012–13",
+          "ar": "موسم 2012–2013"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "55 Goals",
+          "ar": "55 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2010_11",
+        "name": {
+          "en": "2010–11",
+          "ar": "موسم 2010–2011"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "53 Goals",
+          "ar": "53 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2013_14",
+        "name": {
+          "en": "2013–14",
+          "ar": "موسم 2013–2014"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "51 Goals",
+          "ar": "51 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Lionel Messi club seasons by all-competition goals scored",
+      "ar": "رتّب أفضل 5 مواسم لليونيل ميسي مع الأندية حسب الأهداف في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Highest to lowest official club goals in a single season",
+      "ar": "من الأعلى إلى الأقل في إجمالي الأهداف الرسمية مع النادي في موسم واحد"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "lm10_ssn_2011_12",
+        "name": {
+          "en": "2011–12",
+          "ar": "موسم 2011–2012"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "73 Goals",
+          "ar": "73 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2012_13",
+        "name": {
+          "en": "2012–13",
+          "ar": "موسم 2012–2013"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "60 Goals",
+          "ar": "60 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2014_15",
+        "name": {
+          "en": "2014–15",
+          "ar": "موسم 2014–2015"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "58 Goals",
+          "ar": "58 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2016_17",
+        "name": {
+          "en": "2016–17",
+          "ar": "موسم 2016–2017"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "54 Goals",
+          "ar": "54 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2010_11",
+        "name": {
+          "en": "2010–11",
+          "ar": "موسم 2010–2011"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "53 Goals",
+          "ar": "53 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 La Liga campaigns by highest season points total (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة في الليغا حسب أعلى رصيد نقاط في موسم واحد (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest single-season points tally in La Liga",
+      "ar": "من الأعلى إلى الأقل في عدد النقاط خلال موسم واحد من الليغا"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "ll_pts_rm_11_12",
+        "name": {
+          "en": "Real Madrid (2011–12)",
+          "ar": "ريال مدريد (2011–2012)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "100 Pts",
+          "ar": "100 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_bar_09_10",
+        "name": {
+          "en": "Barcelona (2009–10)",
+          "ar": "برشلونة (2009–2010)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "99 Pts",
+          "ar": "99 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_rm_09_10",
+        "name": {
+          "en": "Real Madrid (2009–10)",
+          "ar": "ريال مدريد (2009–2010)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "96 Pts",
+          "ar": "96 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_rm_23_24",
+        "name": {
+          "en": "Real Madrid (2023–24)",
+          "ar": "ريال مدريد (2023–2024)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "95 Pts",
+          "ar": "95 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_bar_14_15",
+        "name": {
+          "en": "Barcelona (2014–15)",
+          "ar": "برشلونة (2014–2015)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "94 Pts",
+          "ar": "94 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Serie A campaigns by highest season points total (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة في الدوري الإيطالي حسب أعلى رصيد نقاط في موسم واحد (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest single-season points tally in Serie A",
+      "ar": "من الأعلى إلى الأقل في عدد النقاط خلال موسم واحد من الدوري الإيطالي"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "sa_pts_juv_13_14",
+        "name": {
+          "en": "Juventus (2013–14)",
+          "ar": "يوفنتوس (2013–2014)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
+          "fallbackText": "JUV"
+        },
+        "stat": {
+          "en": "102 Pts",
+          "ar": "102 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_int_06_07",
+        "name": {
+          "en": "Inter Milan (2006–07)",
+          "ar": "إنتر ميلان (2006–2007)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
+          "fallbackText": "INT"
+        },
+        "stat": {
+          "en": "97 Pts",
+          "ar": "97 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_juv_17_18",
+        "name": {
+          "en": "Juventus (2017–18)",
+          "ar": "يوفنتوس (2017–2018)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
+          "fallbackText": "JUV"
+        },
+        "stat": {
+          "en": "95 Pts",
+          "ar": "95 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_int_23_24",
+        "name": {
+          "en": "Inter Milan (2023–24)",
+          "ar": "إنتر ميلان (2023–2024)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
+          "fallbackText": "INT"
+        },
+        "stat": {
+          "en": "94 Pts",
+          "ar": "94 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_int_20_21",
+        "name": {
+          "en": "Inter Milan (2020–21)",
+          "ar": "إنتر ميلان (2020–2021)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
+          "fallbackText": "INT"
+        },
+        "stat": {
+          "en": "91 Pts",
+          "ar": "91 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Bundesliga campaigns by highest season points total (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة في البوندسليغا حسب أعلى رصيد نقاط في موسم واحد (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest single-season points tally in the Bundesliga",
+      "ar": "من الأعلى إلى الأقل في عدد النقاط خلال موسم واحد من الدوري الألماني"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "bl_pts_bay_12_13",
+        "name": {
+          "en": "Bayern Munich (2012–13)",
+          "ar": "بايرن ميونخ (2012–2013)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "91 Pts",
+          "ar": "91 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_lev_23_24",
+        "name": {
+          "en": "Bayer Leverkusen (2023–24)",
+          "ar": "باير ليفركوزن (2023–2024)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/168.png",
+          "fallbackText": "B04"
+        },
+        "stat": {
+          "en": "90 Pts",
+          "ar": "90 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_bay_25_26",
+        "name": {
+          "en": "Bayern Munich (2025–26)",
+          "ar": "بايرن ميونخ (2025–2026)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "89 Pts",
+          "ar": "89 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_bay_15_16",
+        "name": {
+          "en": "Bayern Munich (2015–16)",
+          "ar": "بايرن ميونخ (2015–2016)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "88 Pts",
+          "ar": "88 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_bay_17_18",
+        "name": {
+          "en": "Bayern Munich (2017–18)",
+          "ar": "بايرن ميونخ (2017–2018)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "84 Pts",
+          "ar": "84 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 highest points totals in a single Ligue 1 season (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة الأعلى نقاطاً في موسم واحد بالدوري الفرنسي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest points",
+      "ar": "من الأعلى إلى الأدنى نقاطاً"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "l1_psg_2015_16",
+        "name": {
+          "en": "Paris Saint-Germain (2015–16)",
+          "ar": "باريس سان جيرمان (2015–16)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "96 Points",
+          "ar": "96 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_mon_2016_17",
+        "name": {
+          "en": "Monaco (2016–17)",
+          "ar": "موناكو (2016–17)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/91.png",
+          "fallbackText": "MON"
+        },
+        "stat": {
+          "en": "95 Points",
+          "ar": "95 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_psg_2017_18",
+        "name": {
+          "en": "Paris Saint-Germain (2017–18)",
+          "ar": "باريس سان جيرمان (2017–18)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "93 Points",
+          "ar": "93 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_psg_2018_19",
+        "name": {
+          "en": "Paris Saint-Germain (2018–19)",
+          "ar": "باريس سان جيرمان (2018–19)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "91 Points",
+          "ar": "91 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_psg_2013_14",
+        "name": {
+          "en": "Paris Saint-Germain (2013–14)",
+          "ar": "باريس سان جيرمان (2013–14)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "89 Points",
+          "ar": "89 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank Neymar Jr.'s top 5 club seasons by all-competition goals scored",
+      "ar": "رتّب المواسم الخمسة الأعلى تسجيلاً لنيمار مع الأندية في جميع البطولات"
+    },
+    "subtitle": {
+      "en": "Most to fewest goals",
+      "ar": "من الأكثر إلى الأقل أهدافاً"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "ney_2012_san",
+        "name": {
+          "en": "2012 (Santos)",
+          "ar": "موسم 2012 (سانتوس)"
+        },
+        "subText": {
+          "en": "47 Matches",
+          "ar": "47 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "201"
+        },
+        "stat": {
+          "en": "43 Goals",
+          "ar": "43 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2010_san",
+        "name": {
+          "en": "2010 (Santos)",
+          "ar": "موسم 2010 (سانتوس)"
+        },
+        "subText": {
+          "en": "60 Matches",
+          "ar": "60 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "201"
+        },
+        "stat": {
+          "en": "42 Goals",
+          "ar": "42 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2014_15_fcb",
+        "name": {
+          "en": "2014–15 (Barcelona)",
+          "ar": "موسم 2014–15 (برشلونة)"
+        },
+        "subText": {
+          "en": "51 Matches",
+          "ar": "51 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "39 Goals",
+          "ar": "39 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2015_16_fcb",
+        "name": {
+          "en": "2015–16 (Barcelona)",
+          "ar": "موسم 2015–16 (برشلونة)"
+        },
+        "subText": {
+          "en": "49 Matches",
+          "ar": "49 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "31 Goals",
+          "ar": "31 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2017_18_psg",
+        "name": {
+          "en": "2017–18 (PSG)",
+          "ar": "موسم 2017–18 (باريس سان جيرمان)"
+        },
+        "subText": {
+          "en": "30 Matches",
+          "ar": "30 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "28 Goals",
+          "ar": "28 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Egyptian players by Premier League goals scored (as of December 2026)",
+      "ar": "رتّب اللاعبين المصريين الخمسة الأكثر تسجيلاً للأهداف في البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Most to fewest goals",
+      "ar": "من الأكثر إلى الأقل أهدافاً"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "egy_pl_salah",
+        "name": {
+          "en": "Mohamed Salah",
+          "ar": "محمد صلاح"
+        },
+        "subText": {
+          "en": "Liverpool, Chelsea",
+          "ar": "ليفربول، تشيلسي"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/306.png",
+          "fallbackText": "MO11"
+        },
+        "stat": {
+          "en": "193 Goals",
+          "ar": "193 هدفاً"
+        }
+      },
+      {
+        "answerKey": "egy_pl_mido",
+        "name": {
+          "en": "Mido",
+          "ar": "ميدو"
+        },
+        "subText": {
+          "en": "Tottenham, Middlesbrough, Wigan, West Ham",
+          "ar": "توتنهام، ميدلزبره، ويغان، وست هام"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "MID"
+        },
+        "stat": {
+          "en": "22 Goals",
+          "ar": "22 هدفاً"
+        }
+      },
+      {
+        "answerKey": "egy_pl_marmoush",
+        "name": {
+          "en": "Omar Marmoush",
+          "ar": "عمر مرموش"
+        },
+        "subText": {
+          "en": "Man City, Tottenham",
+          "ar": "مانشستر سيتي، توتنهام"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "OM"
+        },
+        "stat": {
+          "en": "11 Goals",
+          "ar": "11 هدفاً"
+        }
+      },
+      {
+        "answerKey": "egy_pl_zaki",
+        "name": {
+          "en": "Amr Zaki",
+          "ar": "عمرو زكي"
+        },
+        "subText": {
+          "en": "Wigan Athletic",
+          "ar": "ويغان أثليتيك"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AZ"
+        },
+        "stat": {
+          "en": "10 Goals",
+          "ar": "10 أهداف"
+        }
+      },
+      {
+        "answerKey": "egy_pl_trezeguet",
+        "name": {
+          "en": "Mahmoud Trezeguet",
+          "ar": "محمود تريزيغيه"
+        },
+        "subText": {
+          "en": "Aston Villa",
+          "ar": "أستون فيلا"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "MT"
+        },
+        "stat": {
+          "en": "8 Goals",
+          "ar": "8 أهداف"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the 5 oldest players to appear in a UEFA Champions League match, oldest first (as of December 2026)",
+      "ar": "رتّب أكبر خمسة لاعبين سناً شاركوا في دوري أبطال أوروبا، الأكبر أولاً (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "By exact age (years, days) on final UEFA Champions League appearance",
+      "ar": "حسب العمر (بالأعوام والأيام) في آخر مباراة في دوري أبطال أوروبا"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "ucl_old_ballotta",
+        "name": {
+          "en": "Marco Ballotta",
+          "ar": "ماركو بالوتا"
+        },
+        "subText": {
+          "en": "Lazio vs Real Madrid (2007)",
+          "ar": "لاتسيو ضد ريال مدريد (2007)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "MB"
+        },
+        "stat": {
+          "en": "43y 252d",
+          "ar": "43 عاماً و252 يوماً"
+        }
+      },
+      {
+        "answerKey": "ucl_old_buffon",
+        "name": {
+          "en": "Gianluigi Buffon",
+          "ar": "جيانلويجي بوفون"
+        },
+        "subText": {
+          "en": "Juventus vs Barcelona (2020)",
+          "ar": "يوفنتوس ضد برشلونة (2020)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gianluigi_Buffon_2017.jpg/330px-Gianluigi_Buffon_2017.jpg",
+          "fallbackText": "GB1"
+        },
+        "stat": {
+          "en": "42y 315d",
+          "ar": "42 عاماً و315 يوماً"
+        }
+      },
+      {
+        "answerKey": "ucl_old_pasveer",
+        "name": {
+          "en": "Remko Pasveer",
+          "ar": "ريمكو باسفير"
+        },
+        "subText": {
+          "en": "Ajax vs Galatasaray (2025)",
+          "ar": "أياكس ضد غلطة سراي (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "RP"
+        },
+        "stat": {
+          "en": "41y 362d",
+          "ar": "41 عاماً و362 يوماً"
+        }
+      },
+      {
+        "answerKey": "ucl_old_shovkovskyi",
+        "name": {
+          "en": "Oleksandr Shovkovskyi",
+          "ar": "أوليكساندر شوفكوفسكي"
+        },
+        "subText": {
+          "en": "Dynamo Kyiv vs Napoli (2016)",
+          "ar": "دينامو كييف ضد نابولي (2016)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "OS"
+        },
+        "stat": {
+          "en": "41y 255d",
+          "ar": "41 عاماً و255 يوماً"
+        }
+      },
+      {
+        "answerKey": "ucl_old_schwarzer",
+        "name": {
+          "en": "Mark Schwarzer",
+          "ar": "مارك شوارزر"
+        },
+        "subText": {
+          "en": "Chelsea vs Atlético Madrid (2014)",
+          "ar": "تشيلسي ضد أتلتيكو مدريد (2014)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Mark_Schwarzer_2013.jpg/330px-Mark_Schwarzer_2013.jpg",
+          "fallbackText": "SCH"
+        },
+        "stat": {
+          "en": "41y 206d",
+          "ar": "41 عاماً و206 أيام"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 players by all-time Premier League appearances (as of December 2026)",
+      "ar": "رتّب أكثر خمسة لاعبين مشاركة في تاريخ البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Total career Premier League appearances",
+      "ar": "إجمالي المباريات في البريميرليغ عبر المسيرة"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "pl_app_milner",
+        "name": {
+          "en": "James Milner",
+          "ar": "جيمس ميلنر"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/290.png",
+          "fallbackText": "MIL"
+        },
+        "stat": {
+          "en": "658 Matches",
+          "ar": "658 مباراة"
+        }
+      },
+      {
+        "answerKey": "pl_app_barry",
+        "name": {
+          "en": "Gareth Barry",
+          "ar": "غاريث باري"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/585741.png",
+          "fallbackText": "GB"
+        },
+        "stat": {
+          "en": "653 Matches",
+          "ar": "653 مباراة"
+        }
+      },
+      {
+        "answerKey": "pl_app_giggs",
+        "name": {
+          "en": "Ryan Giggs",
+          "ar": "رايان غيغز"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "GIG"
+        },
+        "stat": {
+          "en": "632 Matches",
+          "ar": "632 مباراة"
+        }
+      },
+      {
+        "answerKey": "pl_app_lampard",
+        "name": {
+          "en": "Frank Lampard",
+          "ar": "فرانك لامبارد"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Frank_Lampard_2019.jpg/330px-Frank_Lampard_2019.jpg",
+          "fallbackText": "LAM8"
+        },
+        "stat": {
+          "en": "609 Matches",
+          "ar": "609 مباريات"
+        }
+      },
+      {
+        "answerKey": "pl_app_james",
+        "name": {
+          "en": "David James",
+          "ar": "ديفيد جيمس"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/19329.png",
+          "fallbackText": "DJ1"
+        },
+        "stat": {
+          "en": "572 Matches",
+          "ar": "572 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 players by all-time Serie A appearances (as of December 2026)",
+      "ar": "رتّب أكثر خمسة لاعبين مشاركة في تاريخ الدوري الإيطالي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Total career Serie A appearances",
+      "ar": "إجمالي المباريات في الدوري الإيطالي عبر المسيرة"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "sa_app_buffon",
+        "name": {
+          "en": "Gianluigi Buffon",
+          "ar": "جيانلويجي بوفون"
+        },
+        "subText": {
+          "en": "Parma, Juventus",
+          "ar": "بارما، يوفنتوس"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gianluigi_Buffon_2017.jpg/330px-Gianluigi_Buffon_2017.jpg",
+          "fallbackText": "GB1"
+        },
+        "stat": {
+          "en": "657 Matches",
+          "ar": "657 مباراة"
+        }
+      },
+      {
+        "answerKey": "sa_app_maldini",
+        "name": {
+          "en": "Paolo Maldini",
+          "ar": "باولو مالديني"
+        },
+        "subText": {
+          "en": "AC Milan",
+          "ar": "إيه سي ميلان"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Paolo_Maldini_AC_Milan_Technical_director_2018.jpg/330px-Paolo_Maldini_AC_Milan_Technical_director_2018.jpg",
+          "fallbackText": "MAL3"
+        },
+        "stat": {
+          "en": "647 Matches",
+          "ar": "647 مباراة"
+        }
+      },
+      {
+        "answerKey": "sa_app_totti",
+        "name": {
+          "en": "Francesco Totti",
+          "ar": "فرانشيسكو توتي"
+        },
+        "subText": {
+          "en": "Roma",
+          "ar": "روما"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/497.png",
+          "fallbackText": "TOT"
+        },
+        "stat": {
+          "en": "619 Matches",
+          "ar": "619 مباراة"
+        }
+      },
+      {
+        "answerKey": "sa_app_zanetti",
+        "name": {
+          "en": "Javier Zanetti",
+          "ar": "خافيير زانيتي"
+        },
+        "subText": {
+          "en": "Inter Milan",
+          "ar": "إنتر ميلان"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "JZ"
+        },
+        "stat": {
+          "en": "615 Matches",
+          "ar": "615 مباراة"
+        }
+      },
+      {
+        "answerKey": "sa_app_pagliuca",
+        "name": {
+          "en": "Gianluca Pagliuca",
+          "ar": "جانلوكا باليوكا"
+        },
+        "subText": {
+          "en": "Sampdoria, Inter Milan, Bologna, Ascoli",
+          "ar": "سامبدوريا، إنتر، بولونيا، أسكولي"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Gianluca_Pagliuca_1994.jpg/330px-Gianluca_Pagliuca_1994.jpg",
+          "fallbackText": "PAG"
+        },
+        "stat": {
+          "en": "592 Matches",
+          "ar": "592 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 players by all-time Bundesliga appearances (as of December 2026)",
+      "ar": "رتّب أكثر خمسة لاعبين مشاركة في تاريخ الدوري الألماني (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Total career Bundesliga appearances",
+      "ar": "إجمالي المباريات في الدوري الألماني عبر المسيرة"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "bl_app_korbel",
+        "name": {
+          "en": "Karl-Heinz Körbel",
+          "ar": "كارل هاينز كوربل"
+        },
+        "subText": {
+          "en": "Eintracht Frankfurt",
+          "ar": "آينتراخت فرانكفورت"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "KK"
+        },
+        "stat": {
+          "en": "602 Matches",
+          "ar": "602 مباراة"
+        }
+      },
+      {
+        "answerKey": "bl_app_kaltz",
+        "name": {
+          "en": "Manfred Kaltz",
+          "ar": "مانفريد كالتز"
+        },
+        "subText": {
+          "en": "Hamburger SV",
+          "ar": "هامبورغ"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "MK"
+        },
+        "stat": {
+          "en": "581 Matches",
+          "ar": "581 مباراة"
+        }
+      },
+      {
+        "answerKey": "bl_app_kahn",
+        "name": {
+          "en": "Oliver Kahn",
+          "ar": "أوليفر كان"
+        },
+        "subText": {
+          "en": "Karlsruher SC, Bayern Munich",
+          "ar": "كارلسروه، بايرن ميونخ"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "OK"
+        },
+        "stat": {
+          "en": "557 Matches",
+          "ar": "557 مباراة"
+        }
+      },
+      {
+        "answerKey": "bl_app_fichtel",
+        "name": {
+          "en": "Klaus Fichtel",
+          "ar": "كلاوس فيشتيل"
+        },
+        "subText": {
+          "en": "Schalke 04, Werder Bremen",
+          "ar": "شالكه 04، فيردر بريمن"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "KF"
+        },
+        "stat": {
+          "en": "552 Matches",
+          "ar": "552 مباراة"
+        }
+      },
+      {
+        "answerKey": "bl_app_neuer",
+        "name": {
+          "en": "Manuel Neuer",
+          "ar": "مانويل نوير"
+        },
+        "subText": {
+          "en": "Schalke 04, Bayern Munich",
+          "ar": "شالكه 04، بايرن ميونخ"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/497.png",
+          "fallbackText": "MN1"
+        },
+        "stat": {
+          "en": "550 Matches",
+          "ar": "550 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Egyptian legends by official senior international caps won (as of December 2026)",
+      "ar": "رتّب أكثر خمسة أساطير مصريين خوضاً للمباريات الدولية الرسمية (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official senior international caps for Egypt (RSSSF)",
+      "ar": "عدد المباريات الدولية الرسمية مع منتخب مصر (حسب إحصاءات RSSSF)"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "eg_cap_ahmed_hassan",
+        "name": {
+          "en": "Ahmed Hassan",
+          "ar": "أحمد حسن"
+        },
+        "subText": {
+          "en": "1995–2012",
+          "ar": "1995–2012"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/482305.png",
+          "fallbackText": "AH17"
+        },
+        "stat": {
+          "en": "184 Caps",
+          "ar": "184 مباراة دولية"
+        }
+      },
+      {
+        "answerKey": "eg_cap_hossam_hassan",
+        "name": {
+          "en": "Hossam Hassan",
+          "ar": "حسام حسن"
+        },
+        "subText": {
+          "en": "1985–2006",
+          "ar": "1985–2006"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "HH"
+        },
+        "stat": {
+          "en": "177 Caps",
+          "ar": "177 مباراة دولية"
+        }
+      },
+      {
+        "answerKey": "eg_cap_el_hadary",
+        "name": {
+          "en": "Essam El-Hadary",
+          "ar": "عصام الحضري"
+        },
+        "subText": {
+          "en": "1996–2018",
+          "ar": "1996–2018"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "EH"
+        },
+        "stat": {
+          "en": "159 Caps",
+          "ar": "159 مباراة دولية"
+        }
+      },
+      {
+        "answerKey": "eg_cap_ahmed_fathi",
+        "name": {
+          "en": "Ahmed Fathi",
+          "ar": "أحمد فتحي"
+        },
+        "subText": {
+          "en": "2002–2021",
+          "ar": "2002–2021"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AF"
+        },
+        "stat": {
+          "en": "135 Caps",
+          "ar": "135 مباراة دولية"
+        }
+      },
+      {
+        "answerKey": "eg_cap_ibrahim_hassan",
+        "name": {
+          "en": "Ibrahim Hassan",
+          "ar": "إبراهيم حسن"
+        },
+        "subText": {
+          "en": "1988–2002",
+          "ar": "1988–2002"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "IH"
+        },
+        "stat": {
+          "en": "131 Caps",
+          "ar": "131 مباراة دولية"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 managers by Premier League Manager of the Month awards (as of December 2026)",
+      "ar": "رتّب أكثر خمسة مدربين فوزاً بجائزة مدرب الشهر في البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official Premier League Manager of the Month awards won",
+      "ar": "إجمالي جوائز مدرب الشهر في البريميرليغ"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "pl_motm_ferguson",
+        "name": {
+          "en": "Sir Alex Ferguson",
+          "ar": "سير أليكس فيرغسون"
+        },
+        "media": {
+          "type": "custom",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Alex_Ferguson_2012.jpg/330px-Alex_Ferguson_2012.jpg",
+          "fallbackText": "SAF"
+        },
+        "stat": {
+          "en": "27 Awards",
+          "ar": "27 جائزة"
+        }
+      },
+      {
+        "answerKey": "pl_motm_wenger",
+        "name": {
+          "en": "Arsène Wenger",
+          "ar": "أرسين فينغر"
+        },
+        "media": {
+          "type": "custom",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Ars%C3%A8ne_Wenger_2015.jpg/330px-Ars%C3%A8ne_Wenger_2015.jpg",
+          "fallbackText": "AW"
+        },
+        "stat": {
+          "en": "15 Awards",
+          "ar": "15 جائزة"
+        }
+      },
+      {
+        "answerKey": "pl_motm_guardiola",
+        "name": {
+          "en": "Pep Guardiola",
+          "ar": "بيب غوارديولا"
+        },
+        "media": {
+          "type": "custom",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Pep_2017_%28cropped%29.jpg/330px-Pep_2017_%28cropped%29.jpg",
+          "fallbackText": "PG"
+        },
+        "stat": {
+          "en": "13 Awards",
+          "ar": "13 جائزة"
+        }
+      },
+      {
+        "answerKey": "pl_motm_moyes",
+        "name": {
+          "en": "David Moyes",
+          "ar": "ديفيد مويس"
+        },
+        "media": {
+          "type": "custom",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/David_Moyes_2023.jpg/330px-David_Moyes_2023.jpg",
+          "fallbackText": "DM"
+        },
+        "stat": {
+          "en": "11 Awards",
+          "ar": "11 جائزة"
+        }
+      },
+      {
+        "answerKey": "pl_motm_klopp",
+        "name": {
+          "en": "Jürgen Klopp",
+          "ar": "يورغن كلوب"
+        },
+        "media": {
+          "type": "custom",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/J%C3%BCrgen_Klopp_2019.jpg/330px-J%C3%BCrgen_Klopp_2019.jpg",
+          "fallbackText": "JK"
+        },
+        "stat": {
+          "en": "10 Awards",
+          "ar": "10 جوائز"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Top 5 Liverpool FC incoming transfers by initial fee (as of December 2026)",
+      "ar": "أغلى 5 صفقات لليفربول من حيث الرسوم الأساسية (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Ranked by guaranteed initial transfer fee paid in pounds (£M)",
+      "ar": "مرتّبة حسب الرسوم الأساسية المضمونة المدفوعة بالجنيه الإسترليني"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "alexander_isak",
+        "name": {
+          "en": "Alexander Isak",
+          "ar": "ألكسندر إيساك"
+        },
+        "subText": {
+          "en": "From Newcastle United (2025)",
+          "ar": "من نيوكاسل يونايتد (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AI"
+        },
+        "stat": {
+          "en": "£125M",
+          "ar": "125 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "bradley_barcola",
+        "name": {
+          "en": "Bradley Barcola",
+          "ar": "برادلي باركولا"
+        },
+        "subText": {
+          "en": "From Paris Saint-Germain (2026)",
+          "ar": "من باريس سان جيرمان (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BB"
+        },
+        "stat": {
+          "en": "£106M",
+          "ar": "106 ملايين جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "florian_wirtz",
+        "name": {
+          "en": "Florian Wirtz",
+          "ar": "فلوريان فيرتز"
+        },
+        "subText": {
+          "en": "From Bayer Leverkusen (2025)",
+          "ar": "من باير ليفركوزن (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "FW"
+        },
+        "stat": {
+          "en": "£100M",
+          "ar": "100 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "virgil_van_dijk",
+        "name": {
+          "en": "Virgil van Dijk",
+          "ar": "فيرجيل فان دايك"
+        },
+        "subText": {
+          "en": "From Southampton (2018)",
+          "ar": "من ساوثهامبتون (2018)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/290.png",
+          "fallbackText": "VVD"
+        },
+        "stat": {
+          "en": "£75M",
+          "ar": "75 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "hugo_ekitike",
+        "name": {
+          "en": "Hugo Ekitike",
+          "ar": "هوغو إيكيتيكي"
+        },
+        "subText": {
+          "en": "From Eintracht Frankfurt (2025)",
+          "ar": "من آينتراخت فرانكفورت (2025)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "HE"
+        },
+        "stat": {
+          "en": "£69M",
+          "ar": "69 مليون جنيه إسترليني"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Top 5 Manchester City incoming transfers by initial fee (as of December 2026)",
+      "ar": "أغلى 5 صفقات لمانشستر سيتي من حيث الرسوم الأساسية (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Ranked by guaranteed initial transfer fee paid in pounds (£M)",
+      "ar": "مرتّبة حسب الرسوم الأساسية المضمونة المدفوعة بالجنيه الإسترليني"
+    },
+    "category": "transfers",
+    "answers": [
+      {
+        "answerKey": "enzo_fernandez",
+        "name": {
+          "en": "Enzo Fernández",
+          "ar": "إنزو فرنانديز"
+        },
+        "subText": {
+          "en": "From Chelsea (2026)",
+          "ar": "من تشيلسي (2026)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "EF8"
+        },
+        "stat": {
+          "en": "£125M",
+          "ar": "125 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "elliot_anderson",
+        "name": {
+          "en": "Elliot Anderson",
+          "ar": "إليوت أندرسون"
+        },
+        "subText": {
+          "en": "From Nottingham Forest (2026)",
+          "ar": "من نوتنغهام فورست (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "EA"
+        },
+        "stat": {
+          "en": "£116M",
+          "ar": "116 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "jack_grealish",
+        "name": {
+          "en": "Jack Grealish",
+          "ar": "جاك غريليش"
+        },
+        "subText": {
+          "en": "From Aston Villa (2021)",
+          "ar": "من أستون فيلا (2021)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/66.png",
+          "fallbackText": "JG10"
+        },
+        "stat": {
+          "en": "£100M",
+          "ar": "100 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "ayyoub_bouaddi",
+        "name": {
+          "en": "Ayyoub Bouaddi",
+          "ar": "أيوب بوعدي"
+        },
+        "subText": {
+          "en": "From Lille (2026)",
+          "ar": "من ليل (2026)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "AB"
+        },
+        "stat": {
+          "en": "£81.3M",
+          "ar": "81.3 مليون جنيه إسترليني"
+        }
+      },
+      {
+        "answerKey": "josko_gvardiol",
+        "name": {
+          "en": "Joško Gvardiol",
+          "ar": "يوشكو غفارديول"
+        },
+        "subText": {
+          "en": "From RB Leipzig (2023)",
+          "ar": "من لايبزيغ (2023)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/129033.png",
+          "fallbackText": "GVA"
+        },
+        "stat": {
+          "en": "£77.6M",
+          "ar": "77.6 مليون جنيه إسترليني"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Tottenham Hotspur legends by all-time official goals (as of December 2026)",
+      "ar": "رتّب أساطير توتنهام هوتسبير الخمسة حسب إجمالي الأهداف الرسمية مع النادي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official goals scored in all competitions for Tottenham Hotspur",
+      "ar": "الأهداف الرسمية المسجّلة في جميع المسابقات بقميص توتنهام هوتسبير"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "harry_kane",
+        "name": {
+          "en": "Harry Kane",
+          "ar": "هاري كين"
+        },
+        "subText": {
+          "en": "2011–2023 (435 apps)",
+          "ar": "2011–2023 (435 مباراة)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/184.png",
+          "fallbackText": "HK9"
+        },
+        "stat": {
+          "en": "280 goals",
+          "ar": "280 هدفًا"
+        }
+      },
+      {
+        "answerKey": "jimmy_greaves",
+        "name": {
+          "en": "Jimmy Greaves",
+          "ar": "جيمي غريفز"
+        },
+        "subText": {
+          "en": "1961–1970 (379 apps)",
+          "ar": "1961–1970 (379 مباراة)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "JG"
+        },
+        "stat": {
+          "en": "266 goals",
+          "ar": "266 هدفًا"
+        }
+      },
+      {
+        "answerKey": "bobby_smith",
+        "name": {
+          "en": "Bobby Smith",
+          "ar": "بوبي سميث"
+        },
+        "subText": {
+          "en": "1955–1964 (317 apps)",
+          "ar": "1955–1964 (317 مباراة)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BS"
+        },
+        "stat": {
+          "en": "208 goals",
+          "ar": "208 أهداف"
+        }
+      },
+      {
+        "answerKey": "martin_chivers",
+        "name": {
+          "en": "Martin Chivers",
+          "ar": "مارتن تشيفرز"
+        },
+        "subText": {
+          "en": "1968–1976 (367 apps)",
+          "ar": "1968–1976 (367 مباراة)"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "MC"
+        },
+        "stat": {
+          "en": "174 goals",
+          "ar": "174 هدفًا"
+        }
+      },
+      {
+        "answerKey": "son_heung_min",
+        "name": {
+          "en": "Son Heung-min",
+          "ar": "سون هيونغ مين"
+        },
+        "subText": {
+          "en": "2015–2025 (454 apps)",
+          "ar": "2015–2025 (454 مباراة)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/186.png",
+          "fallbackText": "SON"
+        },
+        "stat": {
+          "en": "173 goals",
+          "ar": "173 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Paris Saint-Germain icons by all-time official club goals (as of December 2026)",
+      "ar": "رتّب أساطير باريس سان جيرمان الخمسة حسب الأهداف الرسمية المسجلة مع النادي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official all-competition goals scored for Paris Saint-Germain",
+      "ar": "الأهداف الرسمية المسجلة في جميع البطولات مع باريس سان جيرمان"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "psg_goals_mbappe",
+        "name": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        },
+        "subText": {
+          "en": "France · 2017–2024",
+          "ar": "فرنسا · 2017–2024"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/278.png",
+          "fallbackText": "KM7"
+        },
+        "stat": {
+          "en": "256 Goals",
+          "ar": "256 هدفًا"
+        }
+      },
+      {
+        "answerKey": "psg_goals_cavani",
+        "name": {
+          "en": "Edinson Cavani",
+          "ar": "إدينسون كافاني"
+        },
+        "subText": {
+          "en": "Uruguay · 2013–2020",
+          "ar": "أوروغواي · 2013–2020"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Edinson_Cavani_2018.jpg/330px-Edinson_Cavani_2018.jpg",
+          "fallbackText": "EC7"
+        },
+        "stat": {
+          "en": "200 Goals",
+          "ar": "200 هدف"
+        }
+      },
+      {
+        "answerKey": "psg_goals_ibrahimovic",
+        "name": {
+          "en": "Zlatan Ibrahimović",
+          "ar": "زلاتان إبراهيموفيتش"
+        },
+        "subText": {
+          "en": "Sweden · 2012–2016",
+          "ar": "السويد · 2012–2016"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Zlatan_Ibrahimovi%C4%87_nyc.jpg/330px-Zlatan_Ibrahimovi%C4%87_nyc.jpg",
+          "fallbackText": "IBRA"
+        },
+        "stat": {
+          "en": "156 Goals",
+          "ar": "156 هدفًا"
+        }
+      },
+      {
+        "answerKey": "psg_goals_neymar",
+        "name": {
+          "en": "Neymar Jr.",
+          "ar": "نيمار جونيور"
+        },
+        "subText": {
+          "en": "Brazil · 2017–2023",
+          "ar": "البرازيل · 2017–2023"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg/330px-Neymar_Jr._with_Al_Hilal%2C_3_October_2023_-_03_%28cropped%29.jpg",
+          "fallbackText": "NJ10"
+        },
+        "stat": {
+          "en": "118 Goals",
+          "ar": "118 هدفًا"
+        }
+      },
+      {
+        "answerKey": "psg_goals_pauleta",
+        "name": {
+          "en": "Pauleta",
+          "ar": "باوليتا"
+        },
+        "subText": {
+          "en": "Portugal · 2003–2008",
+          "ar": "البرتغال · 2003–2008"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "PAU"
+        },
+        "stat": {
+          "en": "109 Goals",
+          "ar": "109 أهداف"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Manchester City stars by all-time official club goals (as of December 2026)",
+      "ar": "رتّب نجوم مانشستر سيتي الخمسة حسب الأهداف الرسمية المسجلة مع النادي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official all-competition goals scored for Manchester City",
+      "ar": "الأهداف الرسمية المسجلة في جميع البطولات مع مانشستر سيتي"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "mcfc_goals_aguero",
+        "name": {
+          "en": "Sergio Agüero",
+          "ar": "سيرخيو أغويرو"
+        },
+        "subText": {
+          "en": "Argentina · 2011–2021",
+          "ar": "الأرجنتين · 2011–2021"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Ag%C3%BCero_in_2018.jpg/330px-Ag%C3%BCero_in_2018.jpg",
+          "fallbackText": "KUN"
+        },
+        "stat": {
+          "en": "260 Goals",
+          "ar": "260 هدفًا"
+        }
+      },
+      {
+        "answerKey": "mcfc_goals_haaland",
+        "name": {
+          "en": "Erling Haaland",
+          "ar": "إيرلينغ هالاند"
+        },
+        "subText": {
+          "en": "Norway · 2022–Present",
+          "ar": "النرويج · 2022–الآن"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH9"
+        },
+        "stat": {
+          "en": "181 Goals",
+          "ar": "181 هدفًا"
+        }
+      },
+      {
+        "answerKey": "mcfc_goals_brook",
+        "name": {
+          "en": "Eric Brook",
+          "ar": "إريك بروك"
+        },
+        "subText": {
+          "en": "England · 1927–1940",
+          "ar": "إنجلترا · 1927–1940"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "EB"
+        },
+        "stat": {
+          "en": "177 Goals",
+          "ar": "177 هدفًا"
+        }
+      },
+      {
+        "answerKey": "mcfc_goals_johnson",
+        "name": {
+          "en": "Tommy Johnson",
+          "ar": "تومي جونسون"
+        },
+        "subText": {
+          "en": "England · 1919–1930",
+          "ar": "إنجلترا · 1919–1930"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "TJ"
+        },
+        "stat": {
+          "en": "166 Goals",
+          "ar": "166 هدفًا"
+        }
+      },
+      {
+        "answerKey": "mcfc_goals_bell",
+        "name": {
+          "en": "Colin Bell",
+          "ar": "كولين بيل"
+        },
+        "subText": {
+          "en": "England · 1966–1979",
+          "ar": "إنجلترا · 1966–1979"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/25907.png",
+          "fallbackText": "BEL"
+        },
+        "stat": {
+          "en": "153 Goals",
+          "ar": "153 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 European giants by UEFA Champions League / European Cup semi-final appearances (as of December 2026)",
+      "ar": "رتّب الأندية الأوروبية الخمسة حسب عدد مرات الوصول إلى نصف نهائي دوري أبطال أوروبا وكأس أوروبا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Total European Cup / UEFA Champions League semi-finals reached (through 2025–26)",
+      "ar": "إجمالي المشاركات في نصف نهائي كأس أوروبا ودوري أبطال أوروبا (حتى موسم 2025–26)"
+    },
+    "category": "clubs",
+    "answers": [
+      {
+        "answerKey": "ucl_sf_real_madrid",
+        "name": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "subText": {
+          "en": "Madrid, Spain",
+          "ar": "مدريد، إسبانيا"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "33 Semi-Finals",
+          "ar": "33 مشاركةً"
+        }
+      },
+      {
+        "answerKey": "ucl_sf_bayern_munich",
+        "name": {
+          "en": "Bayern Munich",
+          "ar": "بايرن ميونخ"
+        },
+        "subText": {
+          "en": "Munich, Germany",
+          "ar": "ميونخ، ألمانيا"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "22 Semi-Finals",
+          "ar": "22 مشاركةً"
+        }
+      },
+      {
+        "answerKey": "ucl_sf_barcelona",
+        "name": {
+          "en": "FC Barcelona",
+          "ar": "برشلونة"
+        },
+        "subText": {
+          "en": "Barcelona, Spain",
+          "ar": "برشلونة، إسبانيا"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "17 Semi-Finals",
+          "ar": "17 مشاركةً"
+        }
+      },
+      {
+        "answerKey": "ucl_sf_ac_milan",
+        "name": {
+          "en": "AC Milan",
+          "ar": "إيه سي ميلان"
+        },
+        "subText": {
+          "en": "Milan, Italy",
+          "ar": "ميلانو، إيطاليا"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/489.png",
+          "fallbackText": "MIL"
+        },
+        "stat": {
+          "en": "13 Semi-Finals",
+          "ar": "13 مشاركةً"
+        }
+      },
+      {
+        "answerKey": "ucl_sf_liverpool",
+        "name": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        },
+        "subText": {
+          "en": "Liverpool, England",
+          "ar": "ليفربول، إنجلترا"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
+          "fallbackText": "LIV"
+        },
+        "stat": {
+          "en": "12 Semi-Finals",
+          "ar": "12 مشاركةً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 European nations by all-time UEFA EURO tournament goals scored",
+      "ar": "رتّب المنتخبات الأوروبية الخمسة حسب إجمالي الأهداف المسجلة في نهائيات أمم أوروبا"
+    },
+    "subtitle": {
+      "en": "Cumulative goals scored across UEFA European Championship finals tournaments (1960–2024)",
+      "ar": "إجمالي الأهداف المسجلة في نهائيات بطولة أمم أوروبا (1960–2024)"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "euro_goals_germany",
+        "name": {
+          "en": "Germany",
+          "ar": "ألمانيا"
+        },
+        "subText": {
+          "en": "58 Matches Played",
+          "ar": "58 مباراةً"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/de.png",
+          "fallbackText": "GER"
+        },
+        "stat": {
+          "en": "89 Goals",
+          "ar": "89 هدفًا"
+        }
+      },
+      {
+        "answerKey": "euro_goals_spain",
+        "name": {
+          "en": "Spain",
+          "ar": "إسبانيا"
+        },
+        "subText": {
+          "en": "53 Matches Played",
+          "ar": "53 مباراةً"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/es.png",
+          "fallbackText": "ESP"
+        },
+        "stat": {
+          "en": "83 Goals",
+          "ar": "83 هدفًا"
+        }
+      },
+      {
+        "answerKey": "euro_goals_netherlands",
+        "name": {
+          "en": "Netherlands",
+          "ar": "هولندا"
+        },
+        "subText": {
+          "en": "45 Matches Played",
+          "ar": "45 مباراةً"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/nl.png",
+          "fallbackText": "NED"
+        },
+        "stat": {
+          "en": "75 Goals",
+          "ar": "75 هدفًا"
+        }
+      },
+      {
+        "answerKey": "euro_goals_france",
+        "name": {
+          "en": "France",
+          "ar": "فرنسا"
+        },
+        "subText": {
+          "en": "49 Matches Played",
+          "ar": "49 مباراةً"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/fr.png",
+          "fallbackText": "FRA"
+        },
+        "stat": {
+          "en": "73 Goals",
+          "ar": "73 هدفًا"
+        }
+      },
+      {
+        "answerKey": "euro_goals_portugal",
+        "name": {
+          "en": "Portugal",
+          "ar": "البرتغال"
+        },
+        "subText": {
+          "en": "44 Matches Played",
+          "ar": "44 مباراةً"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/pt.png",
+          "fallbackText": "POR"
+        },
+        "stat": {
+          "en": "61 Goals",
+          "ar": "61 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 FIFA World Cup Final matches by highest official stadium attendance (as of December 2026)",
+      "ar": "رتّب نهائيات كأس العالم الخمسة حسب أعلى حضور جماهيري رسمي في الملعب (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official FIFA reported attendance in the single-match World Cup Final",
+      "ar": "الحضور الجماهيري الرسمي المعتمد من فيفا في المباراة النهائية لكأس العالم"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "wc_final_att_1986",
+        "name": {
+          "en": "1986 Final (Argentina vs. West Germany)",
+          "ar": "نهائي 1986 (الأرجنتين ضد ألمانيا الغربية)"
+        },
+        "subText": {
+          "en": "Estadio Azteca, Mexico City",
+          "ar": "ملعب أزتيكا، مكسيكو سيتي"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1F"
+        },
+        "stat": {
+          "en": "114,600 Fans",
+          "ar": "114,600 متفرج"
+        }
+      },
+      {
+        "answerKey": "wc_final_att_1970",
+        "name": {
+          "en": "1970 Final (Brazil vs. Italy)",
+          "ar": "نهائي 1970 (البرازيل ضد إيطاليا)"
+        },
+        "subText": {
+          "en": "Estadio Azteca, Mexico City",
+          "ar": "ملعب أزتيكا، مكسيكو سيتي"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1F"
+        },
+        "stat": {
+          "en": "107,412 Fans",
+          "ar": "107,412 متفرجًا"
+        }
+      },
+      {
+        "answerKey": "wc_final_att_1966",
+        "name": {
+          "en": "1966 Final (England vs. West Germany)",
+          "ar": "نهائي 1966 (إنجلترا ضد ألمانيا الغربية)"
+        },
+        "subText": {
+          "en": "Wembley Stadium, London",
+          "ar": "ملعب ويمبلي، لندن"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1F"
+        },
+        "stat": {
+          "en": "96,924 Fans",
+          "ar": "96,924 متفرجًا"
+        }
+      },
+      {
+        "answerKey": "wc_final_att_1994",
+        "name": {
+          "en": "1994 Final (Brazil vs. Italy)",
+          "ar": "نهائي 1994 (البرازيل ضد إيطاليا)"
+        },
+        "subText": {
+          "en": "Rose Bowl, Pasadena",
+          "ar": "ملعب روز بول، باسادينا"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "1F"
+        },
+        "stat": {
+          "en": "94,194 Fans",
+          "ar": "94,194 متفرجًا"
+        }
+      },
+      {
+        "answerKey": "wc_final_att_2026",
+        "name": {
+          "en": "2026 Final (Spain vs. Argentina)",
+          "ar": "نهائي 2026 (إسبانيا ضد الأرجنتين)"
+        },
+        "subText": {
+          "en": "MetLife Stadium, New Jersey",
+          "ar": "ملعب ميتلايف، نيوجيرسي"
+        },
+        "media": {
+          "type": "tournament",
+          "fallbackText": "2F"
+        },
+        "stat": {
+          "en": "80,663 Fans",
+          "ar": "80,663 متفرجًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 South American nations by Copa América top-two finishes (as of December 2026)",
+      "ar": "رتّب هذه المنتخبات الأمريكية الجنوبية الخمسة حسب مرات احتلال المركزين الأول أو الثاني في كوبا أمريكا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Combined titles and runner-up finishes across the South American Championship and Copa América",
+      "ar": "مجموع مرات التتويج والوصافة في بطولة أمريكا الجنوبية وكوبا أمريكا"
+    },
+    "category": "competitions",
+    "answers": [
+      {
+        "answerKey": "argentina",
+        "name": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        },
+        "subText": {
+          "en": "16 titles, 14 runners-up",
+          "ar": "16 لقبًا و14 وصافة"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/ar.png",
+          "fallbackText": "ARG"
+        },
+        "stat": {
+          "en": "30 finishes",
+          "ar": "30 مرة"
+        }
+      },
+      {
+        "answerKey": "uruguay",
+        "name": {
+          "en": "Uruguay",
+          "ar": "الأوروغواي"
+        },
+        "subText": {
+          "en": "15 titles, 6 runners-up",
+          "ar": "15 لقبًا و6 وصافات"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/uy.png",
+          "fallbackText": "URU"
+        },
+        "stat": {
+          "en": "21 finishes",
+          "ar": "21 مرة"
+        }
+      },
+      {
+        "answerKey": "paraguay",
+        "name": {
+          "en": "Paraguay",
+          "ar": "باراغواي"
+        },
+        "subText": {
+          "en": "2 titles, 6 runners-up",
+          "ar": "لقبان و6 وصافات"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/py.png",
+          "fallbackText": "PAR"
+        },
+        "stat": {
+          "en": "8 finishes",
+          "ar": "8 مرات"
+        }
+      },
+      {
+        "answerKey": "chile",
+        "name": {
+          "en": "Chile",
+          "ar": "تشيلي"
+        },
+        "subText": {
+          "en": "2 titles, 4 runners-up",
+          "ar": "لقبان و4 وصافات"
+        },
+        "media": {
+          "type": "nation",
+          "primaryUrl": "https://flagcdn.com/w80/cl.png",
+          "fallbackText": "CHI"
+        },
+        "stat": {
+          "en": "6 finishes",
+          "ar": "6 مرات"
+        }
+      },
+      {
+        "answerKey": "peru",
+        "name": {
+          "en": "Peru",
+          "ar": "بيرو"
+        },
+        "subText": {
+          "en": "2 titles, 1 runner-up",
+          "ar": "لقبان ووصافة واحدة"
+        },
+        "media": {
+          "type": "nation",
+          "fallbackText": "PER"
+        },
+        "stat": {
+          "en": "3 finishes",
+          "ar": "3 مرات"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 La Liga team campaigns by league goals scored",
+      "ar": "رتّب هذه المواسم الخمسة لأندية الليغا حسب عدد الأهداف المسجلة في الدوري"
+    },
+    "subtitle": {
+      "en": "Total goals scored in a 38-match La Liga season",
+      "ar": "مجموع الأهداف المسجلة في موسم الليغا المكوّن من 38 جولة"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "real-madrid-2011-12",
+        "name": {
+          "en": "Real Madrid (2011–12)",
+          "ar": "ريال مدريد (2011–12)"
+        },
+        "subText": {
+          "en": "1st place (100 pts)",
+          "ar": "المركز الأول (100 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "121 goals",
+          "ar": "121 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2016-17",
+        "name": {
+          "en": "Barcelona (2016–17)",
+          "ar": "برشلونة (2016–17)"
+        },
+        "subText": {
+          "en": "2nd place (90 pts)",
+          "ar": "المركز الثاني (90 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "116 goals",
+          "ar": "116 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2012-13",
+        "name": {
+          "en": "Barcelona (2012–13)",
+          "ar": "برشلونة (2012–13)"
+        },
+        "subText": {
+          "en": "1st place (100 pts)",
+          "ar": "المركز الأول (100 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "115 goals",
+          "ar": "115 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2011-12",
+        "name": {
+          "en": "Barcelona (2011–12)",
+          "ar": "برشلونة (2011–12)"
+        },
+        "subText": {
+          "en": "2nd place (91 pts)",
+          "ar": "المركز الثاني (91 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "114 goals",
+          "ar": "114 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2015-16",
+        "name": {
+          "en": "Barcelona (2015–16)",
+          "ar": "برشلونة (2015–16)"
+        },
+        "subText": {
+          "en": "1st place (91 pts)",
+          "ar": "المركز الأول (91 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "112 goals",
+          "ar": "112 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Bayern Munich Bundesliga seasons by league goals scored (as of December 2026)",
+      "ar": "رتّب هذه المواسم الخمسة لبايرن ميونخ في البوندسليغا حسب عدد الأهداف المسجلة (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Total goals scored by Bayern Munich in a 34-match Bundesliga campaign",
+      "ar": "مجموع أهداف بايرن ميونخ في موسم البوندسليغا المكوّن من 34 جولة"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "bayern-2025-26",
+        "name": {
+          "en": "Bayern Munich (2025–26)",
+          "ar": "بايرن ميونخ (2025–26)"
+        },
+        "subText": {
+          "en": "Champions (89 pts)",
+          "ar": "البطل (89 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "122 goals",
+          "ar": "122 هدفًا"
+        }
+      },
+      {
+        "answerKey": "bayern-1971-72",
+        "name": {
+          "en": "Bayern Munich (1971–72)",
+          "ar": "بايرن ميونخ (1971–72)"
+        },
+        "subText": {
+          "en": "Champions (55 pts, 2-pt era)",
+          "ar": "البطل (55 نقطة، نظام النقطتين)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "101 goals",
+          "ar": "101 هدف"
+        }
+      },
+      {
+        "answerKey": "bayern-2019-20",
+        "name": {
+          "en": "Bayern Munich (2019–20)",
+          "ar": "بايرن ميونخ (2019–20)"
+        },
+        "subText": {
+          "en": "Champions (82 pts)",
+          "ar": "البطل (82 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "100 goals",
+          "ar": "100 هدف"
+        }
+      },
+      {
+        "answerKey": "bayern-2020-21",
+        "name": {
+          "en": "Bayern Munich (2020–21)",
+          "ar": "بايرن ميونخ (2020–21)"
+        },
+        "subText": {
+          "en": "Champions (78 pts)",
+          "ar": "البطل (78 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "99 goals",
+          "ar": "99 هدفًا"
+        }
+      },
+      {
+        "answerKey": "bayern-2012-13",
+        "name": {
+          "en": "Bayern Munich (2012–13)",
+          "ar": "بايرن ميونخ (2012–13)"
+        },
+        "subText": {
+          "en": "Champions (91 pts)",
+          "ar": "البطل (91 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "98 goals",
+          "ar": "98 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Arsenal Premier League seasons by final league points (as of December 2026)",
+      "ar": "رتّب هذه المواسم الخمسة لأرسنال في البريميرليغ حسب رصيد النقاط النهائي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Final points tally in a 38-match Premier League season",
+      "ar": "الرصيد النهائي للنقاط في موسم البريميرليغ المكوّن من 38 جولة"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "arsenal-2003-04",
+        "name": {
+          "en": "Arsenal (2003–04)",
+          "ar": "أرسنال (2003–04)"
+        },
+        "subText": {
+          "en": "1st place (Champions)",
+          "ar": "المركز الأول (البطل)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "90 points",
+          "ar": "90 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2023-24",
+        "name": {
+          "en": "Arsenal (2023–24)",
+          "ar": "أرسنال (2023–24)"
+        },
+        "subText": {
+          "en": "2nd place",
+          "ar": "المركز الثاني"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "89 points",
+          "ar": "89 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2001-02",
+        "name": {
+          "en": "Arsenal (2001–02)",
+          "ar": "أرسنال (2001–02)"
+        },
+        "subText": {
+          "en": "1st place (Champions)",
+          "ar": "المركز الأول (البطل)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "87 points",
+          "ar": "87 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2025-26",
+        "name": {
+          "en": "Arsenal (2025–26)",
+          "ar": "أرسنال (2025–26)"
+        },
+        "subText": {
+          "en": "1st place (Champions)",
+          "ar": "المركز الأول (البطل)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "85 points",
+          "ar": "85 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2022-23",
+        "name": {
+          "en": "Arsenal (2022–23)",
+          "ar": "أرسنال (2022–23)"
+        },
+        "subText": {
+          "en": "2nd place",
+          "ar": "المركز الثاني"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "84 points",
+          "ar": "84 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Robert Lewandowski club seasons by all-competition goals (as of December 2026)",
+      "ar": "رتّب هذه المواسم الخمسة لروبرت ليفاندوفسكي مع الأندية حسب أهدافه في جميع البطولات (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official club goals across all competitions in a single season",
+      "ar": "أهدافه الرسمية مع النادي في جميع المسابقات خلال موسم واحد"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "lewandowski-2019-20",
+        "name": {
+          "en": "2019–20 (Bayern Munich)",
+          "ar": "2019–20 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "47 appearances",
+          "ar": "47 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH"
+        },
+        "stat": {
+          "en": "55 goals",
+          "ar": "55 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2021-22",
+        "name": {
+          "en": "2021–22 (Bayern Munich)",
+          "ar": "2021–22 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "46 appearances",
+          "ar": "46 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH9"
+        },
+        "stat": {
+          "en": "50 goals",
+          "ar": "50 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2020-21",
+        "name": {
+          "en": "2020–21 (Bayern Munich)",
+          "ar": "2020–21 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "40 appearances",
+          "ar": "40 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH9"
+        },
+        "stat": {
+          "en": "48 goals",
+          "ar": "48 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2016-17",
+        "name": {
+          "en": "2016–17 (Bayern Munich)",
+          "ar": "2016–17 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "47 appearances",
+          "ar": "47 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "43 goals",
+          "ar": "43 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2015-16",
+        "name": {
+          "en": "2015–16 (Bayern Munich)",
+          "ar": "2015–16 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "51 appearances",
+          "ar": "51 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "42 goals",
+          "ar": "42 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Real Madrid icons by all-time official club appearances (as of December 2026)",
+      "ar": "رتّب نجوم ريال مدريد الخمسة هؤلاء حسب عدد المباريات الرسمية مع النادي عبر التاريخ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official appearances across all competitions",
+      "ar": "إجمالي المشاركات الرسمية في جميع البطولات"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "raul-gonzalez",
+        "name": {
+          "en": "Raúl González",
+          "ar": "راؤول غونزاليس"
+        },
+        "subText": {
+          "en": "1994–2010",
+          "ar": "1994–2010"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/291713.png",
+          "fallbackText": "RG7"
+        },
+        "stat": {
+          "en": "741 apps",
+          "ar": "741 مباراة"
+        }
+      },
+      {
+        "answerKey": "iker-casillas",
+        "name": {
+          "en": "Iker Casillas",
+          "ar": "إيكر كاسياس"
+        },
+        "subText": {
+          "en": "1999–2015",
+          "ar": "1999–2015"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Iker_Casillas_2015.jpg/330px-Iker_Casillas_2015.jpg",
+          "fallbackText": "IK1"
+        },
+        "stat": {
+          "en": "725 apps",
+          "ar": "725 مباراة"
+        }
+      },
+      {
+        "answerKey": "manolo-sanchis",
+        "name": {
+          "en": "Manolo Sanchís",
+          "ar": "مانولو سانشيس"
+        },
+        "subText": {
+          "en": "1983–2001",
+          "ar": "1983–2001"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "MS"
+        },
+        "stat": {
+          "en": "710 apps",
+          "ar": "710 مباريات"
+        }
+      },
+      {
+        "answerKey": "sergio-ramos",
+        "name": {
+          "en": "Sergio Ramos",
+          "ar": "سيرخيو راموس"
+        },
+        "subText": {
+          "en": "2005–2021",
+          "ar": "2005–2021"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Sergio_Ramos_2018.jpg/330px-Sergio_Ramos_2018.jpg",
+          "fallbackText": "SR"
+        },
+        "stat": {
+          "en": "671 apps",
+          "ar": "671 مباراة"
+        }
+      },
+      {
+        "answerKey": "karim-benzema",
+        "name": {
+          "en": "Karim Benzema",
+          "ar": "كريم بنزيما"
+        },
+        "subText": {
+          "en": "2009–2023",
+          "ar": "2009–2023"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/759.png",
+          "fallbackText": "KB9"
+        },
+        "stat": {
+          "en": "648 apps",
+          "ar": "648 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 FC Barcelona icons by all-time official club appearances",
+      "ar": "رتّب نجوم برشلونة الخمسة هؤلاء حسب عدد المباريات الرسمية مع النادي عبر التاريخ"
+    },
+    "subtitle": {
+      "en": "Official appearances across all competitions",
+      "ar": "إجمالي المشاركات الرسمية في جميع البطولات"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "lionel-messi",
+        "name": {
+          "en": "Lionel Messi",
+          "ar": "ليونيل ميسي"
+        },
+        "subText": {
+          "en": "2004–2021",
+          "ar": "2004–2021"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+          "fallbackText": "LM10"
+        },
+        "stat": {
+          "en": "778 apps",
+          "ar": "778 مباراة"
+        }
+      },
+      {
+        "answerKey": "xavi-hernandez",
+        "name": {
+          "en": "Xavi Hernández",
+          "ar": "تشافي هيرنانديز"
+        },
+        "subText": {
+          "en": "1998–2015",
+          "ar": "1998–2015"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_%28cropped%29.jpg/330px-Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_%28cropped%29.jpg",
+          "fallbackText": "X6"
+        },
+        "stat": {
+          "en": "767 apps",
+          "ar": "767 مباراة"
+        }
+      },
+      {
+        "answerKey": "sergio-busquets",
+        "name": {
+          "en": "Sergio Busquets",
+          "ar": "سيرخيو بوسكيتس"
+        },
+        "subText": {
+          "en": "2008–2023",
+          "ar": "2008–2023"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/144.png",
+          "fallbackText": "BUS"
+        },
+        "stat": {
+          "en": "722 apps",
+          "ar": "722 مباراة"
+        }
+      },
+      {
+        "answerKey": "andres-iniesta",
+        "name": {
+          "en": "Andrés Iniesta",
+          "ar": "أندريس إنييستا"
+        },
+        "subText": {
+          "en": "2002–2018",
+          "ar": "2002–2018"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg/330px-Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg",
+          "fallbackText": "AI8"
+        },
+        "stat": {
+          "en": "674 apps",
+          "ar": "674 مباراة"
+        }
+      },
+      {
+        "answerKey": "gerard-pique",
+        "name": {
+          "en": "Gerard Piqué",
+          "ar": "جيرارد بيكيه"
+        },
+        "subText": {
+          "en": "2008–2022",
+          "ar": "2008–2022"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Gerard_Piqu%C3%A9_Euro_2012_vs_France_01.jpg/330px-Gerard_Piqu%C3%A9_Euro_2012_vs_France_01.jpg",
+          "fallbackText": "PIQ"
+        },
+        "stat": {
+          "en": "616 apps",
+          "ar": "616 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Manchester United icons by all-time official club appearances",
+      "ar": "رتّب نجوم مانشستر يونايتد الخمسة هؤلاء حسب عدد المباريات الرسمية مع النادي عبر التاريخ"
+    },
+    "subtitle": {
+      "en": "Official appearances across all competitions",
+      "ar": "إجمالي المشاركات الرسمية في جميع البطولات"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "ryan-giggs",
+        "name": {
+          "en": "Ryan Giggs",
+          "ar": "رايان غيغز"
+        },
+        "subText": {
+          "en": "1991–2014",
+          "ar": "1991–2014"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/teams/211.png",
+          "fallbackText": "GIG"
+        },
+        "stat": {
+          "en": "963 apps",
+          "ar": "963 مباراة"
+        }
+      },
+      {
+        "answerKey": "bobby-charlton",
+        "name": {
+          "en": "Bobby Charlton",
+          "ar": "بوبي تشارلتون"
+        },
+        "subText": {
+          "en": "1956–1973",
+          "ar": "1956–1973"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BC"
+        },
+        "stat": {
+          "en": "758 apps",
+          "ar": "758 مباراة"
+        }
+      },
+      {
+        "answerKey": "paul-scholes",
+        "name": {
+          "en": "Paul Scholes",
+          "ar": "بول سكولز"
+        },
+        "subText": {
+          "en": "1994–2013",
+          "ar": "1994–2013"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/P_Scholes.jpg/330px-P_Scholes.jpg",
+          "fallbackText": "SCH"
+        },
+        "stat": {
+          "en": "718 apps",
+          "ar": "718 مباراة"
+        }
+      },
+      {
+        "answerKey": "bill-foulkes",
+        "name": {
+          "en": "Bill Foulkes",
+          "ar": "بيل فولكس"
+        },
+        "subText": {
+          "en": "1952–1970",
+          "ar": "1952–1970"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "BF"
+        },
+        "stat": {
+          "en": "688 apps",
+          "ar": "688 مباراة"
+        }
+      },
+      {
+        "answerKey": "gary-neville",
+        "name": {
+          "en": "Gary Neville",
+          "ar": "غاري نيفيل"
+        },
+        "subText": {
+          "en": "1992–2011",
+          "ar": "1992–2011"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "GN"
+        },
+        "stat": {
+          "en": "602 apps",
+          "ar": "602 مباراة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Liverpool FC icons by all-time official club appearances (as of December 2026)",
+      "ar": "رتّب نجوم ليفربول الخمسة هؤلاء حسب عدد المباريات الرسمية مع النادي عبر التاريخ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official appearances across all competitions",
+      "ar": "إجمالي المشاركات الرسمية في جميع البطولات"
+    },
+    "category": "players",
+    "answers": [
+      {
+        "answerKey": "ian-callaghan",
+        "name": {
+          "en": "Ian Callaghan",
+          "ar": "إيان كالاغان"
+        },
+        "subText": {
+          "en": "1960–1978",
+          "ar": "1960–1978"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "IC"
+        },
+        "stat": {
+          "en": "857 apps",
+          "ar": "857 مباراة"
+        }
+      },
+      {
+        "answerKey": "jamie-carragher",
+        "name": {
+          "en": "Jamie Carragher",
+          "ar": "جيمي كاراغر"
+        },
+        "subText": {
+          "en": "1996–2013",
+          "ar": "1996–2013"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Football_against_poverty_2014_-_Jamie_Carragher_%28cropped%29.jpg/330px-Football_against_poverty_2014_-_Jamie_Carragher_%28cropped%29.jpg",
+          "fallbackText": "CAR23"
+        },
+        "stat": {
+          "en": "737 apps",
+          "ar": "737 مباراة"
+        }
+      },
+      {
+        "answerKey": "steven-gerrard",
+        "name": {
+          "en": "Steven Gerrard",
+          "ar": "ستيفن جيرارد"
+        },
+        "subText": {
+          "en": "1998–2015",
+          "ar": "1998–2015"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Steven_Gerrard_2018.jpg/330px-Steven_Gerrard_2018.jpg",
+          "fallbackText": "SG8"
+        },
+        "stat": {
+          "en": "710 apps",
+          "ar": "710 مباريات"
+        }
+      },
+      {
+        "answerKey": "ian-rush",
+        "name": {
+          "en": "Ian Rush",
+          "ar": "إيان راش"
+        },
+        "subText": {
+          "en": "1980–1987, 1988–1996",
+          "ar": "1980–1987، 1988–1996"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Ian_Rush_2011.jpg/330px-Ian_Rush_2011.jpg",
+          "fallbackText": "RUSH"
+        },
+        "stat": {
+          "en": "660 apps",
+          "ar": "660 مباراة"
+        }
+      },
+      {
+        "answerKey": "phil-neal",
+        "name": {
+          "en": "Phil Neal",
+          "ar": "فيل نيل"
+        },
+        "subText": {
+          "en": "1974–1985",
+          "ar": "1974–1985"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "PN"
+        },
+        "stat": {
+          "en": "650 apps",
+          "ar": "650 مباراة"
+        }
+      }
+    ]
+  }
+]

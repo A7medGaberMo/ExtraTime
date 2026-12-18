@@ -2,7 +2,11 @@
   {
     "title": {
       "en": "Rank these 5 Premier League seasons by total points won",
-      "ar": "رتّب مواسم البريميرليج الخمسة حسب عدد النقاط المحصودة"
+      "ar": "رتّب مواسم البريميرليغ الخمسة حسب عدد النقاط المحصودة"
+    },
+    "subtitle": {
+      "en": "Premier League era points tally (38-game season)",
+      "ar": "إجمالي النقاط في موسم واحد (38 جولة)"
     },
     "category": "seasons",
     "answers": [
@@ -106,113 +110,16 @@
           "ar": "كونتي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League era points tally (38-game season)",
-      "ar": "إجمالي النقاط في موسم واحد (38 جولة)"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 Premier League club-seasons by goals scored",
-      "ar": "رتّب مواسم البريميرليج الخمسة حسب عدد الأهداف المسجلة في الدوري"
-    },
-    "category": "seasons",
-    "answers": [
-      {
-        "answerKey": "pl_gl_mcfc18",
-        "name": {
-          "en": "Manchester City 2017–18",
-          "ar": "مانشستر سيتي 2017–18"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "MC"
-        },
-        "stat": {
-          "en": "106 Goals",
-          "ar": "106 أهداف"
-        }
-      },
-      {
-        "answerKey": "pl_gl_cfc10",
-        "name": {
-          "en": "Chelsea 2009–10",
-          "ar": "تشيلسي 2009–10"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
-          "fallbackText": "CHE"
-        },
-        "stat": {
-          "en": "103 Goals",
-          "ar": "103 أهداف"
-        },
-        "subText": {
-          "en": "Carlo Ancelotti champion",
-          "ar": "بطل الدوري (أنشيلوتي)"
-        }
-      },
-      {
-        "answerKey": "pl_gl_mcfc20",
-        "name": {
-          "en": "Manchester City 2019–20",
-          "ar": "مانشستر سيتي 2019–20"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "MC"
-        },
-        "stat": {
-          "en": "102 Goals",
-          "ar": "102 هدف"
-        }
-      },
-      {
-        "answerKey": "pl_gl_mcfc19",
-        "name": {
-          "en": "Manchester City 2018–19",
-          "ar": "مانشستر سيتي 2018–19"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "MC"
-        },
-        "stat": {
-          "en": "95 Goals",
-          "ar": "95 هدفًا"
-        }
-      },
-      {
-        "answerKey": "pl_gl_lfc22",
-        "name": {
-          "en": "Liverpool 2021–22",
-          "ar": "ليفربول 2021–22"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
-          "fallbackText": "LIV"
-        },
-        "stat": {
-          "en": "94 Goals",
-          "ar": "94 هدفًا"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Most prolific league campaigns in Premier League history",
-      "ar": "أعلى المواسم تهديفيًا في تاريخ الدوري الإنجليزي الممتاز"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Premier League club-seasons by goal difference",
-      "ar": "رتّب مواسم البريميرليج الخمسة حسب فارق الأهداف (+/-)"
+      "ar": "رتّب مواسم البريميرليغ الخمسة حسب فارق الأهداف (+/-)"
+    },
+    "subtitle": {
+      "en": "Highest single-season goal differences in Premier League history",
+      "ar": "أعلى فارق أهداف مسجل في موسم واحد بالبريميرليغ"
     },
     "category": "seasons",
     "answers": [
@@ -296,16 +203,16 @@
           "ar": "+67 فارق أهداف"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Highest single-season goal differences in Premier League history",
-      "ar": "أعلى فارق أهداف مسجل في موسم واحد بالبريميرليج"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 team-seasons by total goals scored in a Premier League campaign",
-      "ar": "رتّب مواسم الفرق الخمسة حسب عدد الأهداف المسجلة في موسم واحد بالبريميرليج"
+      "ar": "رتّب مواسم الفرق الخمسة حسب عدد الأهداف المسجلة في موسم واحد بالبريميرليغ"
+    },
+    "subtitle": {
+      "en": "Total goals scored in a single 38-game Premier League season",
+      "ar": "إجمالي الأهداف المسجلة في موسم واحد بالدوري الإنجليزي (38 مباراة)"
     },
     "category": "seasons",
     "answers": [
@@ -398,23 +305,23 @@
         },
         "stat": {
           "en": "99 Goals",
-          "ar": "99 هدفًا"
+          "ar": "99 هدفاً"
         },
         "subText": {
           "en": "Pep Guardiola Champions",
           "ar": "بطل الدوري مع بيب غوارديولا"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total goals scored in a single 38-game Premier League season",
-      "ar": "إجمالي الأهداف المسجلة في موسم واحد بالدوري الإنجليزي (38 مباراة)"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 team-seasons by fewest goals conceded in the Premier League (best defense first)",
-      "ar": "رتّب مواسم الفرق الخمسة حسب أقل عدد أهداف مستقبلة في البريميرليج (الدفاع الأفضل أولاً)"
+      "ar": "رتّب مواسم الفرق الخمسة حسب أقل عدد أهداف مستقبلة في البريميرليغ (الدفاع الأفضل أولاً)"
+    },
+    "subtitle": {
+      "en": "Fewest goals conceded across a full 38-game season",
+      "ar": "أقل عدد أهداف دخلت شباك الفريق طوال 38 مباراة"
     },
     "category": "seasons",
     "answers": [
@@ -431,7 +338,7 @@
         },
         "stat": {
           "en": "15 Goals Conceded",
-          "ar": "استقبل 15 هدفًا فقط"
+          "ar": "استقبل 15 هدفاً فقط"
         },
         "subText": {
           "en": "José Mourinho",
@@ -451,7 +358,7 @@
         },
         "stat": {
           "en": "17 Goals Conceded",
-          "ar": "استقبل 17 هدفًا فقط"
+          "ar": "استقبل 17 هدفاً فقط"
         },
         "subText": {
           "en": "Arsène Wenger Defense (Seaman, Adams)",
@@ -471,7 +378,7 @@
         },
         "stat": {
           "en": "22 Goals Conceded",
-          "ar": "استقبل 22 هدفًا"
+          "ar": "استقبل 22 هدفاً"
         },
         "subText": {
           "en": "Jürgen Klopp (Van Dijk & Alisson)",
@@ -491,7 +398,7 @@
         },
         "stat": {
           "en": "23 Goals Conceded",
-          "ar": "استقبل 23 هدفًا"
+          "ar": "استقبل 23 هدفاً"
         },
         "subText": {
           "en": "Pep Guardiola (Domestic Treble)",
@@ -511,23 +418,23 @@
         },
         "stat": {
           "en": "32 Goals Conceded",
-          "ar": "استقبل 32 هدفًا"
+          "ar": "استقبل 32 هدفاً"
         },
         "subText": {
           "en": "Pep Guardiola (Rúben Dias Era)",
           "ar": "بيب غوارديولا (حقبة روبن دياز)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Fewest goals conceded across a full 38-game season",
-      "ar": "أقل عدد أهداف دخلت شباك الفريق طوال 38 مباراة"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 European Treble-winning seasons by total goals scored in all competitions",
       "ar": "رتّب مواسم الثلاثية التاريخية الخمسة حسب إجمالي الأهداف المسجلة في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "League, Domestic Cup & Champions League winning campaigns",
+      "ar": "مواسم التتويج بالدوري والكأس ودوري أبطال أوروبا معًا"
     },
     "category": "seasons",
     "answers": [
@@ -544,7 +451,7 @@
         },
         "stat": {
           "en": "175 Goals",
-          "ar": "175 هدفًا"
+          "ar": "175 هدفاً"
         },
         "subText": {
           "en": "MSN Trio: Messi, Suárez, Neymar",
@@ -564,7 +471,7 @@
         },
         "stat": {
           "en": "159 Goals",
-          "ar": "159 هدفًا"
+          "ar": "159 هدفاً"
         },
         "subText": {
           "en": "Hans-Dieter Flick",
@@ -584,7 +491,7 @@
         },
         "stat": {
           "en": "158 Goals",
-          "ar": "158 هدفًا"
+          "ar": "158 هدفاً"
         },
         "subText": {
           "en": "Pep Guardiola (First Sextuple in History)",
@@ -604,7 +511,7 @@
         },
         "stat": {
           "en": "151 Goals",
-          "ar": "151 هدفًا"
+          "ar": "151 هدفاً"
         },
         "subText": {
           "en": "Pep Guardiola",
@@ -624,26 +531,46 @@
         },
         "stat": {
           "en": "99 Goals",
-          "ar": "99 هدفًا"
+          "ar": "99 هدفاً"
         },
         "subText": {
           "en": "José Mourinho (Milito, Sneijder, Eto'o)",
           "ar": "جوزيه مورينيو (ميليتو وسنايدر وإيتو)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "League, Domestic Cup & Champions League winning campaigns",
-      "ar": "مواسم التتويج بالدوري والكأس ودوري أبطال أوروبا معًا"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 team campaigns by total goals scored in a single Champions League season",
       "ar": "رتّب مواسم الفرق الخمسة حسب عدد الأهداف المسجلة في نسخة واحدة بدوري أبطال أوروبا"
     },
+    "subtitle": {
+      "en": "Total goals scored across the campaign (including qualifying play-offs)",
+      "ar": "إجمالي الأهداف المسجلة في البطولة (شاملاً الدور التمهيدي المؤهل)"
+    },
     "category": "seasons",
     "answers": [
+      {
+        "answerKey": "ucg_liv_18",
+        "name": {
+          "en": "Liverpool (2017–18)",
+          "ar": "ليفربول (2017–18)"
+        },
+        "subText": {
+          "en": "Salah, Mané & Firmino (Incl. Play-offs)",
+          "ar": "صلاح وماني وفيرمينو (شاملاً الملحق)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
+          "fallbackText": "LIV"
+        },
+        "stat": {
+          "en": "47 Goals",
+          "ar": "47 هدفاً"
+        }
+      },
       {
         "answerKey": "ucg_barca_00",
         "name": {
@@ -657,7 +584,7 @@
         },
         "stat": {
           "en": "45 Goals",
-          "ar": "45 هدفًا"
+          "ar": "45 هدفاً"
         }
       },
       {
@@ -673,7 +600,7 @@
         },
         "stat": {
           "en": "43 Goals",
-          "ar": "43 هدفًا"
+          "ar": "43 هدفاً"
         }
       },
       {
@@ -682,6 +609,10 @@
           "en": "Real Madrid (2013–14)",
           "ar": "ريال مدريد (2013–14)"
         },
+        "subText": {
+          "en": "La Décima",
+          "ar": "العاشرة (La Décima)"
+        },
         "media": {
           "type": "club",
           "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
@@ -689,31 +620,7 @@
         },
         "stat": {
           "en": "41 Goals",
-          "ar": "41 هدفًا"
-        },
-        "subText": {
-          "en": "La Décima",
-          "ar": "العاشرة (La Décima)"
-        }
-      },
-      {
-        "answerKey": "ucg_liv_18",
-        "name": {
-          "en": "Liverpool (2017–18)",
-          "ar": "ليفربول (2017–18)"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
-          "fallbackText": "LIV"
-        },
-        "stat": {
-          "en": "40 Goals",
-          "ar": "40 هدفًا"
-        },
-        "subText": {
-          "en": "Salah, Mané & Firmino",
-          "ar": "صلاح وماني وفيرمينو"
+          "ar": "41 هدفاً"
         }
       },
       {
@@ -722,6 +629,10 @@
           "en": "Paris Saint-Germain (2017–18)",
           "ar": "باريس سان جيرمان (2017–18)"
         },
+        "subText": {
+          "en": "Group Stage & Round of 16",
+          "ar": "دور المجموعات ودور الـ16"
+        },
         "media": {
           "type": "club",
           "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
@@ -729,136 +640,19 @@
         },
         "stat": {
           "en": "27 Goals",
-          "ar": "27 هدفًا"
-        },
-        "subText": {
-          "en": "Group Stage Campaign",
-          "ar": "دور المجموعات"
+          "ar": "27 هدفاً"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total goals scored from group stage through final",
-      "ar": "إجمالي الأهداف المسجلة من دور المجموعات حتى النهائي"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 club-seasons by total goals scored in a single Premier League campaign",
-      "ar": "رتّب مواسم الأندية الخمسة حسب عدد الأهداف المسجلة في موسم واحد بالدوري الإنجليزي الممتاز"
-    },
-    "category": "seasons",
-    "answers": [
-      {
-        "answerKey": "plsc_mancity_1718",
-        "name": {
-          "en": "Manchester City (2017–18)",
-          "ar": "مانشستر سيتي (2017–18)"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "MCI"
-        },
-        "stat": {
-          "en": "106 Goals",
-          "ar": "106 أهداف"
-        },
-        "subText": {
-          "en": "Centurions Season",
-          "ar": "موسم المئة نقطة"
-        }
-      },
-      {
-        "answerKey": "plsc_chelsea_0910",
-        "name": {
-          "en": "Chelsea (2009–10)",
-          "ar": "تشيلسي (2009–10)"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/49.png",
-          "fallbackText": "CHE"
-        },
-        "stat": {
-          "en": "103 Goals",
-          "ar": "103 أهداف"
-        },
-        "subText": {
-          "en": "Carlo Ancelotti",
-          "ar": "كارلو أنشيلوتي"
-        }
-      },
-      {
-        "answerKey": "plsc_liv_1314",
-        "name": {
-          "en": "Liverpool (2013–14)",
-          "ar": "ليفربول (2013–14)"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
-          "fallbackText": "LIV"
-        },
-        "stat": {
-          "en": "101 Goals",
-          "ar": "101 هدف"
-        },
-        "subText": {
-          "en": "Suárez & Sturridge Era",
-          "ar": "حقبة سواريز وستوريدج"
-        }
-      },
-      {
-        "answerKey": "plsc_manu_9900",
-        "name": {
-          "en": "Manchester United (1999–00)",
-          "ar": "مانشستر يونايتد (1999–00)"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/33.png",
-          "fallbackText": "MUN"
-        },
-        "stat": {
-          "en": "97 Goals",
-          "ar": "97 هدفًا"
-        },
-        "subText": {
-          "en": "Sir Alex Ferguson",
-          "ar": "السير أليكس فيرغسون"
-        }
-      },
-      {
-        "answerKey": "plsc_arsenal_0405",
-        "name": {
-          "en": "Arsenal (2004–05)",
-          "ar": "أرسنال (2004–05)"
-        },
-        "media": {
-          "type": "club",
-          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
-          "fallbackText": "ARS"
-        },
-        "stat": {
-          "en": "87 Goals",
-          "ar": "87 هدفًا"
-        },
-        "subText": {
-          "en": "Arsène Wenger",
-          "ar": "أرسين فينجر"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "38-match Premier League seasons",
-      "ar": "مواسم البريميرليج المكونة من 38 مباراة"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 clubs by goals scored in the 2025–26 Champions League",
       "ar": "رتّب الأندية الخمسة حسب الأهداف المسجلة في دوري أبطال أوروبا 2025–26"
+    },
+    "subtitle": {
+      "en": "All matches of the 2025–26 UEFA Champions League season",
+      "ar": "شامل جميع مباريات موسم 2025–26 بدوري الأبطال"
     },
     "category": "seasons",
     "answers": [
@@ -875,7 +669,7 @@
         },
         "stat": {
           "en": "43 Goals",
-          "ar": "43 هدفًا"
+          "ar": "43 هدفاً"
         }
       },
       {
@@ -891,7 +685,7 @@
         },
         "stat": {
           "en": "35 Goals",
-          "ar": "35 هدفًا"
+          "ar": "35 هدفاً"
         }
       },
       {
@@ -907,7 +701,7 @@
         },
         "stat": {
           "en": "33 Goals",
-          "ar": "33 هدفًا"
+          "ar": "33 هدفاً"
         }
       },
       {
@@ -923,7 +717,7 @@
         },
         "stat": {
           "en": "32 Goals",
-          "ar": "32 هدفًا"
+          "ar": "32 هدفاً"
         }
       },
       {
@@ -939,19 +733,19 @@
         },
         "stat": {
           "en": "30 Goals",
-          "ar": "30 هدفًا"
+          "ar": "30 هدفاً"
         }
       }
-    ],
-    "subtitle": {
-      "en": "All matches of the 2025–26 UEFA Champions League season",
-      "ar": "شامل جميع مباريات موسم 2025–26 بدوري الأبطال"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 clubs by average possession in the 2025–26 Champions League",
       "ar": "رتّب الأندية الخمسة حسب متوسط الاستحواذ في دوري أبطال أوروبا 2025–26"
+    },
+    "subtitle": {
+      "en": "Average ball possession percentage during the campaign",
+      "ar": "متوسط نسبة الاستحواذ على الكرة خلال مباريات البطولة"
     },
     "category": "seasons",
     "answers": [
@@ -1035,16 +829,16 @@
           "ar": "55.8% استحواذ"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Average ball possession percentage during the campaign",
-      "ar": "متوسط نسبة الاستحواذ على الكرة خلال مباريات البطولة"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 clubs by passing accuracy in the 2025–26 Champions League",
       "ar": "رتّب الأندية الخمسة حسب دقة التمرير في دوري أبطال أوروبا 2025–26"
+    },
+    "subtitle": {
+      "en": "Extremely close 2% margin between European pass masters",
+      "ar": "فروقات دقيقة جدًا بين أفضل أندية أوروبا في دقة التمرير"
     },
     "category": "seasons",
     "answers": [
@@ -1128,16 +922,16 @@
           "ar": "88.8% دقة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Extremely close 2% margin between European pass masters",
-      "ar": "فروقات دقيقة جدًا بين أفضل أندية أوروبا في دقة التمرير"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 clubs by tackles made in the 2025–26 Champions League",
-      "ar": "رتّب الأندية الخمسة حسب التدخلات الناجحة (التاكلينج) في دوري الأبطال 2025–26"
+      "ar": "رتّب الأندية الخمسة حسب التدخلات الناجحة (التدخلات الدفاعية) في دوري الأبطال 2025–26"
+    },
+    "subtitle": {
+      "en": "Total successful tackles across the 2025–26 tournament",
+      "ar": "إجمالي التدخلات الدفاعية طوال منافسات البطولة لموسم 2025–26"
     },
     "category": "seasons",
     "answers": [
@@ -1154,7 +948,7 @@
         },
         "stat": {
           "en": "261 Tackles",
-          "ar": "261 تدخلًا"
+          "ar": "261 تدخلاً"
         }
       },
       {
@@ -1170,7 +964,7 @@
         },
         "stat": {
           "en": "225 Tackles",
-          "ar": "225 تدخلًا"
+          "ar": "225 تدخلاً"
         }
       },
       {
@@ -1202,7 +996,7 @@
         },
         "stat": {
           "en": "178 Tackles",
-          "ar": "178 تدخلًا"
+          "ar": "178 تدخلاً"
         }
       },
       {
@@ -1218,19 +1012,19 @@
         },
         "stat": {
           "en": "177 Tackles",
-          "ar": "177 تدخلًا"
+          "ar": "177 تدخلاً"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total successful tackles across the 2025–26 tournament",
-      "ar": "إجمالي التدخلات الدفاعية طوال منافسات البطولة لموسم 2025–26"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 clubs by saves made in the 2025–26 Champions League",
       "ar": "رتّب الأندية الخمسة حسب عدد التصديات لحراس المرمى في دوري الأبطال 2025–26"
+    },
+    "subtitle": {
+      "en": "Total goalkeeper saves across the 2025–26 European campaign",
+      "ar": "إجمالي تصديات الحراس طوال مشوار البطولة لموسم 2025–26"
     },
     "category": "seasons",
     "answers": [
@@ -1247,7 +1041,7 @@
         },
         "stat": {
           "en": "73 Saves",
-          "ar": "73 تصديًا"
+          "ar": "73 تصدياً"
         }
       },
       {
@@ -1263,7 +1057,7 @@
         },
         "stat": {
           "en": "68 Saves",
-          "ar": "68 تصديًا"
+          "ar": "68 تصدياً"
         }
       },
       {
@@ -1279,7 +1073,7 @@
         },
         "stat": {
           "en": "58 Saves",
-          "ar": "58 تصديًا"
+          "ar": "58 تصدياً"
         }
       },
       {
@@ -1295,7 +1089,7 @@
         },
         "stat": {
           "en": "52 Saves",
-          "ar": "52 تصديًا"
+          "ar": "52 تصدياً"
         }
       },
       {
@@ -1311,19 +1105,19 @@
         },
         "stat": {
           "en": "48 Saves",
-          "ar": "48 تصديًا"
+          "ar": "48 تصدياً"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total goalkeeper saves across the 2025–26 European campaign",
-      "ar": "إجمالي تصديات الحراس طوال مشوار البطولة لموسم 2025–26"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 seasons of Mohamed Salah by Premier League goals scored",
       "ar": "رتّب مواسم محمد صلاح الخمسة حسب عدد أهدافه في الدوري الإنجليزي الممتاز"
+    },
+    "subtitle": {
+      "en": "Premier League goals with Liverpool",
+      "ar": "أهدافه في الدوري الإنجليزي بقميص ليفربول"
     },
     "category": "seasons",
     "answers": [
@@ -1340,7 +1134,7 @@
         },
         "stat": {
           "en": "32 Goals",
-          "ar": "32 هدفًا"
+          "ar": "32 هدفاً"
         },
         "subText": {
           "en": "Liverpool",
@@ -1360,7 +1154,7 @@
         },
         "stat": {
           "en": "23 Goals",
-          "ar": "23 هدفًا"
+          "ar": "23 هدفاً"
         },
         "subText": {
           "en": "Liverpool (Golden Boot & Playmaker)",
@@ -1380,7 +1174,7 @@
         },
         "stat": {
           "en": "22 Goals",
-          "ar": "22 هدفًا"
+          "ar": "22 هدفاً"
         },
         "subText": {
           "en": "Liverpool (Golden Boot)",
@@ -1400,7 +1194,7 @@
         },
         "stat": {
           "en": "19 Goals",
-          "ar": "19 هدفًا"
+          "ar": "19 هدفاً"
         },
         "subText": {
           "en": "Liverpool",
@@ -1420,23 +1214,23 @@
         },
         "stat": {
           "en": "18 Goals",
-          "ar": "18 هدفًا"
+          "ar": "18 هدفاً"
         },
         "subText": {
           "en": "Liverpool",
           "ar": "ليفربول"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League goals with Liverpool",
-      "ar": "أهدافه في الدوري الإنجليزي بقميص ليفربول"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 seasons of Harry Kane by Premier League goals scored",
       "ar": "رتّب مواسم هاري كين الخمسة حسب عدد أهدافه في الدوري الإنجليزي الممتاز"
+    },
+    "subtitle": {
+      "en": "Premier League goals with Tottenham Hotspur",
+      "ar": "أهدافه في الدوري الإنجليزي بقميص توتنهام هوتسبير"
     },
     "category": "seasons",
     "answers": [
@@ -1453,7 +1247,7 @@
         },
         "stat": {
           "en": "30 Goals",
-          "ar": "30 هدفًا"
+          "ar": "30 هدفاً"
         },
         "subText": {
           "en": "Tottenham Hotspur",
@@ -1473,7 +1267,7 @@
         },
         "stat": {
           "en": "29 Goals",
-          "ar": "29 هدفًا"
+          "ar": "29 هدفاً"
         },
         "subText": {
           "en": "Tottenham Hotspur (Golden Boot)",
@@ -1493,7 +1287,7 @@
         },
         "stat": {
           "en": "25 Goals",
-          "ar": "25 هدفًا"
+          "ar": "25 هدفاً"
         },
         "subText": {
           "en": "Tottenham Hotspur (Golden Boot)",
@@ -1513,7 +1307,7 @@
         },
         "stat": {
           "en": "23 Goals",
-          "ar": "23 هدفًا"
+          "ar": "23 هدفاً"
         },
         "subText": {
           "en": "Tottenham Hotspur (Golden Boot & Playmaker)",
@@ -1533,23 +1327,23 @@
         },
         "stat": {
           "en": "21 Goals",
-          "ar": "21 هدفًا"
+          "ar": "21 هدفاً"
         },
         "subText": {
           "en": "Tottenham Hotspur (Breakout Season)",
           "ar": "توتنهام هوتسبير (موسم الانطلاقة)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League goals with Tottenham Hotspur",
-      "ar": "أهدافه في الدوري الإنجليزي بقميص توتنهام هوتسبير"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 seasons of Kevin De Bruyne by Premier League assists provided",
-      "ar": "رتّب مواسم كيفين دي بروين الخمسة حسب عدد تمريراته الحاسمة في البريميرليج"
+      "ar": "رتّب مواسم كيفين دي بروين الخمسة حسب عدد تمريراته الحاسمة في البريميرليغ"
+    },
+    "subtitle": {
+      "en": "Premier League assists with Manchester City",
+      "ar": "التمريرات الحاسمة في الدوري الإنجليزي مع مانشستر سيتي"
     },
     "category": "seasons",
     "answers": [
@@ -1653,16 +1447,16 @@
           "ar": "مانشستر سيتي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League assists with Manchester City",
-      "ar": "التمريرات الحاسمة في الدوري الإنجليزي مع مانشستر سيتي"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 seasons of Karim Benzema by all-competition goals scored",
       "ar": "رتّب مواسم كريم بنزيما الخمسة حسب إجمالي أهدافه في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Total senior club goals with Real Madrid",
+      "ar": "إجمالي الأهداف الرسمية بقميص ريال مدريد"
     },
     "category": "seasons",
     "answers": [
@@ -1679,7 +1473,7 @@
         },
         "stat": {
           "en": "44 Goals",
-          "ar": "44 هدفًا"
+          "ar": "44 هدفاً"
         },
         "subText": {
           "en": "Real Madrid",
@@ -1699,7 +1493,7 @@
         },
         "stat": {
           "en": "32 Goals",
-          "ar": "32 هدفًا"
+          "ar": "32 هدفاً"
         },
         "subText": {
           "en": "Real Madrid",
@@ -1719,7 +1513,7 @@
         },
         "stat": {
           "en": "31 Goals",
-          "ar": "31 هدفًا"
+          "ar": "31 هدفاً"
         },
         "subText": {
           "en": "Real Madrid (Final Madrid Season)",
@@ -1739,7 +1533,7 @@
         },
         "stat": {
           "en": "30 Goals",
-          "ar": "30 هدفًا"
+          "ar": "30 هدفاً"
         },
         "subText": {
           "en": "Real Madrid",
@@ -1759,23 +1553,23 @@
         },
         "stat": {
           "en": "28 Goals",
-          "ar": "28 هدفًا"
+          "ar": "28 هدفاً"
         },
         "subText": {
           "en": "Real Madrid (Undecima UCL)",
           "ar": "ريال مدريد (الحادية عشرة)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total senior club goals with Real Madrid",
-      "ar": "إجمالي الأهداف الرسمية بقميص ريال مدريد"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 domestic league seasons of Luis Suárez by goals scored",
       "ar": "رتّب مواسم لويس سواريز الخمسة في الدوريات حسب عدد أهدافه المسجلة"
+    },
+    "subtitle": {
+      "en": "Domestic league goals in top European leagues",
+      "ar": "أهداف الدوريات الأوروبية الكبرى في موسم واحد"
     },
     "category": "seasons",
     "answers": [
@@ -1792,7 +1586,7 @@
         },
         "stat": {
           "en": "40 Goals",
-          "ar": "40 هدفًا"
+          "ar": "40 هدفاً"
         },
         "subText": {
           "en": "Barcelona",
@@ -1812,7 +1606,7 @@
         },
         "stat": {
           "en": "31 Goals",
-          "ar": "31 هدفًا"
+          "ar": "31 هدفاً"
         },
         "subText": {
           "en": "Liverpool",
@@ -1832,7 +1626,7 @@
         },
         "stat": {
           "en": "29 Goals",
-          "ar": "29 هدفًا"
+          "ar": "29 هدفاً"
         },
         "subText": {
           "en": "Barcelona (La Liga)",
@@ -1852,7 +1646,7 @@
         },
         "stat": {
           "en": "25 Goals",
-          "ar": "25 هدفًا"
+          "ar": "25 هدفاً"
         },
         "subText": {
           "en": "Barcelona (La Liga Champions)",
@@ -1872,23 +1666,23 @@
         },
         "stat": {
           "en": "21 Goals",
-          "ar": "21 هدفًا"
+          "ar": "21 هدفاً"
         },
         "subText": {
           "en": "Atlético Madrid (La Liga Champions)",
           "ar": "أتلتيكو مدريد (بطل الليغا)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Domestic league goals in top European leagues",
-      "ar": "أهداف الدوريات الأوروبية الكبرى في موسم واحد"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 master playmakers by assists provided in a single Premier League season",
       "ar": "رتّب صناع اللعب الخمسة حسب عدد التمريرات الحاسمة في موسم واحد بالدوري الإنجليزي الممتاز"
+    },
+    "subtitle": {
+      "en": "Premier League single-season assist records",
+      "ar": "الأرقام القياسية للتمريرات الحاسمة في موسم واحد بالبريميرليغ"
     },
     "category": "seasons",
     "answers": [
@@ -1896,7 +1690,7 @@
         "answerKey": "pas_henry_0203",
         "name": {
           "en": "Thierry Henry (2002–03)",
-          "ar": "تيري هنري (2002–03)"
+          "ar": "تييري هنري (2002–03)"
         },
         "media": {
           "type": "player",
@@ -1992,16 +1786,16 @@
           "ar": "تشيلسي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League single-season assist records",
-      "ar": "الأرقام القياسية للتمريرات الحاسمة في موسم واحد بالبريميرليج"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 player campaigns by goals scored in a single UEFA Champions League season",
       "ar": "رتّب مواسم اللاعبين الخمسة حسب عدد الأهداف في نسخة واحدة من دوري أبطال أوروبا"
+    },
+    "subtitle": {
+      "en": "Individual scoring campaigns in a single UCL season",
+      "ar": "أفضل المواسم التهديفية الفردية في دوري أبطال أوروبا"
     },
     "category": "seasons",
     "answers": [
@@ -2018,7 +1812,7 @@
         },
         "stat": {
           "en": "17 Goals",
-          "ar": "17 هدفًا"
+          "ar": "17 هدفاً"
         },
         "subText": {
           "en": "Real Madrid (All-time UCL record)",
@@ -2038,7 +1832,7 @@
         },
         "stat": {
           "en": "15 Goals",
-          "ar": "15 هدفًا"
+          "ar": "15 هدفاً"
         },
         "subText": {
           "en": "Real Madrid",
@@ -2058,7 +1852,7 @@
         },
         "stat": {
           "en": "14 Goals",
-          "ar": "14 هدفًا"
+          "ar": "14 هدفاً"
         },
         "subText": {
           "en": "FC Barcelona",
@@ -2078,7 +1872,7 @@
         },
         "stat": {
           "en": "12 Goals",
-          "ar": "12 هدفًا"
+          "ar": "12 هدفاً"
         },
         "subText": {
           "en": "Manchester United",
@@ -2098,23 +1892,23 @@
         },
         "stat": {
           "en": "11 Goals",
-          "ar": "11 هدفًا"
+          "ar": "11 هدفاً"
         },
         "subText": {
           "en": "Ajax",
           "ar": "أياكس"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Individual scoring campaigns in a single UCL season",
-      "ar": "أفضل المواسم التهديفية الفردية في دوري أبطال أوروبا"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 goalkeepers by clean sheets in a single Premier League season",
-      "ar": "رتّب الحراس الخمسة حسب عدد الشباك النظيفة (كلين شيت) في موسم واحد بالبريميرليج"
+      "ar": "رتّب الحراس الخمسة حسب عدد الشباك النظيفة (كلين شيت) في موسم واحد بالبريميرليغ"
+    },
+    "subtitle": {
+      "en": "Premier League Golden Glove single-season clean sheet records",
+      "ar": "الأرقام القياسية للشباك النظيفة في موسم واحد بالدوري الإنجليزي الممتاز"
     },
     "category": "seasons",
     "answers": [
@@ -2142,7 +1936,7 @@
         "answerKey": "pcs_sar_0809",
         "name": {
           "en": "Edwin van der Sar (2008–09)",
-          "ar": "أدوين فان در سار (2008–09)"
+          "ar": "إدوين فان دير سار (2008–09)"
         },
         "media": {
           "type": "player",
@@ -2218,129 +2012,16 @@
           "ar": "مانشستر سيتي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League Golden Glove single-season clean sheet records",
-      "ar": "الأرقام القياسية للشباك النظيفة في موسم واحد بالدوري الإنجليزي الممتاز"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 seasons by assists provided in a single La Liga campaign",
-      "ar": "رتّب المواسم الخمسة حسب عدد التمريرات الحاسمة في موسم واحد بالدوري الإسباني (الليغا)"
-    },
-    "category": "seasons",
-    "answers": [
-      {
-        "answerKey": "las_messi_1920",
-        "name": {
-          "en": "Lionel Messi (2019–20)",
-          "ar": "ليونيل ميسي (2019–20)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "LM10"
-        },
-        "stat": {
-          "en": "21 Assists",
-          "ar": "21 تمريرة"
-        },
-        "subText": {
-          "en": "FC Barcelona (All-time La Liga record)",
-          "ar": "برشلونة (الرقم القياسي التاريخي لليغا)"
-        }
-      },
-      {
-        "answerKey": "las_xavi_0809",
-        "name": {
-          "en": "Xavi Hernández (2008–09)",
-          "ar": "تشافي هيرنانديز (2008–09)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "X6"
-        },
-        "stat": {
-          "en": "20 Assists",
-          "ar": "20 تمريرة"
-        },
-        "subText": {
-          "en": "FC Barcelona",
-          "ar": "برشلونة"
-        }
-      },
-      {
-        "answerKey": "las_ozil_1112",
-        "name": {
-          "en": "Mesut Özil (2011–12)",
-          "ar": "مسعود أوزيل (2011–12)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
-          "fallbackText": "MO10"
-        },
-        "stat": {
-          "en": "17 Assists",
-          "ar": "17 تمريرة"
-        },
-        "subText": {
-          "en": "Real Madrid",
-          "ar": "ريال مدريد"
-        }
-      },
-      {
-        "answerKey": "las_suarez_1516",
-        "name": {
-          "en": "Luis Suárez (2015–16)",
-          "ar": "لويس سواريز (2015–16)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "LS9"
-        },
-        "stat": {
-          "en": "16 Assists",
-          "ar": "16 تمريرة"
-        },
-        "subText": {
-          "en": "FC Barcelona",
-          "ar": "برشلونة"
-        }
-      },
-      {
-        "answerKey": "las_sarabia_1819",
-        "name": {
-          "en": "Pablo Sarabia (2018–19)",
-          "ar": "بابلو سارابيا (2018–19)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/536.png",
-          "fallbackText": "PS17"
-        },
-        "stat": {
-          "en": "13 Assists",
-          "ar": "13 تمريرة"
-        },
-        "subText": {
-          "en": "Sevilla FC",
-          "ar": "إشبيلية"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Spanish Primera División single-season assist records",
-      "ar": "الأرقام القياسية للتمريرات الحاسمة في موسم واحد بالدوري الإسباني"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 strikers by goals scored in a single Serie A season",
       "ar": "رتّب المهاجمين الخمسة حسب عدد الأهداف في موسم واحد بالدوري الإيطالي (سيري آ)"
+    },
+    "subtitle": {
+      "en": "Italian Serie A top scoring individual campaigns",
+      "ar": "أفضل المواسم التهديفية الفردية في تاريخ الدوري الإيطالي"
     },
     "category": "seasons",
     "answers": [
@@ -2357,7 +2038,7 @@
         },
         "stat": {
           "en": "36 Goals",
-          "ar": "36 هدفًا"
+          "ar": "36 هدفاً"
         },
         "subText": {
           "en": "Napoli (All-time Serie A record)",
@@ -2377,7 +2058,7 @@
         },
         "stat": {
           "en": "35 Goals",
-          "ar": "35 هدفًا"
+          "ar": "35 هدفاً"
         },
         "subText": {
           "en": "AC Milan",
@@ -2397,7 +2078,7 @@
         },
         "stat": {
           "en": "33 Goals",
-          "ar": "33 هدفًا"
+          "ar": "33 هدفاً"
         },
         "subText": {
           "en": "Inter Milan",
@@ -2417,7 +2098,7 @@
         },
         "stat": {
           "en": "31 Goals",
-          "ar": "31 هدفًا"
+          "ar": "31 هدفاً"
         },
         "subText": {
           "en": "Juventus",
@@ -2437,23 +2118,23 @@
         },
         "stat": {
           "en": "26 Goals",
-          "ar": "26 هدفًا"
+          "ar": "26 هدفاً"
         },
         "subText": {
           "en": "Napoli",
           "ar": "نابولي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Italian Serie A top scoring individual campaigns",
-      "ar": "أفضل المواسم التهديفية الفردية في تاريخ الدوري الإيطالي"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 strikers by goals scored in a single Bundesliga season",
       "ar": "رتّب المهاجمين الخمسة حسب عدد الأهداف في موسم واحد بالدوري الألماني (البوندسليغا)"
+    },
+    "subtitle": {
+      "en": "German Bundesliga single-season scoring records",
+      "ar": "أعلى المواسم التهديفية في تاريخ البوندسليغا"
     },
     "category": "seasons",
     "answers": [
@@ -2470,7 +2151,7 @@
         },
         "stat": {
           "en": "41 Goals",
-          "ar": "41 هدفًا"
+          "ar": "41 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich (All-time Bundesliga record)",
@@ -2490,7 +2171,7 @@
         },
         "stat": {
           "en": "40 Goals",
-          "ar": "40 هدفًا"
+          "ar": "40 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich",
@@ -2510,7 +2191,7 @@
         },
         "stat": {
           "en": "36 Goals",
-          "ar": "36 هدفًا"
+          "ar": "36 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich",
@@ -2530,7 +2211,7 @@
         },
         "stat": {
           "en": "31 Goals",
-          "ar": "31 هدفًا"
+          "ar": "31 هدفاً"
         },
         "subText": {
           "en": "Borussia Dortmund",
@@ -2550,23 +2231,23 @@
         },
         "stat": {
           "en": "29 Goals",
-          "ar": "29 هدفًا"
+          "ar": "29 هدفاً"
         },
         "subText": {
           "en": "Schalke 04",
           "ar": "شالكه"
         }
       }
-    ],
-    "subtitle": {
-      "en": "German Bundesliga single-season scoring records",
-      "ar": "أعلى المواسم التهديفية في تاريخ البوندسليغا"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 strikers by goals scored in a single Ligue 1 season",
       "ar": "رتّب المهاجمين الخمسة حسب عدد الأهداف في موسم واحد بالدوري الفرنسي (ليغ 1)"
+    },
+    "subtitle": {
+      "en": "French Ligue 1 single-season goalscoring records",
+      "ar": "أعلى المواسم التهديفية في تاريخ الدوري الفرنسي"
     },
     "category": "seasons",
     "answers": [
@@ -2583,7 +2264,7 @@
         },
         "stat": {
           "en": "44 Goals",
-          "ar": "44 هدفًا"
+          "ar": "44 هدفاً"
         },
         "subText": {
           "en": "Olympique Marseille (All-time Ligue 1 record)",
@@ -2603,7 +2284,7 @@
         },
         "stat": {
           "en": "42 Goals",
-          "ar": "42 هدفًا"
+          "ar": "42 هدفاً"
         },
         "subText": {
           "en": "AS Saint-Étienne",
@@ -2623,7 +2304,7 @@
         },
         "stat": {
           "en": "38 Goals",
-          "ar": "38 هدفًا"
+          "ar": "38 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
@@ -2643,7 +2324,7 @@
         },
         "stat": {
           "en": "35 Goals",
-          "ar": "35 هدفًا"
+          "ar": "35 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
@@ -2663,23 +2344,23 @@
         },
         "stat": {
           "en": "33 Goals",
-          "ar": "33 هدفًا"
+          "ar": "33 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
           "ar": "باريس سان جيرمان"
         }
       }
-    ],
-    "subtitle": {
-      "en": "French Ligue 1 single-season goalscoring records",
-      "ar": "أعلى المواسم التهديفية في تاريخ الدوري الفرنسي"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Erling Haaland single-season campaigns by total official goals scored (all comps)",
       "ar": "رتّب مواسم إيرلينغ هالاند الخمسة حسب إجمالي الأهداف المسجلة في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Club goals in all official competitions per season",
+      "ar": "إجمالي الأهداف الرسمية مع الأندية في كل موسم"
     },
     "category": "seasons",
     "answers": [
@@ -2696,7 +2377,7 @@
         },
         "stat": {
           "en": "52 Goals",
-          "ar": "52 هدفًا"
+          "ar": "52 هدفاً"
         },
         "subText": {
           "en": "Treble Season",
@@ -2716,7 +2397,7 @@
         },
         "stat": {
           "en": "44 Goals",
-          "ar": "44 هدفًا"
+          "ar": "44 هدفاً"
         },
         "subText": {
           "en": "Breakthrough season (40 games across 2 clubs)",
@@ -2736,7 +2417,7 @@
         },
         "stat": {
           "en": "41 Goals",
-          "ar": "41 هدفًا"
+          "ar": "41 هدفاً"
         },
         "subText": {
           "en": "Borussia Dortmund",
@@ -2756,7 +2437,7 @@
         },
         "stat": {
           "en": "38 Goals",
-          "ar": "38 هدفًا"
+          "ar": "38 هدفاً"
         },
         "subText": {
           "en": "Premier League Champions (45 games)",
@@ -2776,23 +2457,23 @@
         },
         "stat": {
           "en": "29 Goals",
-          "ar": "29 هدفًا"
+          "ar": "29 هدفاً"
         },
         "subText": {
           "en": "Final BVB Campaign (30 games)",
           "ar": "الموسم الأخير مع دورتموند"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Club goals in all official competitions per season",
-      "ar": "إجمالي الأهداف الرسمية مع الأندية في كل موسم"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Vinícius Júnior seasons at Real Madrid by all-competition goals scored",
       "ar": "رتّب مواسم فينيسيوس جونيور الخمسة مع ريال مدريد حسب عدد الأهداف في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Official goals for Real Madrid per campaign",
+      "ar": "الأهداف الرسمية بقميص ريال مدريد في كل موسم"
     },
     "category": "seasons",
     "answers": [
@@ -2809,7 +2490,7 @@
         },
         "stat": {
           "en": "24 Goals",
-          "ar": "24 هدفًا"
+          "ar": "24 هدفاً"
         },
         "subText": {
           "en": "La Liga & UCL Double",
@@ -2829,7 +2510,7 @@
         },
         "stat": {
           "en": "23 Goals",
-          "ar": "23 هدفًا"
+          "ar": "23 هدفاً"
         },
         "subText": {
           "en": "Copa del Rey Champions",
@@ -2849,7 +2530,7 @@
         },
         "stat": {
           "en": "22 Goals",
-          "ar": "22 هدفًا"
+          "ar": "22 هدفاً"
         },
         "subText": {
           "en": "Breakthrough season",
@@ -2896,16 +2577,16 @@
           "ar": "بطل الدوري الإسباني"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official goals for Real Madrid per campaign",
-      "ar": "الأهداف الرسمية بقميص ريال مدريد في كل موسم"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Jude Bellingham seasons by domestic league goals scored",
       "ar": "رتّب مواسم جود بيلينغهام الخمسة حسب عدد الأهداف المسجلة في الدوري المحلي"
+    },
+    "subtitle": {
+      "en": "Domestic league goals scored per season (La Liga, Bundesliga, Championship)",
+      "ar": "الأهداف المسجلة في مسابقة الدوري المحلي بكل موسم"
     },
     "category": "seasons",
     "answers": [
@@ -2922,7 +2603,7 @@
         },
         "stat": {
           "en": "19 League Goals",
-          "ar": "19 هدفًا في الليغا"
+          "ar": "19 هدفاً في الليغا"
         },
         "subText": {
           "en": "Debut Season (28 league games - Pichichi Contender)",
@@ -3005,16 +2686,16 @@
           "ar": "الموسم الأول في ألمانيا"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Domestic league goals scored per season (La Liga, Bundesliga, Championship)",
-      "ar": "الأهداف المسجلة في مسابقة الدوري المحلي بكل موسم"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Bukayo Saka Arsenal seasons by all-competition goals scored",
       "ar": "رتّب مواسم بوكايو ساكا الخمسة مع أرسنال حسب عدد الأهداف في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Official goals for Arsenal FC in all competitions per season",
+      "ar": "الأهداف الرسمية بقميص أرسنال في كل موسم"
     },
     "category": "seasons",
     "answers": [
@@ -3031,7 +2712,7 @@
         },
         "stat": {
           "en": "20 Goals",
-          "ar": "20 هدفًا"
+          "ar": "20 هدفاً"
         },
         "subText": {
           "en": "Career-best scoring tally",
@@ -3051,7 +2732,7 @@
         },
         "stat": {
           "en": "15 Goals",
-          "ar": "15 هدفًا"
+          "ar": "15 هدفاً"
         },
         "subText": {
           "en": "Title Challenge Campaign",
@@ -3071,7 +2752,7 @@
         },
         "stat": {
           "en": "12 Goals",
-          "ar": "12 هدفًا"
+          "ar": "12 هدفاً"
         },
         "subText": {
           "en": "Arsenal Top Scorer (43 games)",
@@ -3118,16 +2799,16 @@
           "ar": "أرسنال"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official goals for Arsenal FC in all competitions per season",
-      "ar": "الأهداف الرسمية بقميص أرسنال في كل موسم"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Phil Foden Manchester City seasons by all-competition goals scored",
       "ar": "رتّب مواسم فيل فودين الخمسة مع مانشستر سيتي حسب عدد الأهداف في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Official goals for Manchester City in all competitions per season",
+      "ar": "الأهداف الرسمية بقميص مانشستر سيتي في كل موسم"
     },
     "category": "seasons",
     "answers": [
@@ -3137,6 +2818,10 @@
           "en": "2023–24 Season",
           "ar": "موسم 2023–24"
         },
+        "subText": {
+          "en": "PL Player of the Season",
+          "ar": "لاعب الموسم في البريميرليغ"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/631.png",
@@ -3144,11 +2829,7 @@
         },
         "stat": {
           "en": "27 Goals",
-          "ar": "27 هدفًا"
-        },
-        "subText": {
-          "en": "PL Player of the Season",
-          "ar": "لاعب الموسم في البريميرليج"
+          "ar": "27 هدفاً"
         }
       },
       {
@@ -3157,6 +2838,10 @@
           "en": "2020–21 Season",
           "ar": "موسم 2020–21"
         },
+        "subText": {
+          "en": "PFA Young Player of the Year (50 games)",
+          "ar": "أفضل لاعب شاب في إنجلترا (50 مباراة)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/631.png",
@@ -3164,11 +2849,7 @@
         },
         "stat": {
           "en": "16 Goals",
-          "ar": "16 هدفًا"
-        },
-        "subText": {
-          "en": "Chelsea (50 games)",
-          "ar": "أفضل لاعب شاب في إنجلترا"
+          "ar": "16 هدفاً"
         }
       },
       {
@@ -3177,6 +2858,10 @@
           "en": "2022–23 Season",
           "ar": "موسم 2022–23"
         },
+        "subText": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/631.png",
@@ -3184,11 +2869,7 @@
         },
         "stat": {
           "en": "15 Goals",
-          "ar": "15 هدفًا"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي"
+          "ar": "15 هدفاً"
         }
       },
       {
@@ -3197,6 +2878,10 @@
           "en": "2021–22 Season",
           "ar": "موسم 2021–22"
         },
+        "subText": {
+          "en": "Premier League Champions (45 games)",
+          "ar": "بطل الدوري الإنجليزي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/631.png",
@@ -3204,11 +2889,7 @@
         },
         "stat": {
           "en": "14 Goals",
-          "ar": "14 هدفًا"
-        },
-        "subText": {
-          "en": "Premier League Champions (45 games)",
-          "ar": "بطل الدوري الإنجليزي"
+          "ar": "14 هدفاً"
         }
       },
       {
@@ -3216,6 +2897,10 @@
         "name": {
           "en": "2019–20 Season",
           "ar": "موسم 2019–20"
+        },
+        "subText": {
+          "en": "Breakthrough season (38 games)",
+          "ar": "موسم التثبيت في التشكيل الأساسي"
         },
         "media": {
           "type": "player",
@@ -3225,22 +2910,18 @@
         "stat": {
           "en": "8 Goals",
           "ar": "8 أهداف"
-        },
-        "subText": {
-          "en": "Breakthrough season (38 games)",
-          "ar": "موسم التثبيت في التشكيل الأساسي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official goals for Manchester City in all competitions per season",
-      "ar": "الأهداف الرسمية بقميص مانشستر سيتي في كل موسم"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Rodri seasons at Manchester City by all-competition appearances played",
       "ar": "رتّب مواسم رودري الخمسة مع مانشستر سيتي حسب عدد المباريات الملعوبة في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Total official appearances for Manchester City per campaign",
+      "ar": "إجمالي المباريات الرسمية بقميص مانشستر سيتي في كل موسم"
     },
     "category": "seasons",
     "answers": [
@@ -3344,16 +3025,16 @@
           "ar": "الدوري الإنجليزي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total official appearances for Manchester City per campaign",
-      "ar": "إجمالي المباريات الرسمية بقميص مانشستر سيتي في كل موسم"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Cole Palmer seasons by all-competition goals scored",
       "ar": "رتّب مواسم كول بالمر الخمسة حسب عدد الأهداف المسجلة في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Official senior club goals per campaign (Chelsea & Manchester City)",
+      "ar": "الأهداف الرسمية مع الفريق الأول في كل موسم (تشيلسي ومان سيتي)"
     },
     "category": "seasons",
     "answers": [
@@ -3363,6 +3044,10 @@
           "en": "2023–24 (Chelsea)",
           "ar": "2023–24 (تشيلسي)"
         },
+        "subText": {
+          "en": "Chelsea",
+          "ar": "أفضل لاعب شاب في إنجلترا"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/152982.png",
@@ -3370,11 +3055,7 @@
         },
         "stat": {
           "en": "25 Goals",
-          "ar": "25 هدفًا"
-        },
-        "subText": {
-          "en": "Chelsea",
-          "ar": "أفضل لاعب شاب في إنجلترا"
+          "ar": "25 هدفاً"
         }
       },
       {
@@ -3383,18 +3064,18 @@
           "en": "2024–25 (Chelsea)",
           "ar": "2024–25 (تشيلسي)"
         },
+        "subText": {
+          "en": "Key talisman",
+          "ar": "نجم الفريق الأول (سوبر هاتريك في شوط واحد ضد برايتون)"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/152982.png",
           "fallbackText": "CP20"
         },
         "stat": {
-          "en": "15 Goals",
-          "ar": "15 هدفًا"
-        },
-        "subText": {
-          "en": "Key talisman",
-          "ar": "نجم الفريق الأول (سوبر هاتريك في شوط واحد ضد برايتون)"
+          "en": "18 Goals",
+          "ar": "18 هدفاً"
         }
       },
       {
@@ -3402,6 +3083,10 @@
         "name": {
           "en": "2021–22 (Manchester City)",
           "ar": "2021–22 (مانشستر سيتي)"
+        },
+        "subText": {
+          "en": "Scored in UCL, FA Cup & EFL Cup (11 games)",
+          "ar": "سجل في الأبطال وكأس الاتحاد وكأس الرابطة"
         },
         "media": {
           "type": "player",
@@ -3411,10 +3096,6 @@
         "stat": {
           "en": "3 Goals",
           "ar": "3 أهداف"
-        },
-        "subText": {
-          "en": "Scored in UCL, FA Cup & EFL Cup (11 games)",
-          "ar": "سجل في الأبطال وكأس الاتحاد وكأس الرابطة"
         }
       },
       {
@@ -3422,6 +3103,10 @@
         "name": {
           "en": "2022–23 (Manchester City)",
           "ar": "2022–23 (مانشستر سيتي)"
+        },
+        "subText": {
+          "en": "Treble squad member (25 games)",
+          "ar": "عضو فريق الثلاثية"
         },
         "media": {
           "type": "player",
@@ -3431,10 +3116,6 @@
         "stat": {
           "en": "1 Goal",
           "ar": "هدف واحد"
-        },
-        "subText": {
-          "en": "Treble squad member (25 games)",
-          "ar": "عضو فريق الثلاثية"
         }
       },
       {
@@ -3442,6 +3123,10 @@
         "name": {
           "en": "2020–21 (Manchester City)",
           "ar": "2020–21 (مانشستر سيتي)"
+        },
+        "subText": {
+          "en": "Senior professional debut season (2 games)",
+          "ar": "موسم الظهور الأول مع الفريق الأول (مباراتان)"
         },
         "media": {
           "type": "player",
@@ -3451,22 +3136,18 @@
         "stat": {
           "en": "0 Goals",
           "ar": "0 أهداف"
-        },
-        "subText": {
-          "en": "Senior professional debut season (2 games)",
-          "ar": "موسم الظهور الأول مع الفريق الأول (مباراتان)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official senior club goals per campaign (Chelsea & Manchester City)",
-      "ar": "الأهداف الرسمية مع الفريق الأول في كل موسم (تشيلسي ومان سيتي)"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 player-seasons by Champions League goals scored",
       "ar": "رتّب مواسم اللاعبين الخمسة حسب عدد الأهداف في دوري أبطال أوروبا"
+    },
+    "subtitle": {
+      "en": "Goals scored in that specific Champions League campaign",
+      "ar": "الأهداف المسجلة في تلك النسخة المحددة من دوري أبطال أوروبا"
     },
     "category": "seasons",
     "answers": [
@@ -3483,7 +3164,7 @@
         },
         "stat": {
           "en": "15 Goals",
-          "ar": "15 هدفًا"
+          "ar": "15 هدفاً"
         },
         "subText": {
           "en": "Real Madrid",
@@ -3503,7 +3184,7 @@
         },
         "stat": {
           "en": "13 Goals",
-          "ar": "13 هدفًا"
+          "ar": "13 هدفاً"
         },
         "subText": {
           "en": "Barcelona",
@@ -3523,7 +3204,7 @@
         },
         "stat": {
           "en": "12 Goals",
-          "ar": "12 هدفًا"
+          "ar": "12 هدفاً"
         },
         "subText": {
           "en": "Manchester City",
@@ -3570,242 +3251,16 @@
           "ar": "باريس سان جيرمان"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Goals scored in that specific Champions League campaign",
-      "ar": "الأهداف المسجلة في تلك النسخة المحددة من دوري أبطال أوروبا"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 Golden Shoe winning campaigns by total official points scored",
-      "ar": "رتّب مواسم الحذاء الذهبي الأوروبي الخمسة حسب إجمالي النقاط المحتسبة"
-    },
-    "category": "seasons",
-    "answers": [
-      {
-        "answerKey": "gsp_messi_12",
-        "name": {
-          "en": "Lionel Messi (2011–12)",
-          "ar": "ليونيل ميسي (2011–12)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "LM10"
-        },
-        "stat": {
-          "en": "100 Points (50 Goals)",
-          "ar": "100 نقطة (50 هدفًا)"
-        },
-        "subText": {
-          "en": "Barcelona",
-          "ar": "برشلونة"
-        }
-      },
-      {
-        "answerKey": "gsp_cr7_15",
-        "name": {
-          "en": "Cristiano Ronaldo (2014–15)",
-          "ar": "كريستيانو رونالدو (2014–15)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
-          "fallbackText": "CR7"
-        },
-        "stat": {
-          "en": "96 Points (48 Goals)",
-          "ar": "96 نقطة (48 هدفًا)"
-        },
-        "subText": {
-          "en": "Real Madrid",
-          "ar": "ريال مدريد"
-        }
-      },
-      {
-        "answerKey": "gsp_lewa_21",
-        "name": {
-          "en": "Robert Lewandowski (2020–21)",
-          "ar": "روبرت ليفاندوفسكي (2020–21)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
-          "fallbackText": "RL9"
-        },
-        "stat": {
-          "en": "82 Points (41 Goals)",
-          "ar": "82 نقطة (41 هدفًا)"
-        },
-        "subText": {
-          "en": "Bayern Munich",
-          "ar": "بايرن ميونخ"
-        }
-      },
-      {
-        "answerKey": "gsp_suarez_16",
-        "name": {
-          "en": "Luis Suárez (2015–16)",
-          "ar": "لويس سواريز (2015–16)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "LS9"
-        },
-        "stat": {
-          "en": "80 Points (40 Goals)",
-          "ar": "80 نقطة (40 هدفًا)"
-        },
-        "subText": {
-          "en": "Barcelona",
-          "ar": "برشلونة"
-        }
-      },
-      {
-        "answerKey": "gsp_haaland_23",
-        "name": {
-          "en": "Erling Haaland (2022–23)",
-          "ar": "إيرلينغ هالاند (2022–23)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "72 Points (36 Goals)",
-          "ar": "72 نقطة (36 هدفًا)"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Official European Golden Shoe points (League goals × League coefficient factor)",
-      "ar": "نقاط الحذاء الذهبي الأوروبي (أهداف الدوري × معامل صعوبة الدوري)"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 Golden Shoe winning campaigns by domestic league goals",
-      "ar": "رتّب مواسم الفوز بالحذاء الذهبي الخمسة حسب عدد أهداف الدوري المحلي"
-    },
-    "category": "seasons",
-    "answers": [
-      {
-        "answerKey": "gs_messi_1112",
-        "name": {
-          "en": "Lionel Messi (2011–12)",
-          "ar": "ليونيل ميسي (2011–12)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "LM10"
-        },
-        "stat": {
-          "en": "50 Goals",
-          "ar": "50 هدف"
-        },
-        "subText": {
-          "en": "Barcelona • La Liga",
-          "ar": "برشلونة • الدوري الإسباني"
-        }
-      },
-      {
-        "answerKey": "gs_cr7_1415",
-        "name": {
-          "en": "Cristiano Ronaldo (2014–15)",
-          "ar": "كريستيانو رونالدو (2014–15)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
-          "fallbackText": "CR7"
-        },
-        "stat": {
-          "en": "48 Goals",
-          "ar": "48 هدف"
-        },
-        "subText": {
-          "en": "Real Madrid • La Liga",
-          "ar": "ريال مدريد • الدوري الإسباني"
-        }
-      },
-      {
-        "answerKey": "gs_lewa_2021",
-        "name": {
-          "en": "Robert Lewandowski (2020–21)",
-          "ar": "روبرت ليفاندوفسكي (2020–21)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
-          "fallbackText": "RL9"
-        },
-        "stat": {
-          "en": "41 Goals",
-          "ar": "41 هدف"
-        },
-        "subText": {
-          "en": "Bayern Munich • Bundesliga",
-          "ar": "بايرن ميونخ • الدوري الألماني"
-        }
-      },
-      {
-        "answerKey": "gs_suarez_1516",
-        "name": {
-          "en": "Luis Suárez (2015–16)",
-          "ar": "لويس سواريز (2015–16)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
-          "fallbackText": "LS9"
-        },
-        "stat": {
-          "en": "40 Goals",
-          "ar": "40 هدف"
-        },
-        "subText": {
-          "en": "Barcelona • La Liga",
-          "ar": "برشلونة • الدوري الإسباني"
-        }
-      },
-      {
-        "answerKey": "gs_haaland_2223",
-        "name": {
-          "en": "Erling Haaland (2022–23)",
-          "ar": "إيرلينغ هالاند (2022–23)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/50.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "36 Goals",
-          "ar": "36 هدف"
-        },
-        "subText": {
-          "en": "Manchester City • Premier League",
-          "ar": "مانشستر سيتي • البريميرليج"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Top domestic league goals in a single European season",
-      "ar": "أعلى عدد أهداف في الدوري المحلي بموسم أوروبي واحد"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 seasons of Robert Lewandowski by Bundesliga goals scored",
       "ar": "رتّب مواسم روبرت ليفاندوفسكي الخمسة حسب عدد أهدافه في الدوري الألماني"
+    },
+    "subtitle": {
+      "en": "Bundesliga goals with Bayern Munich",
+      "ar": "أهدافه في البوندسليغا بقميص بايرن ميونخ"
     },
     "category": "seasons",
     "answers": [
@@ -3822,7 +3277,7 @@
         },
         "stat": {
           "en": "41 Goals",
-          "ar": "41 هدفًا"
+          "ar": "41 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich",
@@ -3842,7 +3297,7 @@
         },
         "stat": {
           "en": "35 Goals",
-          "ar": "35 هدفًا"
+          "ar": "35 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich",
@@ -3862,7 +3317,7 @@
         },
         "stat": {
           "en": "34 Goals",
-          "ar": "34 هدفًا"
+          "ar": "34 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich (Treble Season)",
@@ -3882,7 +3337,7 @@
         },
         "stat": {
           "en": "30 Goals",
-          "ar": "30 هدفًا"
+          "ar": "30 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich",
@@ -3902,23 +3357,23 @@
         },
         "stat": {
           "en": "29 Goals",
-          "ar": "29 هدفًا"
+          "ar": "29 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich",
           "ar": "بايرن ميونخ"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Bundesliga goals with Bayern Munich",
-      "ar": "أهدافه في البوندسليغا بقميص بايرن ميونخ"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 seasons of Kylian Mbappé by Ligue 1 goals scored",
       "ar": "رتّب مواسم كيليان مبابي الخمسة حسب عدد أهدافه في الدوري الفرنسي"
+    },
+    "subtitle": {
+      "en": "Ligue 1 goals with Paris Saint-Germain",
+      "ar": "أهدافه في الدوري الفرنسي بقميص باريس سان جيرمان"
     },
     "category": "seasons",
     "answers": [
@@ -3935,7 +3390,7 @@
         },
         "stat": {
           "en": "33 Goals",
-          "ar": "33 هدفًا"
+          "ar": "33 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
@@ -3955,7 +3410,7 @@
         },
         "stat": {
           "en": "29 Goals",
-          "ar": "29 هدفًا"
+          "ar": "29 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
@@ -3975,7 +3430,7 @@
         },
         "stat": {
           "en": "28 Goals",
-          "ar": "28 هدفًا"
+          "ar": "28 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
@@ -3995,7 +3450,7 @@
         },
         "stat": {
           "en": "27 Goals",
-          "ar": "27 هدفًا"
+          "ar": "27 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
@@ -4015,136 +3470,23 @@
         },
         "stat": {
           "en": "18 Goals",
-          "ar": "18 هدفًا"
+          "ar": "18 هدفاً"
         },
         "subText": {
           "en": "Paris Saint-Germain",
           "ar": "باريس سان جيرمان"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Ligue 1 goals with Paris Saint-Germain",
-      "ar": "أهدافه في الدوري الفرنسي بقميص باريس سان جيرمان"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 seasons of Erling Haaland by all-competition goals scored",
-      "ar": "رتّب مواسم إيرلينغ هالاند الخمسة حسب عدد أهدافه في جميع المسابقات"
-    },
-    "category": "seasons",
-    "answers": [
-      {
-        "answerKey": "eh_2223",
-        "name": {
-          "en": "Erling Haaland (2022–23)",
-          "ar": "إيرلينغ هالاند (2022–23)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "52 Goals",
-          "ar": "52 هدفًا"
-        },
-        "subText": {
-          "en": "Manchester City (Treble Season)",
-          "ar": "مانشستر سيتي (موسم الثلاثية)"
-        }
-      },
-      {
-        "answerKey": "eh_1920",
-        "name": {
-          "en": "Erling Haaland (2019–20)",
-          "ar": "إيرلينغ هالاند (2019–20)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "44 Goals",
-          "ar": "44 هدفًا"
-        },
-        "subText": {
-          "en": "RB Salzburg & Dortmund",
-          "ar": "سالزبورغ وبوروسيا دورتموند"
-        }
-      },
-      {
-        "answerKey": "eh_2021",
-        "name": {
-          "en": "Erling Haaland (2020–21)",
-          "ar": "إيرلينغ هالاند (2020–21)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "41 Goals",
-          "ar": "41 هدفًا"
-        },
-        "subText": {
-          "en": "Borussia Dortmund",
-          "ar": "بوروسيا دورتموند"
-        }
-      },
-      {
-        "answerKey": "eh_2324",
-        "name": {
-          "en": "Erling Haaland (2023–24)",
-          "ar": "إيرلينغ هالاند (2023–24)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "38 Goals",
-          "ar": "38 هدفًا"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي"
-        }
-      },
-      {
-        "answerKey": "eh_2122",
-        "name": {
-          "en": "Erling Haaland (2021–22)",
-          "ar": "إيرلينغ هالاند (2021–22)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "29 Goals",
-          "ar": "29 هدفًا"
-        },
-        "subText": {
-          "en": "Borussia Dortmund",
-          "ar": "بوروسيا دورتموند"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Total club goals in all official senior competitions",
-      "ar": "إجمالي أهدافه مع الأندية في جميع المسابقات الرسمية"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these legendary calendar years by most official goals scored",
       "ar": "رتّب السنوات التقويمية الخمس للأساطير حسب عدد الأهداف الرسمية المسجلة"
+    },
+    "subtitle": {
+      "en": "Club and senior national team goals in a single calendar year",
+      "ar": "شامل جميع الأهداف الرسمية للنادي والمنتخب في عام ميلادي واحد"
     },
     "category": "seasons",
     "answers": [
@@ -4161,7 +3503,7 @@
         },
         "stat": {
           "en": "91 Goals",
-          "ar": "91 هدفًا"
+          "ar": "91 هدفاً"
         },
         "subText": {
           "en": "Barcelona & Argentina",
@@ -4181,7 +3523,7 @@
         },
         "stat": {
           "en": "85 Goals",
-          "ar": "85 هدفًا"
+          "ar": "85 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich & West Germany",
@@ -4201,7 +3543,7 @@
         },
         "stat": {
           "en": "75 Goals",
-          "ar": "75 هدفًا"
+          "ar": "75 هدفاً"
         },
         "subText": {
           "en": "Santos FC & Brazil",
@@ -4221,7 +3563,7 @@
         },
         "stat": {
           "en": "72 Goals",
-          "ar": "72 هدفًا"
+          "ar": "72 هدفاً"
         },
         "subText": {
           "en": "Vasco da Gama & Brazil",
@@ -4241,23 +3583,23 @@
         },
         "stat": {
           "en": "69 Goals",
-          "ar": "69 هدفًا"
+          "ar": "69 هدفاً"
         },
         "subText": {
           "en": "Real Madrid & Portugal",
           "ar": "ريال مدريد والبرتغال"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Club and senior national team goals in a single calendar year",
-      "ar": "شامل جميع الأهداف الرسمية للنادي والمنتخب في عام ميلادي واحد"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Golden Boot winning campaigns by league goals scored",
       "ar": "رتّب مواسم الفوز بالحذاء الذهبي الأوروبي الخمسة حسب عدد الأهداف في الدوري"
+    },
+    "subtitle": {
+      "en": "European Golden Shoe winner seasons in top European leagues",
+      "ar": "مواسم التتويج بالحذاء الذهبي الأوروبي في الدوريات الكبرى"
     },
     "category": "seasons",
     "answers": [
@@ -4274,7 +3616,7 @@
         },
         "stat": {
           "en": "50 Goals",
-          "ar": "50 هدفًا"
+          "ar": "50 هدفاً"
         },
         "subText": {
           "en": "Barcelona • La Liga",
@@ -4294,7 +3636,7 @@
         },
         "stat": {
           "en": "48 Goals",
-          "ar": "48 هدفًا"
+          "ar": "48 هدفاً"
         },
         "subText": {
           "en": "Real Madrid • La Liga",
@@ -4314,7 +3656,7 @@
         },
         "stat": {
           "en": "41 Goals",
-          "ar": "41 هدفًا"
+          "ar": "41 هدفاً"
         },
         "subText": {
           "en": "Bayern Munich • Bundesliga",
@@ -4334,7 +3676,7 @@
         },
         "stat": {
           "en": "40 Goals",
-          "ar": "40 هدفًا"
+          "ar": "40 هدفاً"
         },
         "subText": {
           "en": "Barcelona • La Liga",
@@ -4345,7 +3687,7 @@
         "answerKey": "gbs_haaland_2223",
         "name": {
           "en": "Erling Haaland (2022–23)",
-          "ar": "إيرلينج هالاند (2022–23)"
+          "ar": "إيرلينغ هالاند (2022–23)"
         },
         "media": {
           "type": "player",
@@ -4354,23 +3696,23 @@
         },
         "stat": {
           "en": "36 Goals",
-          "ar": "36 هدفًا"
+          "ar": "36 هدفاً"
         },
         "subText": {
           "en": "Man City • Premier League",
           "ar": "مانشستر سيتي • الدوري الإنجليزي"
         }
       }
-    ],
-    "subtitle": {
-      "en": "European Golden Shoe winner seasons in top European leagues",
-      "ar": "مواسم التتويج بالحذاء الذهبي الأوروبي في الدوريات الكبرى"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 player campaigns by assists provided in a single UEFA Champions League season",
       "ar": "رتّب مواسم اللاعبين الخمسة حسب عدد التمريرات الحاسمة في موسم واحد بدوري أبطال أوروبا"
+    },
+    "subtitle": {
+      "en": "Most assists in a single Champions League tournament campaign",
+      "ar": "أكثر التمريرات الحاسمة للاعب في نسخة واحدة من دوري أبطال أوروبا"
     },
     "category": "seasons",
     "answers": [
@@ -4380,6 +3722,10 @@
           "en": "James Milner (2017–18)",
           "ar": "جيمس ميلنر (2017–18)"
         },
+        "subText": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/40.png",
@@ -4388,17 +3734,17 @@
         "stat": {
           "en": "9 Assists",
           "ar": "9 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Liverpool",
-          "ar": "ليفربول"
         }
       },
       {
         "answerKey": "uca_neymar_17",
         "name": {
-          "en": "Neymar Jr (2016–17)",
+          "en": "Neymar Jr. (2016–17)",
           "ar": "نيمار (2016–17)"
+        },
+        "subText": {
+          "en": "Barcelona (Remontada Season)",
+          "ar": "برشلونة (موسم الريمونتادا)"
         },
         "media": {
           "type": "player",
@@ -4408,10 +3754,6 @@
         "stat": {
           "en": "8 Assists",
           "ar": "8 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Barcelona(Remontada Season)",
-          "ar": "برشلونة (موسم الريمونتادا)"
         }
       },
       {
@@ -4419,6 +3761,10 @@
         "name": {
           "en": "Kevin De Bruyne (2022–23)",
           "ar": "كيفين دي بروين (2022–23)"
+        },
+        "subText": {
+          "en": "Manchester City (Treble Season)",
+          "ar": "مانشستر سيتي (موسم الثلاثية)"
         },
         "media": {
           "type": "player",
@@ -4428,10 +3774,6 @@
         "stat": {
           "en": "7 Assists",
           "ar": "7 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Manchester City",
-          "ar": "مانشستر سيتي (موسم الثلاثية)"
         }
       },
       {
@@ -4439,6 +3781,10 @@
         "name": {
           "en": "Ángel Di María (2013–14)",
           "ar": "أنخيل دي ماريا (2013–14)"
+        },
+        "subText": {
+          "en": "Real Madrid (La Décima)",
+          "ar": "ريال مدريد (العاشرة)"
         },
         "media": {
           "type": "player",
@@ -4448,42 +3794,38 @@
         "stat": {
           "en": "6 Assists",
           "ar": "6 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Real Madrid (La Décima)",
-          "ar": "ريال مدريد (العاشرة (La Décima))"
         }
       },
       {
-        "answerKey": "uca_vini_22",
+        "answerKey": "uca_bellingham_24",
         "name": {
-          "en": "Vinícius Júnior (2021–22)",
-          "ar": "فينيسيوس جونيور (2021–22)"
+          "en": "Jude Bellingham (2023–24)",
+          "ar": "جود بيلينغهام (2023–24)"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
         },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
-          "fallbackText": "VJR"
+          "fallbackText": "JB5"
         },
         "stat": {
           "en": "5 Assists",
           "ar": "5 تمريرات حاسمة"
-        },
-        "subText": {
-          "en": "Real Madrid",
-          "ar": "ريال مدريد (الرابعة عشرة)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Most assists in a single Champions League tournament campaign",
-      "ar": "أكثر التمريرات الحاسمة للاعب في نسخة واحدة من دوري أبطال أوروبا"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 player campaigns by assists provided in a single La Liga season",
       "ar": "رتّب مواسم اللاعبين الخمسة حسب عدد التمريرات الحاسمة في موسم واحد بالدوري الإسباني"
+    },
+    "subtitle": {
+      "en": "Most assists in a single 38-game La Liga campaign",
+      "ar": "أكثر التمريرات الحاسمة في موسم واحد من الليغا"
     },
     "category": "seasons",
     "answers": [
@@ -4493,6 +3835,10 @@
           "en": "Lionel Messi (2019–20)",
           "ar": "ليونيل ميسي (2019–20)"
         },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
@@ -4501,10 +3847,6 @@
         "stat": {
           "en": "21 Assists",
           "ar": "21 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Barcelona",
-          "ar": "برشلونة"
         }
       },
       {
@@ -4512,6 +3854,10 @@
         "name": {
           "en": "Xavi Hernández (2008–09)",
           "ar": "تشافي هيرنانديز (2008–09)"
+        },
+        "subText": {
+          "en": "Barcelona (Pep Treble Season)",
+          "ar": "برشلونة (موسم ثلاثية غوارديولا)"
         },
         "media": {
           "type": "player",
@@ -4521,10 +3867,6 @@
         "stat": {
           "en": "20 Assists",
           "ar": "20 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Barcelona (Pep Treble Season)",
-          "ar": "برشلونة (موسم الثلاثية التاريخية)"
         }
       },
       {
@@ -4532,6 +3874,10 @@
         "name": {
           "en": "Mesut Özil (2011–12)",
           "ar": "مسعود أوزيل (2011–12)"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
         },
         "media": {
           "type": "player",
@@ -4541,10 +3887,6 @@
         "stat": {
           "en": "17 Assists",
           "ar": "17 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Real Madrid",
-          "ar": "ريال مدريد"
         }
       },
       {
@@ -4552,6 +3894,10 @@
         "name": {
           "en": "Luis Suárez (2015–16)",
           "ar": "لويس سواريز (2015–16)"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
         },
         "media": {
           "type": "player",
@@ -4561,42 +3907,37 @@
         "stat": {
           "en": "16 Assists",
           "ar": "16 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Barcelona",
-          "ar": "برشلونة"
         }
       },
       {
-        "answerKey": "lla_dimaria_13",
+        "answerKey": "lla_baena_24",
         "name": {
-          "en": "Ángel Di María (2012–13)",
-          "ar": "أنخيل دي ماريا (2012–13)"
+          "en": "Álex Baena (2023–24)",
+          "ar": "أليكس باينا (2023–24)"
+        },
+        "subText": {
+          "en": "Villarreal",
+          "ar": "فياريال"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
-          "fallbackText": "ADM"
+          "fallbackText": "ÁB"
         },
         "stat": {
           "en": "14 Assists",
           "ar": "14 تمريرة حاسمة"
-        },
-        "subText": {
-          "en": "Real Madrid",
-          "ar": "ريال مدريد"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Most assists in a single 38-game La Liga campaign",
-      "ar": "أكثر التمريرات الحاسمة في موسم واحد من الليغا"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these iconic managers by total official trophies won in their managerial careers",
-      "ar": "رتب هؤلاء المدربين الأساطير حسب إجمالي البطولات الرسمية التي حققوها في مسيرتهم التدريبية"
+      "en": "Rank these iconic managers by total official trophies won in their managerial careers (as of December 2026)",
+      "ar": "رتّب هؤلاء المدربين الأساطير حسب إجمالي البطولات الرسمية التي حققوها في مسيرتهم التدريبية (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Masterminds who conquered domestic and international silverware",
+      "ar": "المدربون الأكثر تتويجاً بالألقاب الرسمية في تاريخ الساحرة المستديرة"
     },
     "category": "seasons",
     "answers": [
@@ -4604,7 +3945,7 @@
         "answerKey": "sir-alex-ferguson",
         "name": {
           "en": "Sir Alex Ferguson",
-          "ar": "سير أليكس فيرجسون"
+          "ar": "السير أليكس فيرغسون"
         },
         "media": {
           "type": "player",
@@ -4620,7 +3961,7 @@
         "answerKey": "pep-guardiola",
         "name": {
           "en": "Pep Guardiola",
-          "ar": "بيب جوارديولا"
+          "ar": "بيب غوارديولا"
         },
         "media": {
           "type": "player",
@@ -4628,8 +3969,8 @@
           "fallbackText": "PG"
         },
         "stat": {
-          "en": "39 trophies",
-          "ar": "39 بطولة"
+          "en": "41 trophies",
+          "ar": "41 بطولة"
         }
       },
       {
@@ -4644,8 +3985,8 @@
           "fallbackText": "CA"
         },
         "stat": {
-          "en": "30 trophies",
-          "ar": "30 بطولة"
+          "en": "31 trophies",
+          "ar": "31 بطولة"
         }
       },
       {
@@ -4680,10 +4021,1172 @@
           "ar": "13 بطولة"
         }
       }
-    ],
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Cristiano Ronaldo club seasons by all-competition goals scored",
+      "ar": "رتّب أفضل 5 مواسم لكريستيانو رونالدو مع الأندية حسب الأهداف في جميع المسابقات"
+    },
     "subtitle": {
-      "en": "Masterminds who conquered domestic and international silverware",
-      "ar": "المدربون الأكثر تتويجاً بالألقاب الرسمية في تاريخ الساحرة المستديرة"
-    }
+      "en": "Highest to lowest official club goals in a single season",
+      "ar": "من الأعلى إلى الأقل في إجمالي الأهداف الرسمية مع النادي في موسم واحد"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "cr7_ssn_2014_15",
+        "name": {
+          "en": "2014–15",
+          "ar": "موسم 2014–2015"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "61 Goals",
+          "ar": "61 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2011_12",
+        "name": {
+          "en": "2011–12",
+          "ar": "موسم 2011–2012"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "60 Goals",
+          "ar": "60 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2012_13",
+        "name": {
+          "en": "2012–13",
+          "ar": "موسم 2012–2013"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "55 Goals",
+          "ar": "55 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2010_11",
+        "name": {
+          "en": "2010–11",
+          "ar": "موسم 2010–2011"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "53 Goals",
+          "ar": "53 هدفاً"
+        }
+      },
+      {
+        "answerKey": "cr7_ssn_2013_14",
+        "name": {
+          "en": "2013–14",
+          "ar": "موسم 2013–2014"
+        },
+        "subText": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "51 Goals",
+          "ar": "51 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 Lionel Messi club seasons by all-competition goals scored",
+      "ar": "رتّب أفضل 5 مواسم لليونيل ميسي مع الأندية حسب الأهداف في جميع المسابقات"
+    },
+    "subtitle": {
+      "en": "Highest to lowest official club goals in a single season",
+      "ar": "من الأعلى إلى الأقل في إجمالي الأهداف الرسمية مع النادي في موسم واحد"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "lm10_ssn_2011_12",
+        "name": {
+          "en": "2011–12",
+          "ar": "موسم 2011–2012"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "73 Goals",
+          "ar": "73 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2012_13",
+        "name": {
+          "en": "2012–13",
+          "ar": "موسم 2012–2013"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "60 Goals",
+          "ar": "60 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2014_15",
+        "name": {
+          "en": "2014–15",
+          "ar": "موسم 2014–2015"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "58 Goals",
+          "ar": "58 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2016_17",
+        "name": {
+          "en": "2016–17",
+          "ar": "موسم 2016–2017"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "54 Goals",
+          "ar": "54 هدفاً"
+        }
+      },
+      {
+        "answerKey": "lm10_ssn_2010_11",
+        "name": {
+          "en": "2010–11",
+          "ar": "موسم 2010–2011"
+        },
+        "subText": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "53 Goals",
+          "ar": "53 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 La Liga campaigns by highest season points total (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة في الليغا حسب أعلى رصيد نقاط في موسم واحد (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest single-season points tally in La Liga",
+      "ar": "من الأعلى إلى الأقل في عدد النقاط خلال موسم واحد من الليغا"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "ll_pts_rm_11_12",
+        "name": {
+          "en": "Real Madrid (2011–12)",
+          "ar": "ريال مدريد (2011–2012)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "100 Pts",
+          "ar": "100 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_bar_09_10",
+        "name": {
+          "en": "Barcelona (2009–10)",
+          "ar": "برشلونة (2009–2010)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "99 Pts",
+          "ar": "99 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_rm_09_10",
+        "name": {
+          "en": "Real Madrid (2009–10)",
+          "ar": "ريال مدريد (2009–2010)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "96 Pts",
+          "ar": "96 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_rm_23_24",
+        "name": {
+          "en": "Real Madrid (2023–24)",
+          "ar": "ريال مدريد (2023–2024)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "95 Pts",
+          "ar": "95 نقطة"
+        }
+      },
+      {
+        "answerKey": "ll_pts_bar_14_15",
+        "name": {
+          "en": "Barcelona (2014–15)",
+          "ar": "برشلونة (2014–2015)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "94 Pts",
+          "ar": "94 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Serie A campaigns by highest season points total (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة في الدوري الإيطالي حسب أعلى رصيد نقاط في موسم واحد (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest single-season points tally in Serie A",
+      "ar": "من الأعلى إلى الأقل في عدد النقاط خلال موسم واحد من الدوري الإيطالي"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "sa_pts_juv_13_14",
+        "name": {
+          "en": "Juventus (2013–14)",
+          "ar": "يوفنتوس (2013–2014)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
+          "fallbackText": "JUV"
+        },
+        "stat": {
+          "en": "102 Pts",
+          "ar": "102 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_int_06_07",
+        "name": {
+          "en": "Inter Milan (2006–07)",
+          "ar": "إنتر ميلان (2006–2007)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
+          "fallbackText": "INT"
+        },
+        "stat": {
+          "en": "97 Pts",
+          "ar": "97 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_juv_17_18",
+        "name": {
+          "en": "Juventus (2017–18)",
+          "ar": "يوفنتوس (2017–2018)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/496.png",
+          "fallbackText": "JUV"
+        },
+        "stat": {
+          "en": "95 Pts",
+          "ar": "95 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_int_23_24",
+        "name": {
+          "en": "Inter Milan (2023–24)",
+          "ar": "إنتر ميلان (2023–2024)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
+          "fallbackText": "INT"
+        },
+        "stat": {
+          "en": "94 Pts",
+          "ar": "94 نقطة"
+        }
+      },
+      {
+        "answerKey": "sa_pts_int_20_21",
+        "name": {
+          "en": "Inter Milan (2020–21)",
+          "ar": "إنتر ميلان (2020–2021)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/505.png",
+          "fallbackText": "INT"
+        },
+        "stat": {
+          "en": "91 Pts",
+          "ar": "91 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Bundesliga campaigns by highest season points total (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة في البوندسليغا حسب أعلى رصيد نقاط في موسم واحد (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest single-season points tally in the Bundesliga",
+      "ar": "من الأعلى إلى الأقل في عدد النقاط خلال موسم واحد من الدوري الألماني"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "bl_pts_bay_12_13",
+        "name": {
+          "en": "Bayern Munich (2012–13)",
+          "ar": "بايرن ميونخ (2012–2013)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "91 Pts",
+          "ar": "91 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_lev_23_24",
+        "name": {
+          "en": "Bayer Leverkusen (2023–24)",
+          "ar": "باير ليفركوزن (2023–2024)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/168.png",
+          "fallbackText": "B04"
+        },
+        "stat": {
+          "en": "90 Pts",
+          "ar": "90 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_bay_25_26",
+        "name": {
+          "en": "Bayern Munich (2025–26)",
+          "ar": "بايرن ميونخ (2025–2026)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "89 Pts",
+          "ar": "89 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_bay_15_16",
+        "name": {
+          "en": "Bayern Munich (2015–16)",
+          "ar": "بايرن ميونخ (2015–2016)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "88 Pts",
+          "ar": "88 نقطة"
+        }
+      },
+      {
+        "answerKey": "bl_pts_bay_17_18",
+        "name": {
+          "en": "Bayern Munich (2017–18)",
+          "ar": "بايرن ميونخ (2017–2018)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "84 Pts",
+          "ar": "84 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank the top 5 highest points totals in a single Ligue 1 season (as of December 2026)",
+      "ar": "رتّب المواسم الخمسة الأعلى نقاطاً في موسم واحد بالدوري الفرنسي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Highest to lowest points",
+      "ar": "من الأعلى إلى الأدنى نقاطاً"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "l1_psg_2015_16",
+        "name": {
+          "en": "Paris Saint-Germain (2015–16)",
+          "ar": "باريس سان جيرمان (2015–16)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "96 Points",
+          "ar": "96 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_mon_2016_17",
+        "name": {
+          "en": "Monaco (2016–17)",
+          "ar": "موناكو (2016–17)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/91.png",
+          "fallbackText": "MON"
+        },
+        "stat": {
+          "en": "95 Points",
+          "ar": "95 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_psg_2017_18",
+        "name": {
+          "en": "Paris Saint-Germain (2017–18)",
+          "ar": "باريس سان جيرمان (2017–18)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "93 Points",
+          "ar": "93 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_psg_2018_19",
+        "name": {
+          "en": "Paris Saint-Germain (2018–19)",
+          "ar": "باريس سان جيرمان (2018–19)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "91 Points",
+          "ar": "91 نقطة"
+        }
+      },
+      {
+        "answerKey": "l1_psg_2013_14",
+        "name": {
+          "en": "Paris Saint-Germain (2013–14)",
+          "ar": "باريس سان جيرمان (2013–14)"
+        },
+        "subText": {
+          "en": "Ligue 1 Champions",
+          "ar": "بطل الدوري الفرنسي"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/85.png",
+          "fallbackText": "PSG"
+        },
+        "stat": {
+          "en": "89 Points",
+          "ar": "89 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank Neymar Jr.'s top 5 club seasons by all-competition goals scored",
+      "ar": "رتّب المواسم الخمسة الأعلى تسجيلاً لنيمار مع الأندية في جميع البطولات"
+    },
+    "subtitle": {
+      "en": "Most to fewest goals",
+      "ar": "من الأكثر إلى الأقل أهدافاً"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "ney_2012_san",
+        "name": {
+          "en": "2012 (Santos)",
+          "ar": "موسم 2012 (سانتوس)"
+        },
+        "subText": {
+          "en": "47 Matches",
+          "ar": "47 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "201"
+        },
+        "stat": {
+          "en": "43 Goals",
+          "ar": "43 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2010_san",
+        "name": {
+          "en": "2010 (Santos)",
+          "ar": "موسم 2010 (سانتوس)"
+        },
+        "subText": {
+          "en": "60 Matches",
+          "ar": "60 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "201"
+        },
+        "stat": {
+          "en": "42 Goals",
+          "ar": "42 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2014_15_fcb",
+        "name": {
+          "en": "2014–15 (Barcelona)",
+          "ar": "موسم 2014–15 (برشلونة)"
+        },
+        "subText": {
+          "en": "51 Matches",
+          "ar": "51 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "39 Goals",
+          "ar": "39 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2015_16_fcb",
+        "name": {
+          "en": "2015–16 (Barcelona)",
+          "ar": "موسم 2015–16 (برشلونة)"
+        },
+        "subText": {
+          "en": "49 Matches",
+          "ar": "49 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "31 Goals",
+          "ar": "31 هدفاً"
+        }
+      },
+      {
+        "answerKey": "ney_2017_18_psg",
+        "name": {
+          "en": "2017–18 (PSG)",
+          "ar": "موسم 2017–18 (باريس سان جيرمان)"
+        },
+        "subText": {
+          "en": "30 Matches",
+          "ar": "30 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "28 Goals",
+          "ar": "28 هدفاً"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 La Liga team campaigns by league goals scored",
+      "ar": "رتّب هذه المواسم الخمسة لأندية الليغا حسب عدد الأهداف المسجلة في الدوري"
+    },
+    "subtitle": {
+      "en": "Total goals scored in a 38-match La Liga season",
+      "ar": "مجموع الأهداف المسجلة في موسم الليغا المكوّن من 38 جولة"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "real-madrid-2011-12",
+        "name": {
+          "en": "Real Madrid (2011–12)",
+          "ar": "ريال مدريد (2011–12)"
+        },
+        "subText": {
+          "en": "1st place (100 pts)",
+          "ar": "المركز الأول (100 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/541.png",
+          "fallbackText": "RMA"
+        },
+        "stat": {
+          "en": "121 goals",
+          "ar": "121 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2016-17",
+        "name": {
+          "en": "Barcelona (2016–17)",
+          "ar": "برشلونة (2016–17)"
+        },
+        "subText": {
+          "en": "2nd place (90 pts)",
+          "ar": "المركز الثاني (90 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "116 goals",
+          "ar": "116 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2012-13",
+        "name": {
+          "en": "Barcelona (2012–13)",
+          "ar": "برشلونة (2012–13)"
+        },
+        "subText": {
+          "en": "1st place (100 pts)",
+          "ar": "المركز الأول (100 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "115 goals",
+          "ar": "115 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2011-12",
+        "name": {
+          "en": "Barcelona (2011–12)",
+          "ar": "برشلونة (2011–12)"
+        },
+        "subText": {
+          "en": "2nd place (91 pts)",
+          "ar": "المركز الثاني (91 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "114 goals",
+          "ar": "114 هدفًا"
+        }
+      },
+      {
+        "answerKey": "barcelona-2015-16",
+        "name": {
+          "en": "Barcelona (2015–16)",
+          "ar": "برشلونة (2015–16)"
+        },
+        "subText": {
+          "en": "1st place (91 pts)",
+          "ar": "المركز الأول (91 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/529.png",
+          "fallbackText": "FCB"
+        },
+        "stat": {
+          "en": "112 goals",
+          "ar": "112 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Bayern Munich Bundesliga seasons by league goals scored (as of December 2026)",
+      "ar": "رتّب هذه المواسم الخمسة لبايرن ميونخ في البوندسليغا حسب عدد الأهداف المسجلة (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Total goals scored by Bayern Munich in a 34-match Bundesliga campaign",
+      "ar": "مجموع أهداف بايرن ميونخ في موسم البوندسليغا المكوّن من 34 جولة"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "bayern-2025-26",
+        "name": {
+          "en": "Bayern Munich (2025–26)",
+          "ar": "بايرن ميونخ (2025–26)"
+        },
+        "subText": {
+          "en": "Champions (89 pts)",
+          "ar": "البطل (89 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "122 goals",
+          "ar": "122 هدفًا"
+        }
+      },
+      {
+        "answerKey": "bayern-1971-72",
+        "name": {
+          "en": "Bayern Munich (1971–72)",
+          "ar": "بايرن ميونخ (1971–72)"
+        },
+        "subText": {
+          "en": "Champions (55 pts, 2-pt era)",
+          "ar": "البطل (55 نقطة، نظام النقطتين)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "101 goals",
+          "ar": "101 هدف"
+        }
+      },
+      {
+        "answerKey": "bayern-2019-20",
+        "name": {
+          "en": "Bayern Munich (2019–20)",
+          "ar": "بايرن ميونخ (2019–20)"
+        },
+        "subText": {
+          "en": "Champions (82 pts)",
+          "ar": "البطل (82 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "100 goals",
+          "ar": "100 هدف"
+        }
+      },
+      {
+        "answerKey": "bayern-2020-21",
+        "name": {
+          "en": "Bayern Munich (2020–21)",
+          "ar": "بايرن ميونخ (2020–21)"
+        },
+        "subText": {
+          "en": "Champions (78 pts)",
+          "ar": "البطل (78 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "99 goals",
+          "ar": "99 هدفًا"
+        }
+      },
+      {
+        "answerKey": "bayern-2012-13",
+        "name": {
+          "en": "Bayern Munich (2012–13)",
+          "ar": "بايرن ميونخ (2012–13)"
+        },
+        "subText": {
+          "en": "Champions (91 pts)",
+          "ar": "البطل (91 نقطة)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/157.png",
+          "fallbackText": "BAY"
+        },
+        "stat": {
+          "en": "98 goals",
+          "ar": "98 هدفًا"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Arsenal Premier League seasons by final league points (as of December 2026)",
+      "ar": "رتّب هذه المواسم الخمسة لأرسنال في البريميرليغ حسب رصيد النقاط النهائي (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Final points tally in a 38-match Premier League season",
+      "ar": "الرصيد النهائي للنقاط في موسم البريميرليغ المكوّن من 38 جولة"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "arsenal-2003-04",
+        "name": {
+          "en": "Arsenal (2003–04)",
+          "ar": "أرسنال (2003–04)"
+        },
+        "subText": {
+          "en": "1st place (Champions)",
+          "ar": "المركز الأول (البطل)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "90 points",
+          "ar": "90 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2023-24",
+        "name": {
+          "en": "Arsenal (2023–24)",
+          "ar": "أرسنال (2023–24)"
+        },
+        "subText": {
+          "en": "2nd place",
+          "ar": "المركز الثاني"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "89 points",
+          "ar": "89 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2001-02",
+        "name": {
+          "en": "Arsenal (2001–02)",
+          "ar": "أرسنال (2001–02)"
+        },
+        "subText": {
+          "en": "1st place (Champions)",
+          "ar": "المركز الأول (البطل)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "87 points",
+          "ar": "87 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2025-26",
+        "name": {
+          "en": "Arsenal (2025–26)",
+          "ar": "أرسنال (2025–26)"
+        },
+        "subText": {
+          "en": "1st place (Champions)",
+          "ar": "المركز الأول (البطل)"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "85 points",
+          "ar": "85 نقطة"
+        }
+      },
+      {
+        "answerKey": "arsenal-2022-23",
+        "name": {
+          "en": "Arsenal (2022–23)",
+          "ar": "أرسنال (2022–23)"
+        },
+        "subText": {
+          "en": "2nd place",
+          "ar": "المركز الثاني"
+        },
+        "media": {
+          "type": "club",
+          "primaryUrl": "https://media.api-sports.io/football/teams/42.png",
+          "fallbackText": "ARS"
+        },
+        "stat": {
+          "en": "84 points",
+          "ar": "84 نقطة"
+        }
+      }
+    ]
+  },
+  {
+    "title": {
+      "en": "Rank these 5 Robert Lewandowski club seasons by all-competition goals (as of December 2026)",
+      "ar": "رتّب هذه المواسم الخمسة لروبرت ليفاندوفسكي مع الأندية حسب أهدافه في جميع البطولات (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Official club goals across all competitions in a single season",
+      "ar": "أهدافه الرسمية مع النادي في جميع المسابقات خلال موسم واحد"
+    },
+    "category": "seasons",
+    "answers": [
+      {
+        "answerKey": "lewandowski-2019-20",
+        "name": {
+          "en": "2019–20 (Bayern Munich)",
+          "ar": "2019–20 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "47 appearances",
+          "ar": "47 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH"
+        },
+        "stat": {
+          "en": "55 goals",
+          "ar": "55 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2021-22",
+        "name": {
+          "en": "2021–22 (Bayern Munich)",
+          "ar": "2021–22 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "46 appearances",
+          "ar": "46 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH9"
+        },
+        "stat": {
+          "en": "50 goals",
+          "ar": "50 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2020-21",
+        "name": {
+          "en": "2020–21 (Bayern Munich)",
+          "ar": "2020–21 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "40 appearances",
+          "ar": "40 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
+          "fallbackText": "EH9"
+        },
+        "stat": {
+          "en": "48 goals",
+          "ar": "48 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2016-17",
+        "name": {
+          "en": "2016–17 (Bayern Munich)",
+          "ar": "2016–17 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "47 appearances",
+          "ar": "47 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "43 goals",
+          "ar": "43 هدفًا"
+        }
+      },
+      {
+        "answerKey": "lewandowski-2015-16",
+        "name": {
+          "en": "2015–16 (Bayern Munich)",
+          "ar": "2015–16 (بايرن ميونخ)"
+        },
+        "subText": {
+          "en": "51 appearances",
+          "ar": "51 مباراة"
+        },
+        "media": {
+          "type": "player",
+          "fallbackText": "21"
+        },
+        "stat": {
+          "en": "42 goals",
+          "ar": "42 هدفًا"
+        }
+      }
+    ]
   }
 ]

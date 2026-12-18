@@ -270,56 +270,150 @@ export const clearQuestionBank = internalMutation({
   },
 });
 
+function normalizeRankTitleKey(titleEn: string): string {
+  return titleEn
+    .trim()
+    .toLowerCase()
+    .replace(/\s*\(as of december 2026\)\s*$/i, "")
+    .replace(/\s*\(1930–2026\)\s*$/i, "")
+    .trim();
+}
+
+function stableRankEqual(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (a === null || b === null || a === undefined || b === undefined) {
+    return (a ?? undefined) === (b ?? undefined);
+  }
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
+      return false;
+    }
+    return a.every((item, idx) => stableRankEqual(item, b[idx]));
+  }
+  if (typeof a === "object" && typeof b === "object") {
+    const objA = a as Record<string, unknown>;
+    const objB = b as Record<string, unknown>;
+    const keysA = Object.keys(objA).filter((k) => objA[k] !== undefined);
+    const keysB = Object.keys(objB).filter((k) => objB[k] !== undefined);
+    if (keysA.length !== keysB.length) return false;
+    return keysA.every((k) => k in objB && stableRankEqual(objA[k], objB[k]));
+  }
+  return false;
+}
+
+function isSameRankDoc(
+  existing: Doc<"rankQuestions">,
+  nextDoc: {
+    title: { en: string; ar: string };
+    subtitle?: { en: string; ar: string };
+    category?: string;
+    answers: Doc<"rankQuestions">["answers"];
+    isActive: boolean;
+  }
+): boolean {
+  return (
+    stableRankEqual(existing.title, nextDoc.title) &&
+    stableRankEqual(existing.subtitle, nextDoc.subtitle) &&
+    (existing.category ?? undefined) === (nextDoc.category ?? undefined) &&
+    existing.isActive === nextDoc.isActive &&
+    stableRankEqual(existing.answers, nextDoc.answers)
+  );
+}
+
 /**
- * Seeds or updates the verified question bank in Convex (internal admin CLI only).
+ * Seeds or diff-updates the verified Rank question bank in Convex (internal admin CLI only).
+ * Supports dryRun preview and skips unchanged questions to minimize Convex writes.
  */
 export const seedQuestionBank = internalMutation({
-  args: {},
+  args: {
+    dryRun: v.optional(v.boolean()),
+  },
 
-  handler: async (ctx) => {
+  handler: async (ctx, args) => {
+    const dryRun = args.dryRun ?? false;
+
     // Validate bank first
     validateQuestionBank(allRankSeedQuestions);
 
     const allDbQuestions = await ctx.db.query("rankQuestions").collect();
-    const dbQuestionMap = new Map(allDbQuestions.map((q) => [q.title.en.trim().toLowerCase(), q]));
+    const dbByExactTitle = new Map<string, Doc<"rankQuestions">[]>();
+    const dbByNormalizedTitle = new Map<string, Doc<"rankQuestions">[]>();
 
-    let inserted = 0;
+    for (const q of allDbQuestions) {
+      const exactKey = q.title.en.trim().toLowerCase();
+      const normKey = normalizeRankTitleKey(q.title.en);
+      dbByExactTitle.set(exactKey, [...(dbByExactTitle.get(exactKey) ?? []), q]);
+      dbByNormalizedTitle.set(normKey, [...(dbByNormalizedTitle.get(normKey) ?? []), q]);
+    }
+
+    const matchedDbIds = new Set<Id<"rankQuestions">>();
+    let skippedUnchanged = 0;
     let updated = 0;
+    let inserted = 0;
+    let deleted = 0;
 
     for (const q of allRankSeedQuestions) {
-      const titleKey = q.title.en.trim().toLowerCase();
-      const existing = dbQuestionMap.get(titleKey);
+      const exactKey = q.title.en.trim().toLowerCase();
+      const normKey = normalizeRankTitleKey(q.title.en);
 
-      const docData = {
+      const nextDoc = {
         title: q.title,
         subtitle: q.subtitle,
         category: q.category,
-        answers: q.answers,
+        answers: q.answers as Doc<"rankQuestions">["answers"],
         isActive: q.isActive ?? true,
-        createdAt: Date.now(),
-        randomKey: Math.random(),
       };
 
+      const candidatePool = [
+        ...(dbByExactTitle.get(exactKey) ?? []),
+        ...(dbByNormalizedTitle.get(normKey) ?? []),
+      ];
+      const existing = candidatePool.find((doc) => !matchedDbIds.has(doc._id));
+
       if (existing) {
-        await ctx.db.patch(existing._id, docData);
+        matchedDbIds.add(existing._id);
+        if (isSameRankDoc(existing, nextDoc)) {
+          skippedUnchanged++;
+          continue;
+        }
+        if (!dryRun) {
+          await ctx.db.patch(existing._id, {
+            ...nextDoc,
+            randomKey: existing.randomKey ?? Math.random(),
+          });
+        }
         updated++;
       } else {
-        await ctx.db.insert("rankQuestions", docData);
+        if (!dryRun) {
+          await ctx.db.insert("rankQuestions", {
+            ...nextDoc,
+            createdAt: Date.now(),
+            randomKey: Math.random(),
+          });
+        }
         inserted++;
       }
     }
 
-    // Clean up questions removed from seed bank
-    const validTitles = new Set(allRankSeedQuestions.map((q) => q.title.en.trim().toLowerCase()));
-    let deleted = 0;
     for (const dbQ of allDbQuestions) {
-      if (!validTitles.has(dbQ.title.en.trim().toLowerCase())) {
-        await ctx.db.delete(dbQ._id);
+      if (!matchedDbIds.has(dbQ._id)) {
+        if (!dryRun) {
+          await ctx.db.delete(dbQ._id);
+        }
         deleted++;
       }
     }
 
-    return { total: allRankSeedQuestions.length, inserted, updated, deleted };
+    return {
+      dryRun,
+      total: allRankSeedQuestions.length,
+      reads: allDbQuestions.length,
+      writes: dryRun ? 0 : updated + inserted + deleted,
+      skippedUnchanged,
+      updated,
+      inserted,
+      deleted,
+    };
   },
 });
 

@@ -1,0 +1,1847 @@
+[
+  {
+    "question": {
+      "en": "Which national team won the 2026 FIFA World Cup by defeating Argentina 1–0 after extra time in the final?",
+      "ar": "أي منتخب وطني تُوّج بلقب كأس العالم 2026 بعد فوزه على الأرجنتين 1–0 بعد الأشواط الإضافية في النهائي؟"
+    },
+    "type": "mcq",
+    "category": "world_cup",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Spain",
+          "ar": "إسبانيا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "France",
+          "ar": "فرنسا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Brazil",
+          "ar": "البرازيل"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "England",
+          "ar": "إنجلترا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which player won the Golden Ball as the best player of the 2026 FIFA World Cup?",
+      "ar": "أي لاعب فاز بالكرة الذهبية لأفضل لاعب في كأس العالم 2026؟"
+    },
+    "type": "mcq",
+    "category": "world_cup",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Rodri",
+          "ar": "رودري"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Lionel Messi",
+          "ar": "ليونيل ميسي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Lamine Yamal",
+          "ar": "لامين يامال"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club won the 2025–26 English Premier League title, their first league championship since 2003–04?",
+      "ar": "أي نادٍ تُوّج بلقب الدوري الإنجليزي الممتاز لموسم 2025–2026، وهو أول لقب دوري له منذ موسم 2003–2004؟"
+    },
+    "type": "mcq",
+    "category": "premier_league",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Arsenal",
+          "ar": "أرسنال"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Chelsea",
+          "ar": "تشيلسي"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club won the 2024–25 English Premier League title in manager Arne Slot's debut season?",
+      "ar": "أي نادٍ فاز بلقب الدوري الإنجليزي الممتاز لموسم 2024–2025 في الموسم الأول للمدرب آرني سلوت؟"
+    },
+    "type": "mcq",
+    "category": "premier_league",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Arsenal",
+          "ar": "أرسنال"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Chelsea",
+          "ar": "تشيلسي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which French club won back-to-back UEFA Champions League titles in 2025 and 2026?",
+      "ar": "أي نادٍ فرنسي تُوّج بلقب دوري أبطال أوروبا مرتين متتاليتين في عامي 2025 و2026؟"
+    },
+    "type": "mcq",
+    "category": "champions_league",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Paris Saint-Germain",
+          "ar": "باريس سان جيرمان"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Olympique de Marseille",
+          "ar": "أولمبيك مارسيليا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "AS Monaco",
+          "ar": "موناكو"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Olympique Lyonnais",
+          "ar": "أولمبيك ليون"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club suffered a record 5–0 defeat to Paris Saint-Germain in the 2025 UEFA Champions League final in Munich?",
+      "ar": "أي نادٍ تلقّى هزيمة تاريخية بنتيجة 5–0 أمام باريس سان جيرمان في نهائي دوري أبطال أوروبا 2025 في ميونخ؟"
+    },
+    "type": "mcq",
+    "category": "champions_league",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Arsenal",
+          "ar": "أرسنال"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Inter Milan",
+          "ar": "إنتر ميلان"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Bayern Munich",
+          "ar": "بايرن ميونخ"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which English club won the inaugural 32-team 2025 FIFA Club World Cup by defeating Paris Saint-Germain 3–0 in the final?",
+      "ar": "أي نادٍ إنجليزي فاز بالنسخة الافتتاحية من كأس العالم للأندية بمشاركة 32 فريقاً عام 2025 بعد تغلبه على باريس سان جيرمان 3–0 في النهائي؟"
+    },
+    "type": "mcq",
+    "category": "international",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Manchester City",
+          "ar": "مانشستر سيتي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Arsenal",
+          "ar": "أرسنال"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Chelsea",
+          "ar": "تشيلسي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Liverpool",
+          "ar": "ليفربول"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which French forward won the 2025 Men's Ballon d'Or award after guiding Paris Saint-Germain to UEFA Champions League glory?",
+      "ar": "أي مهاجم فرنسي فاز بجائزة الكرة الذهبية للرجال عام 2025 بعد قيادة باريس سان جيرمان للتتويج بدوري أبطال أوروبا؟"
+    },
+    "type": "mcq",
+    "category": "awards",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Antoine Griezmann",
+          "ar": "أنطوان غريزمان"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Désiré Doué",
+          "ar": "ديزيريه دوي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Ousmane Dembélé",
+          "ar": "عثمان ديمبيلي"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which England captain won the 2026 Men's Ballon d'Or award while playing for Bayern Munich?",
+      "ar": "أي قائد لمنتخب إنجلترا فاز بجائزة الكرة الذهبية للرجال عام 2026 أثناء لعبه في صفوف بايرن ميونخ؟"
+    },
+    "type": "mcq",
+    "category": "awards",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Harry Kane",
+          "ar": "هاري كين"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Jude Bellingham",
+          "ar": "جود بيلينغهام"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Bukayo Saka",
+          "ar": "بوكايو ساكا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Phil Foden",
+          "ar": "فيل فودين"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which English club defeated Manchester United 1–0 in Bilbao to win the 2024–25 UEFA Europa League?",
+      "ar": "أي نادٍ إنجليزي تغلّب على مانشستر يونايتد بنتيجة 1–0 في بلباو ليتوّج بلقب الدوري الأوروبي لموسم 2024–2025؟"
+    },
+    "type": "mcq",
+    "category": "europa_league",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Chelsea",
+          "ar": "تشيلسي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Tottenham Hotspur",
+          "ar": "توتنهام هوتسبير"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Aston Villa",
+          "ar": "أستون فيلا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "West Ham United",
+          "ar": "وست هام يونايتد"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Under manager Hansi Flick, which club won back-to-back Spanish La Liga titles in 2024–25 and 2025–26?",
+      "ar": "تحت قيادة المدرب هانزي فليك، أي نادٍ فاز بلقب الدوري الإسباني مرتين متتاليتين في موسمي 2024–2025 و2025–2026؟"
+    },
+    "type": "mcq",
+    "category": "la_liga",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Real Madrid",
+          "ar": "ريال مدريد"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Atlético Madrid",
+          "ar": "أتلتيكو مدريد"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Barcelona",
+          "ar": "برشلونة"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Athletic Bilbao",
+          "ar": "أتلتيك بيلباو"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which country won the 2023 FIFA Women's World Cup by defeating England 1–0 in the final?",
+      "ar": "أي منتخب تُوّج بلقب كأس العالم للسيدات 2023 بعد فوزه على إنجلترا 1–0 في النهائي؟"
+    },
+    "type": "mcq",
+    "category": "international",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "United States",
+          "ar": "الولايات المتحدة"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Germany",
+          "ar": "ألمانيا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "France",
+          "ar": "فرنسا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Spain",
+          "ar": "إسبانيا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which South American national football team is famously nicknamed \"La Albiceleste\" (The White and Sky Blue)?",
+      "ar": "أي منتخب وطني في أمريكا الجنوبية يُلقّب بـ «لا ألبيسيليستي» (الأبيض والأزرق السماوي)؟"
+    },
+    "type": "mcq",
+    "category": "international",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Argentina",
+          "ar": "الأرجنتين"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Uruguay",
+          "ar": "أوروغواي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Brazil",
+          "ar": "البرازيل"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Colombia",
+          "ar": "كولومبيا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which Major League Soccer club did Lionel Messi join in July 2023 after leaving Paris Saint-Germain?",
+      "ar": "إلى أي نادٍ في الدوري الأمريكي لكرة القدم انضم ليونيل ميسي في يوليو 2023 بعد رحيله عن باريس سان جيرمان؟"
+    },
+    "type": "mcq",
+    "category": "legends",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "LA Galaxy",
+          "ar": "لوس أنجلوس غالاكسي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Inter Miami",
+          "ar": "إنتر ميامي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "New York City FC",
+          "ar": "نيويورك سيتي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Atlanta United",
+          "ar": "أتلانتا يونايتد"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which African national team did legendary striker Didier Drogba represent at international level?",
+      "ar": "أي منتخب إفريقي مثّله المهاجم الأسطوري ديدييه دروغبا على الصعيد الدولي؟"
+    },
+    "type": "mcq",
+    "category": "legends",
+    "difficulty": "easy",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Cameroon",
+          "ar": "الكاميرون"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Senegal",
+          "ar": "السنغال"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Ivory Coast",
+          "ar": "ساحل العاج"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Ghana",
+          "ar": "غانا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Who scored the 106th-minute extra-time winning goal for Spain against Argentina in the 2026 FIFA World Cup Final?",
+      "ar": "من سجل هدف الفوز لإسبانيا في الدقيقة 106 من الوقت الإضافي أمام الأرجنتين في نهائي كأس العالم 2026؟"
+    },
+    "type": "mcq",
+    "category": "world_cup",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Lamine Yamal",
+          "ar": "لامين يامال"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Nico Williams",
+          "ar": "نيكو ويليامز"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Ferran Torres",
+          "ar": "فيران توريس"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Dani Olmo",
+          "ar": "داني أولمو"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Who was officially credited with the lone winning goal for Tottenham Hotspur in their 1–0 victory over Manchester United in the 2024–25 UEFA Europa League Final?",
+      "ar": "من سُجّل باسمه هدف الفوز الوحيد لتوتنهام هوتسبير في انتصاره 1–0 على مانشستر يونايتد في نهائي الدوري الأوروبي 2024–25؟"
+    },
+    "type": "mcq",
+    "category": "europa_league",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Brennan Johnson",
+          "ar": "برينان جونسون"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Dominic Solanke",
+          "ar": "دومينيك سولانكي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Son Heung-min",
+          "ar": "سون هيونغ مين"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "James Maddison",
+          "ar": "جيمس ماديسون"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which national team became the first to win two UEFA Nations League titles by defeating Spain on penalties in the 2025 final?",
+      "ar": "حتى ديسمبر 2026، أي منتخب أصبح الأول الذي يفوز بلقبين في دوري الأمم الأوروبية بعد تغلبه على إسبانيا بركلات الترجيح في نهائي 2025؟"
+    },
+    "type": "mcq",
+    "category": "international",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "France",
+          "ar": "فرنسا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Italy",
+          "ar": "إيطاليا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Netherlands",
+          "ar": "هولندا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Portugal",
+          "ar": "البرتغال"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which Atalanta striker won the 2024–25 Serie A Capocannoniere award as the league's top goalscorer with 25 goals?",
+      "ar": "أي مهاجم في أتالانتا توج بجائزة هداف الدوري الإيطالي لموسم 2024–25 برصيد 25 هدفاً؟"
+    },
+    "type": "mcq",
+    "category": "serie_a",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Moise Kean",
+          "ar": "مويس كين"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Mateo Retegui",
+          "ar": "ماتيو ريتيغي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Ademola Lookman",
+          "ar": "أديمولا لوكمان"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Lautaro Martínez",
+          "ar": "لاوتارو مارتينيز"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club won the 2025–26 Serie A championship under head coach Cristian Chivu to secure their 21st Scudetto?",
+      "ar": "أي نادٍ توج بلقب الدوري الإيطالي لموسم 2025–26 تحت قيادة المدرب كريستيان كيفو ليحصد لقبه الحادي والعشرين؟"
+    },
+    "type": "mcq",
+    "category": "serie_a",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Napoli",
+          "ar": "نابولي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "AC Milan",
+          "ar": "إيه سي ميلان"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Inter Milan",
+          "ar": "إنتر ميلان"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Juventus",
+          "ar": "يوفنتوس"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which French forward finished as the top goalscorer of the 2025–26 Ligue 1 season with 21 goals?",
+      "ar": "أي مهاجم فرنسي أنهى موسم 2025–26 من الدوري الفرنسي في صدارة الهدافين برصيد 21 هدفاً؟"
+    },
+    "type": "mcq",
+    "category": "ligue_1",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Estéban Lepaul",
+          "ar": "إستيبان لوبول"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Mason Greenwood",
+          "ar": "ماسون غرينوود"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Ousmane Dembélé",
+          "ar": "عثمان ديمبيلي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Joaquín Panichelli",
+          "ar": "خواكين بانيشيلي"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club finished as runners-up behind Paris Saint-Germain in the 2025–26 Ligue 1 season with 70 points?",
+      "ar": "أي نادٍ أنهى موسم 2025–26 من الدوري الفرنسي في مركز الوصيف خلف باريس سان جيرمان برصيد 70 نقطة؟"
+    },
+    "type": "mcq",
+    "category": "ligue_1",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Lille",
+          "ar": "ليل"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Marseille",
+          "ar": "مرسيليا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Lyon",
+          "ar": "ليون"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "RC Lens",
+          "ar": "لانس"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club finished as runners-up behind Bayern Munich in the 2025–26 Bundesliga season with 73 points?",
+      "ar": "أي نادٍ أنهى موسم 2025–26 من الدوري الألماني في مركز الوصيف خلف بايرن ميونخ برصيد 73 نقطة؟"
+    },
+    "type": "mcq",
+    "category": "bundesliga",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Bayer Leverkusen",
+          "ar": "باير ليفركوزن"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Borussia Dortmund",
+          "ar": "بوروسيا دورتموند"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "RB Leipzig",
+          "ar": "آر بي لايبزيغ"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "VfB Stuttgart",
+          "ar": "شتوتغارت"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which Bundesliga club defeated third-tier side Arminia Bielefeld 4–2 in Berlin to win the 2024–25 DFB-Pokal Final?",
+      "ar": "أي نادٍ من الدوري الألماني تغلب على أرمينيا بيليفيلد من الدرجة الثالثة بنتيجة 4–2 في برلين ليفوز بنهائي كأس ألمانيا 2024–25؟"
+    },
+    "type": "mcq",
+    "category": "bundesliga",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Bayer Leverkusen",
+          "ar": "باير ليفركوزن"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Eintracht Frankfurt",
+          "ar": "آينتراخت فرانكفورت"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "VfB Stuttgart",
+          "ar": "شتوتغارت"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "RB Leipzig",
+          "ar": "آر بي لايبزيغ"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Who won the La Liga Pichichi Trophy as top scorer in the 2024–25 season after netting 31 goals in his debut campaign for Real Madrid?",
+      "ar": "من فاز بجائزة بيتشيشي لهداف الدوري الإسباني في موسم 2024–25 بعد تسجيله 31 هدفاً في موسمه الأول مع ريال مدريد؟"
+    },
+    "type": "mcq",
+    "category": "la_liga",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Kylian Mbappé",
+          "ar": "كيليان مبابي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Robert Lewandowski",
+          "ar": "روبرت ليفاندوفسكي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Raphinha",
+          "ar": "رافينيا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Vinícius Júnior",
+          "ar": "فينيسيوس جونيور"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which Premier League club defeated Rayo Vallecano 1–0 in May 2026 to win the 2025–26 UEFA Conference League and claim the first major European trophy in its history?",
+      "ar": "أي نادٍ من الدوري الإنجليزي الممتاز تغلب على رايو فايكانو بنتيجة 1–0 في مايو 2026 ليفوز بدوري المؤتمر الأوروبي 2025–26 ويحرز أول لقب أوروبي كبير في تاريخه؟"
+    },
+    "type": "mcq",
+    "category": "premier_league",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "West Ham United",
+          "ar": "وست هام يونايتد"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Brighton & Hove Albion",
+          "ar": "برايتون"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Crystal Palace",
+          "ar": "كريستال بالاس"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Fulham",
+          "ar": "فولهام"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "From which Premier League club did Liverpool sign striker Alexander Isak for a British-record £125 million fixed fee in September 2025?",
+      "ar": "من أي نادٍ في الدوري الإنجليزي الممتاز تعاقد ليفربول مع المهاجم ألكسندر إيزاك مقابل مبلغ ثابت قياسي في بريطانيا بلغ 125 مليون جنيه إسترليني في سبتمبر 2025؟"
+    },
+    "type": "mcq",
+    "category": "transfers",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Aston Villa",
+          "ar": "أستون فيلا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Newcastle United",
+          "ar": "نيوكاسل يونايتد"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Tottenham Hotspur",
+          "ar": "توتنهام هوتسبير"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Brighton & Hove Albion",
+          "ar": "برايتون"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which manager holds the all-time record with five UEFA Cup / UEFA Europa League titles after guiding Aston Villa to victory in the 2025–26 final?",
+      "ar": "حتى ديسمبر 2026، أي مدرب يحمل الرقم القياسي التاريخي بخمسة ألقاب في كأس الاتحاد الأوروبي / الدوري الأوروبي بعد قيادته أستون فيلا للفوز في نهائي 2025–26؟"
+    },
+    "type": "mcq",
+    "category": "managers",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "José Mourinho",
+          "ar": "جوزيه مورينيو"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Giovanni Trapattoni",
+          "ar": "جيوفاني تراباتوني"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Diego Simeone",
+          "ar": "دييغو سيميوني"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Unai Emery",
+          "ar": "أوناي إيمري"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which Spanish goalkeeper won the Golden Glove at the 2026 FIFA World Cup after keeping seven clean sheets in eight matches?",
+      "ar": "أي حارس مرمى إسباني فاز بجائزة القفاز الذهبي في كأس العالم 2026 بعد حفاظه على نظافة شباكه في سبع مباريات من أصل ثمانٍ؟"
+    },
+    "type": "mcq",
+    "category": "awards",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "David Raya",
+          "ar": "دافيد رايا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Emiliano Martínez",
+          "ar": "إميليانو مارتينيز"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Unai Simón",
+          "ar": "أوناي سيمون"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Mike Maignan",
+          "ar": "مايك مينيان"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which Brazilian club won their first-ever Copa Libertadores title in 2024 by defeating Atlético Mineiro 3–1 in Buenos Aires despite a first-minute red card?",
+      "ar": "أي نادٍ برازيلي تُوّج بأول لقب له على الإطلاق في كأس ليبرتادوريس عام 2024 بفوزه على أتلتيكو مينيرو 3–1 في بوينس آيرس رغم تلقيه بطاقة حمراء في الدقيقة الأولى؟"
+    },
+    "type": "mcq",
+    "category": "international",
+    "difficulty": "medium",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Flamengo",
+          "ar": "فلامنغو"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Botafogo",
+          "ar": "بوتافوغو"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Palmeiras",
+          "ar": "بالميراس"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Fluminense",
+          "ar": "فلومينينسي"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Under the IFAB Laws of the Game update introduced for the 2025–26 season (still in effect as of December 2026), what restart is awarded to the opposing team if a goalkeeper holds the ball with their hands inside their penalty area for more than eight seconds?",
+      "ar": "بموجب تعديل قوانين اللعبة الصادر عن المجلس الدولي لكرة القدم لموسم 2025–2026 (والساري حتى ديسمبر 2026)، ما استئناف اللعب الذي يُمنح للفريق المنافس إذا احتفظ حارس المرمى بالكرة بيديه داخل منطقة جزائه لأكثر من ثماني ثوانٍ؟"
+    },
+    "type": "mcq",
+    "category": "rules",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "An indirect free kick inside the penalty area",
+          "ar": "ركلة حرة غير مباشرة داخل منطقة الجزاء"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "A direct free kick from the edge of the penalty area",
+          "ar": "ركلة حرة مباشرة من على حافة منطقة الجزاء"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "A corner kick",
+          "ar": "ركلة ركنية"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "A penalty kick",
+          "ar": "ركلة جزاء"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Under the IFAB clarification to Law 14 issued in 2025, what is the referee's decision if a penalty taker accidentally touches the ball with both feet simultaneously—such as during a slip—and the ball enters the goal?",
+      "ar": "بموجب توضيح المجلس الدولي لكرة القدم للمادة 14 الصادر عام 2025، ما قرار الحكم إذا لمس منفذ ركلة الجزاء الكرة بكلتا قدميه دون قصد في آنٍ واحد — كما في حالة الانزلاق — ودخلت الكرة المرمى؟"
+    },
+    "type": "mcq",
+    "category": "rules",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "The goal stands as scored",
+          "ar": "يُحتسب الهدف صحيحاً"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "The penalty kick is retaken",
+          "ar": "تُعاد ركلة الجزاء"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "An indirect free kick is awarded to the defending team",
+          "ar": "تُمنح ركلة حرة غير مباشرة للفريق المدافع"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "A goal kick is awarded to the defending team",
+          "ar": "تُمنح ركلة مرمى للفريق المدافع"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club won the inaugural season of Germany's unified national Bundesliga in 1963–64?",
+      "ar": "أي نادٍ تُوّج بلقب الموسم الافتتاحي للدوري الألماني الموحد في 1963–1964؟"
+    },
+    "type": "mcq",
+    "category": "bundesliga",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "1. FC Köln",
+          "ar": "كولن"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Bayern Munich",
+          "ar": "بايرن ميونخ"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Borussia Dortmund",
+          "ar": "بوروسيا دورتموند"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Hamburger SV",
+          "ar": "هامبورغ"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, who remains the youngest goalscorer in German Bundesliga history, having scored for Borussia Dortmund at 16 years and 28 days old?",
+      "ar": "حتى ديسمبر 2026، من يظل أصغر هداف في تاريخ الدوري الألماني بعد تسجيله لصالح بوروسيا دورتموند بعمر 16 عاماً و28 يوماً؟"
+    },
+    "type": "mcq",
+    "category": "bundesliga",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Florian Wirtz",
+          "ar": "فلوريان فيرتز"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Nuri Şahin",
+          "ar": "نوري شاهين"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Jamal Musiala",
+          "ar": "جمال موسيالا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Youssoufa Moukoko",
+          "ar": "يوسوفا موكوكو"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "In the 1978–79 Serie A season, which club became the first team in the round-robin era of Italian top-flight football to finish an entire season undefeated yet still fail to win the Scudetto, placing second behind AC Milan?",
+      "ar": "في موسم 1978–1979 من الدوري الإيطالي، أي نادٍ أصبح أول فريق في حقبة الدوري بنظام الذهاب والإياب ينهي الموسم كاملاً دون هزيمة ومع ذلك يفشل في الفوز باللقب بحلوله ثانياً خلف ميلان؟"
+    },
+    "type": "mcq",
+    "category": "serie_a",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Torino",
+          "ar": "تورينو"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Perugia",
+          "ar": "بيروجيا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Fiorentina",
+          "ar": "فيورنتينا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Bologna",
+          "ar": "بولونيا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which player holds the all-time Serie A record for winning the most Capocannoniere (top goalscorer) awards, claiming the prize five times in the 1950s?",
+      "ar": "حتى ديسمبر 2026، من اللاعب الذي يحمل الرقم القياسي التاريخي في الدوري الإيطالي لأكثر عدد من مرات الفوز بجائزة الهداف بتحقيقها خمس مرات في خمسينيات القرن الماضي؟"
+    },
+    "type": "mcq",
+    "category": "serie_a",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Silvio Piola",
+          "ar": "سيلفيو بيولا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Ciro Immobile",
+          "ar": "تشيرو إيموبيلي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Gunnar Nordahl",
+          "ar": "غونار نوردال"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Giuseppe Meazza",
+          "ar": "جوزيبي مياتزا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Who became the first goalkeeper in UEFA Champions League history to score a goal from open play, netting a 95th-minute header for Standard Liège against AZ Alkmaar in December 2009?",
+      "ar": "من أصبح أول حارس مرمى في تاريخ دوري أبطال أوروبا يسجل هدفاً من لعب مفتوح، عندما أحرز هدفاً برأسه في الدقيقة 95 لصالح ستاندار لييج أمام ألكمار في ديسمبر 2009؟"
+    },
+    "type": "mcq",
+    "category": "champions_league",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Hans-Jörg Butt",
+          "ar": "هانز يورغ بوت"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Ivan Provedel",
+          "ar": "إيفان بروفيديل"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Vincent Enyeama",
+          "ar": "فينسنت إنياما"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Sinan Bolat",
+          "ar": "سنان بولات"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "At the 2010 FIFA World Cup in South Africa, which nation finished as the only unbeaten team in the entire tournament despite being eliminated in the group stage?",
+      "ar": "في كأس العالم 2010 بجنوب إفريقيا، أي منتخب أنهى البطولة بوصفه الفريق الوحيد الذي لم يتلقَّ أي هزيمة في البطولة بأكملها رغم خروجه من دور المجموعات؟"
+    },
+    "type": "mcq",
+    "category": "world_cup",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Switzerland",
+          "ar": "سويسرا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Slovakia",
+          "ar": "سلوفاكيا"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "New Zealand",
+          "ar": "نيوزيلندا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Ivory Coast",
+          "ar": "ساحل العاج"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, who remains the only substitute in FIFA World Cup history to score a hat-trick, netting three goals in seven minutes for Hungary against El Salvador in 1982?",
+      "ar": "حتى ديسمبر 2026، من يظل البديل الوحيد في تاريخ كأس العالم الذي سجل ثلاثية، وذلك بإحرازه ثلاثة أهداف في سبع دقائق لصالح المجر أمام السلفادور عام 1982؟"
+    },
+    "type": "mcq",
+    "category": "world_cup",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Oleg Salenko",
+          "ar": "أوليغ سالينكو"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "László Kiss",
+          "ar": "لاسلو كيس"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Paolo Rossi",
+          "ar": "باولو روسي"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Roger Milla",
+          "ar": "روجيه ميلا"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which Italian tactician remains the only manager in football history to win the European Cup, the UEFA Cup, and the European Cup Winners' Cup with the same club?",
+      "ar": "حتى ديسمبر 2026، من المدرب الإيطالي الذي يظل المدرب الوحيد في تاريخ كرة القدم الذي فاز بكأس أوروبا، وكأس الاتحاد الأوروبي، وكأس الكؤوس الأوروبية مع النادي نفسه؟"
+    },
+    "type": "mcq",
+    "category": "managers",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Arrigo Sacchi",
+          "ar": "أريغو ساكي"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Carlo Ancelotti",
+          "ar": "كارلو أنشيلوتي"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Giovanni Trapattoni",
+          "ar": "جوفاني تراباتوني"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Fabio Capello",
+          "ar": "فابيو كابيلو"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which pair of managers are the only two coaches in football history to have won both the FIFA World Cup and the UEFA Champions League or European Cup?",
+      "ar": "حتى ديسمبر 2026، أي ثنائي من المدربين هما المدربان الوحيدان في تاريخ كرة القدم اللذان فازا بكلٍّ من كأس العالم ودوري أبطال أوروبا أو كأس أوروبا؟"
+    },
+    "type": "mcq",
+    "category": "managers",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Carlo Ancelotti and Didier Deschamps",
+          "ar": "كارلو أنشيلوتي وديدييه ديشامب"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Ottmar Hitzfeld and Joachim Löw",
+          "ar": "أوتمار هيتسفيلد ويواكيم لوف"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Jupp Heynckes and Luis Aragonés",
+          "ar": "يوب هاينكس ولويس أراغونيس"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Marcello Lippi and Vicente del Bosque",
+          "ar": "مارتشيلو ليبي وفيسنتي ديل بوسكي"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which club holds the all-time European top-flight record recognized by UEFA for the longest unbeaten domestic league streak, going 104 consecutive matches without defeat between 1986 and 1989?",
+      "ar": "حتى ديسمبر 2026، أي نادٍ يحمل الرقم القياسي الأوروبي المعترف به من الاتحاد الأوروبي لكرة القدم لأطول سلسلة لا هزيمة في دوري الدرجة الأولى، بخوضه 104 مباريات متتالية دون خسارة بين عامي 1986 و1989؟"
+    },
+    "type": "mcq",
+    "category": "records",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "b",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Celtic",
+          "ar": "سلتيك"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Steaua București",
+          "ar": "ستيوا بوخارست"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Benfica",
+          "ar": "بنفيكا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "AC Milan",
+          "ar": "ميلان"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "Which club became the first British team to win a major European UEFA trophy when they defeated Atlético Madrid 5–1 in the 1963 European Cup Winners' Cup Final?",
+      "ar": "أي نادٍ أصبح أول فريق بريطاني يفوز بلقب أوروبي كبير تابع للاتحاد الأوروبي لكرة القدم عندما تغلب على أتلتيكو مدريد 5–1 في نهائي كأس الكؤوس الأوروبية عام 1963؟"
+    },
+    "type": "mcq",
+    "category": "history",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "d",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Celtic",
+          "ar": "سلتيك"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Manchester United",
+          "ar": "مانشستر يونايتد"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "West Ham United",
+          "ar": "وست هام يونايتد"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Tottenham Hotspur",
+          "ar": "توتنهام هوتسبير"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "As of December 2026, which 1954 FIFA World Cup quarter-final stands as the highest-scoring match in men's World Cup history with 12 total goals?",
+      "ar": "حتى ديسمبر 2026، أي مباراة في ربع نهائي كأس العالم 1954 تظل الأعلى تسجيلاً للأهداف في تاريخ كأس العالم للرجال بمجموع 12 هدفاً؟"
+    },
+    "type": "mcq",
+    "category": "world_cup",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "a",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Austria 7–5 Switzerland",
+          "ar": "النمسا 7–5 سويسرا"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Hungary 8–3 West Germany",
+          "ar": "المجر 8–3 ألمانيا الغربية"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Brazil 6–5 Poland",
+          "ar": "البرازيل 6–5 بولندا"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "France 6–3 West Germany",
+          "ar": "فرنسا 6–3 ألمانيا الغربية"
+        }
+      }
+    ]
+  },
+  {
+    "question": {
+      "en": "In the UEFA Euro 1996 Final at Wembley Stadium, which German striker scored the first-ever \"golden goal\" to decide a major international tournament?",
+      "ar": "في نهائي يورو 1996 على ملعب ويمبلي، أي مهاجم ألماني سجل أول «هدف ذهبي» في التاريخ يحسم بطولة دولية كبرى؟"
+    },
+    "type": "mcq",
+    "category": "history",
+    "difficulty": "hard",
+    "isActive": true,
+    "correctId": "c",
+    "options": [
+      {
+        "id": "a",
+        "text": {
+          "en": "Jürgen Klinsmann",
+          "ar": "يورغن كلينسمان"
+        }
+      },
+      {
+        "id": "b",
+        "text": {
+          "en": "Fredi Bobic",
+          "ar": "فريدي بوبيتش"
+        }
+      },
+      {
+        "id": "c",
+        "text": {
+          "en": "Oliver Bierhoff",
+          "ar": "أوليفر بيرهوف"
+        }
+      },
+      {
+        "id": "d",
+        "text": {
+          "en": "Stefan Kuntz",
+          "ar": "شتيفان كونتس"
+        }
+      }
+    ]
+  }
+]

@@ -1,8 +1,12 @@
 [
   {
     "title": {
-      "en": "Rank these 5 legendary defenders by UEFA Champions League appearances",
-      "ar": "رتّب المدافعين الأساطير الخمسة حسب عدد مبارياتهم في دوري أبطال أوروبا"
+      "en": "Rank these 5 legendary defenders by UEFA Champions League appearances (as of December 2026)",
+      "ar": "رتّب المدافعين الأساطير الخمسة حسب عدد مبارياتهم في دوري أبطال أوروبا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "UCL & European Cup matches (group stage to final)",
+      "ar": "مباريات دوري الأبطال وكأس أوروبا من دور المجموعات حتى النهائي"
     },
     "category": "players",
     "answers": [
@@ -106,16 +110,16 @@
           "ar": "إشبيلية وبرشلونة ويوفي وباريس (بطل 3 مرات)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "UCL & European Cup matches (group stage to final)",
-      "ar": "مباريات دوري الأبطال وكأس أوروبا من دور المجموعات حتى النهائي"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 FIFA World Cup editions by most penalty kicks awarded",
       "ar": "رتّب نسخ كأس العالم الخمسة حسب عدد ركلات الجزاء المحتسبة في البطولة"
+    },
+    "subtitle": {
+      "en": "Total penalty kicks awarded during tournament play",
+      "ar": "إجمالي ركلات الجزاء المحتسبة في وقت المباريات"
     },
     "category": "players",
     "answers": [
@@ -125,6 +129,10 @@
           "en": "2018 World Cup (Russia)",
           "ar": "كأس العالم 2018 (روسيا)"
         },
+        "subText": {
+          "en": "First World Cup with VAR technology",
+          "ar": "أول مونديال بتقنية الفيديو المساعد (VAR)"
+        },
         "media": {
           "type": "tournament",
           "primaryUrl": "https://media.api-sports.io/football/leagues/1.png",
@@ -133,10 +141,6 @@
         "stat": {
           "en": "29 Penalties",
           "ar": "29 ركلة جزاء"
-        },
-        "subText": {
-          "en": "First World Cup with VAR technology",
-          "ar": "أول مونديال بتقنية الفيديو المساعد (VAR)"
         }
       },
       {
@@ -144,6 +148,10 @@
         "name": {
           "en": "2022 World Cup (Qatar)",
           "ar": "كأس العالم 2022 (قطر)"
+        },
+        "subText": {
+          "en": "Qatar 2022",
+          "ar": "مونديال قطر 2022"
         },
         "media": {
           "type": "tournament",
@@ -153,10 +161,26 @@
         "stat": {
           "en": "23 Penalties",
           "ar": "23 ركلة جزاء"
+        }
+      },
+      {
+        "answerKey": "wcp_2026",
+        "name": {
+          "en": "2026 World Cup (USA/Canada/Mexico)",
+          "ar": "كأس العالم 2026 (أمريكا وكندا والمكسيك)"
         },
         "subText": {
-          "en": "Qatar 2022",
-          "ar": "مونديال قطر 2022"
+          "en": "USA, Canada & Mexico 2026 (104 matches)",
+          "ar": "أمريكا وكندا والمكسيك 2026 (104 مباريات)"
+        },
+        "media": {
+          "type": "tournament",
+          "primaryUrl": "https://media.api-sports.io/football/leagues/1.png",
+          "fallbackText": "2026"
+        },
+        "stat": {
+          "en": "22 Penalties",
+          "ar": "22 ركلة جزاء"
         }
       },
       {
@@ -176,22 +200,6 @@
         }
       },
       {
-        "answerKey": "wcp_1990",
-        "name": {
-          "en": "1990 World Cup (Italy)",
-          "ar": "كأس العالم 1990 (إيطاليا)"
-        },
-        "media": {
-          "type": "tournament",
-          "primaryUrl": "https://media.api-sports.io/football/leagues/1.png",
-          "fallbackText": "WC90"
-        },
-        "stat": {
-          "en": "16 Penalties",
-          "ar": "16 ركلة جزاء"
-        }
-      },
-      {
         "answerKey": "wcp_2014",
         "name": {
           "en": "2014 World Cup (Brazil)",
@@ -207,16 +215,16 @@
           "ar": "13 ركلة جزاء"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total penalty kicks awarded during tournament play",
-      "ar": "إجمالي ركلات الجزاء المحتسبة في وقت المباريات"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 nations by World Cup penalty shootout victories",
-      "ar": "رتّب المنتخبات الخمسة حسب عدد ركلات الترجيح التي فازوا بها في كأس العالم"
+      "en": "Rank these 5 nations by World Cup penalty shootout victories (as of December 2026)",
+      "ar": "رتّب المنتخبات الخمسة حسب عدد ركلات الترجيح التي فازوا بها في كأس العالم (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Successful penalty shootouts won in FIFA World Cup history",
+      "ar": "ركلات الترجيح الناجحة في تاريخ نهائيات كأس العالم"
     },
     "category": "players",
     "answers": [
@@ -226,6 +234,10 @@
           "en": "Argentina",
           "ar": "الأرجنتين"
         },
+        "subText": {
+          "en": "7 Total Shootouts Played",
+          "ar": "خاضت 7 ركلات ترجيح في المونديال"
+        },
         "media": {
           "type": "nation",
           "primaryUrl": "https://flagcdn.com/w80/ar.png",
@@ -234,10 +246,6 @@
         "stat": {
           "en": "6 Wins",
           "ar": "6 انتصارات"
-        },
-        "subText": {
-          "en": "7 Total Shootouts Played",
-          "ar": "خاضت 7 ركلات ترجيح في المونديال"
         }
       },
       {
@@ -245,6 +253,10 @@
         "name": {
           "en": "Germany",
           "ar": "ألمانيا"
+        },
+        "subText": {
+          "en": "5 Total Shootouts Played",
+          "ar": "خاضت 5 ركلات ترجيح في المونديال"
         },
         "media": {
           "type": "nation",
@@ -254,10 +266,6 @@
         "stat": {
           "en": "4 Wins",
           "ar": "4 انتصارات"
-        },
-        "subText": {
-          "en": "100% Shootout Success Rate",
-          "ar": "نسبة نجاح 100% بركلات الترجيح"
         }
       },
       {
@@ -265,6 +273,10 @@
         "name": {
           "en": "Brazil",
           "ar": "البرازيل"
+        },
+        "subText": {
+          "en": "5 Total Shootouts Played",
+          "ar": "خاضت 5 ركلات ترجيح في المونديال"
         },
         "media": {
           "type": "nation",
@@ -274,10 +286,6 @@
         "stat": {
           "en": "3 Wins",
           "ar": "3 انتصارات"
-        },
-        "subText": {
-          "en": "5 Total Shootouts Played",
-          "ar": "خاضت 5 ركلات ترجيح في المونديال"
         }
       },
       {
@@ -285,6 +293,10 @@
         "name": {
           "en": "France",
           "ar": "فرنسا"
+        },
+        "subText": {
+          "en": "5 Total Shootouts Played",
+          "ar": "خاضت 5 ركلات ترجيح في المونديال"
         },
         "media": {
           "type": "nation",
@@ -294,10 +306,6 @@
         "stat": {
           "en": "2 Wins",
           "ar": "انتصاران"
-        },
-        "subText": {
-          "en": "5 Total Shootouts Played",
-          "ar": "خاضت 5 ركلات ترجيح في المونديال"
         }
       },
       {
@@ -305,6 +313,10 @@
         "name": {
           "en": "England",
           "ar": "إنجلترا"
+        },
+        "subText": {
+          "en": "4 Total Shootouts Played",
+          "ar": "خاضت 4 ركلات ترجيح في المونديال"
         },
         "media": {
           "type": "nation",
@@ -314,22 +326,18 @@
         "stat": {
           "en": "1 Win",
           "ar": "فوز واحد"
-        },
-        "subText": {
-          "en": "4 Total Shootouts Played",
-          "ar": "خاضت 4 ركلات ترجيح في المونديال"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Successful penalty shootouts won in FIFA World Cup history",
-      "ar": "ركلات الترجيح الناجحة في تاريخ نهائيات كأس العالم"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 goalscorers by UEFA Champions League penalty goals scored",
-      "ar": "رتّب الهدافين الخمسة حسب عدد أهداف ركلات الجزاء في دوري أبطال أوروبا"
+      "en": "Rank these 5 goalscorers by UEFA Champions League penalty goals scored (as of December 2026)",
+      "ar": "رتّب الهدافين الخمسة حسب عدد أهداف ركلات الجزاء في دوري أبطال أوروبا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Penalties scored in UCL matches (excluding shootouts)",
+      "ar": "ركلات الجزاء المسجلة أثناء مباريات دوري الأبطال"
     },
     "category": "players",
     "answers": [
@@ -346,7 +354,7 @@
         },
         "stat": {
           "en": "19 Penalty Goals",
-          "ar": "19 هدفًا من جزاء"
+          "ar": "19 هدفاً من جزاء"
         }
       },
       {
@@ -362,23 +370,23 @@
         },
         "stat": {
           "en": "18 Penalty Goals",
-          "ar": "18 هدفًا من جزاء"
+          "ar": "18 هدفاً من جزاء"
         }
       },
       {
-        "answerKey": "ucp_lewa",
+        "answerKey": "ucp_kane",
         "name": {
-          "en": "Robert Lewandowski",
-          "ar": "روبرت ليفاندوفسكي"
+          "en": "Harry Kane",
+          "ar": "هاري كين"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/521.png",
-          "fallbackText": "RL9"
+          "primaryUrl": "https://media.api-sports.io/football/players/184.png",
+          "fallbackText": "HK9"
         },
         "stat": {
-          "en": "16 Penalty Goals",
-          "ar": "16 هدفًا من جزاء"
+          "en": "17 Penalty Goals",
+          "ar": "17 هدفاً من جزاء"
         }
       },
       {
@@ -394,7 +402,7 @@
         },
         "stat": {
           "en": "11 Penalty Goals",
-          "ar": "11 هدفًا من جزاء"
+          "ar": "11 هدفاً من جزاء"
         }
       },
       {
@@ -413,129 +421,16 @@
           "ar": "9 أهداف من جزاء"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Penalties scored in UCL matches (excluding shootouts)",
-      "ar": "ركلات الجزاء المسجلة أثناء مباريات دوري الأبطال"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 legendary goalkeepers by Premier League clean sheets kept",
-      "ar": "رتّب حراس المرمى الخمسة حسب عدد الشباك النظيفة (الكلين شيت) في تاريخ البريميرليج"
-    },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "cs_cech",
-        "name": {
-          "en": "Petr Čech",
-          "ar": "بيتر تشيك"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg",
-          "fallbackText": "PC1"
-        },
-        "stat": {
-          "en": "202 Clean Sheets",
-          "ar": "202 كلين شيت"
-        },
-        "subText": {
-          "en": "Chelsea / Arsenal",
-          "ar": "تشيلسي / أرسنال"
-        }
-      },
-      {
-        "answerKey": "cs_james",
-        "name": {
-          "en": "David James",
-          "ar": "ديفيد جيمس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/19329.png",
-          "fallbackText": "DJ1"
-        },
-        "stat": {
-          "en": "169 Clean Sheets",
-          "ar": "169 كلين شيت"
-        },
-        "subText": {
-          "en": "Liverpool / Aston Villa / Man City / Portsmouth",
-          "ar": "ليفربول / أستون فيلا / بورتسموث"
-        }
-      },
-      {
-        "answerKey": "cs_schwarzer",
-        "name": {
-          "en": "Mark Schwarzer",
-          "ar": "مارك شوارزر"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Mark_Schwarzer_2013.jpg/330px-Mark_Schwarzer_2013.jpg",
-          "fallbackText": "MS1"
-        },
-        "stat": {
-          "en": "151 Clean Sheets",
-          "ar": "151 كلين شيت"
-        },
-        "subText": {
-          "en": "Middlesbrough / Fulham / Chelsea / Leicester",
-          "ar": "ميدلزبره / فولهام / تشيلسي"
-        }
-      },
-      {
-        "answerKey": "cs_seaman",
-        "name": {
-          "en": "David Seaman",
-          "ar": "ديفيد سيمان"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/David_Seaman_2011.jpg",
-          "fallbackText": "DS1"
-        },
-        "stat": {
-          "en": "141 Clean Sheets",
-          "ar": "141 كلين شيت"
-        },
-        "subText": {
-          "en": "Arsenal / Man City",
-          "ar": "أرسنال / مانشستر سيتي"
-        }
-      },
-      {
-        "answerKey": "cs_vds",
-        "name": {
-          "en": "Edwin van der Sar",
-          "ar": "إدوين فان دير سار"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Edwin_van_der_Sar_2015.jpg/330px-Edwin_van_der_Sar_2015.jpg",
-          "fallbackText": "VDS1"
-        },
-        "stat": {
-          "en": "132 Clean Sheets",
-          "ar": "132 كلين شيت"
-        },
-        "subText": {
-          "en": "Fulham / Manchester United",
-          "ar": "فولهام / مانشستر يونايتد"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Premier League era (1992–present)",
-      "ar": "حقبة الدوري الإنجليزي الممتاز (1992–حتى الآن)"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 goalkeepers by Premier League penalty kicks saved",
-      "ar": "رتّب حراس المرمى الخمسة حسب عدد ركلات الجزاء المتصدى لها بالبريميرليج"
+      "ar": "رتّب حراس المرمى الخمسة حسب عدد ركلات الجزاء المتصدى لها بالبريميرليغ"
+    },
+    "subtitle": {
+      "en": "Official penalties saved in Premier League matches",
+      "ar": "ركلات الجزاء التي تصدى لها الحارس في الدوري الإنجليزي الممتاز"
     },
     "category": "players",
     "answers": [
@@ -552,7 +447,7 @@
         },
         "stat": {
           "en": "13 Penalties Saved",
-          "ar": "13 تصديًا لركلة جزاء"
+          "ar": "13 تصدياً لركلة جزاء"
         },
         "subText": {
           "en": "Liverpool, Villa, West Ham, City, Portsmouth",
@@ -572,7 +467,7 @@
         },
         "stat": {
           "en": "12 Penalties Saved",
-          "ar": "12 تصديًا لركلة جزاء"
+          "ar": "12 تصدياً لركلة جزاء"
         },
         "subText": {
           "en": "Sunderland, Aston Villa, Stoke City",
@@ -583,7 +478,7 @@
         "answerKey": "psv_schwarzer",
         "name": {
           "en": "Mark Schwarzer",
-          "ar": "مارك شفارزر"
+          "ar": "مارك شوارزر"
         },
         "media": {
           "type": "player",
@@ -639,16 +534,16 @@
           "ar": "سندرلاند وليفربول"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official penalties saved in Premier League matches",
-      "ar": "ركلات الجزاء التي تصدى لها الحارس في الدوري الإنجليزي الممتاز"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 Italian league legends by all-time Serie A clean sheets",
       "ar": "رتّب حراس المرمى الأساطير الخمسة حسب عدد الشباك النظيفة في تاريخ الدوري الإيطالي"
+    },
+    "subtitle": {
+      "en": "Official Serie A clean sheets kept",
+      "ar": "إجمالي المباريات بشباك نظيفة (كلين شيت) في تاريخ سيري آ"
     },
     "category": "players",
     "answers": [
@@ -658,38 +553,18 @@
           "en": "Gianluigi Buffon",
           "ar": "جانلويجي بوفون"
         },
+        "subText": {
+          "en": "Parma & Juventus",
+          "ar": "بارما ويوفنتوس"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gianluigi_Buffon_2017.jpg/330px-Gianluigi_Buffon_2017.jpg",
           "fallbackText": "GIGI"
         },
         "stat": {
-          "en": "299 Clean Sheets",
-          "ar": "299 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Parma & Juventus",
-          "ar": "بارما ويوفنتوس"
-        }
-      },
-      {
-        "answerKey": "sac_handanovic",
-        "name": {
-          "en": "Samir Handanović",
-          "ar": "سمير هاندانوفيتش"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1144.png",
-          "fallbackText": "HAN1"
-        },
-        "stat": {
-          "en": "180 Clean Sheets",
-          "ar": "180 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Udinese & Inter Milan",
-          "ar": "أودينيزي وإنتر ميلان"
+          "en": "288 Clean Sheets",
+          "ar": "288 مباراة بشباك نظيفة"
         }
       },
       {
@@ -698,18 +573,38 @@
           "en": "Dino Zoff",
           "ar": "دينو زوف"
         },
+        "subText": {
+          "en": "Udinese, Mantova, Napoli & Juventus",
+          "ar": "أودينيزي ومانتوفا ونابولي ويوفنتوس"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Dino_Zoff_%281974%29.jpg/330px-Dino_Zoff_%281974%29.jpg",
           "fallbackText": "ZOF"
         },
         "stat": {
-          "en": "167 Clean Sheets",
-          "ar": "167 مباراة بشباك نظيفة"
+          "en": "275 Clean Sheets",
+          "ar": "275 مباراة بشباك نظيفة"
+        }
+      },
+      {
+        "answerKey": "sac_handanovic",
+        "name": {
+          "en": "Samir Handanović",
+          "ar": "سمير هاندانوفيتش"
         },
         "subText": {
-          "en": "Udinese, Mantova, Napoli & Juventus",
-          "ar": "أودينيزي ومانتوفا ونابولي ويوفنتوس"
+          "en": "Udinese & Inter Milan",
+          "ar": "أودينيزي وإنتر ميلان"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/1144.png",
+          "fallbackText": "HAN1"
+        },
+        "stat": {
+          "en": "199 Clean Sheets",
+          "ar": "199 مباراة بشباك نظيفة"
         }
       },
       {
@@ -718,18 +613,18 @@
           "en": "Gianluca Pagliuca",
           "ar": "جانلوكا باليوكا"
         },
+        "subText": {
+          "en": "Sampdoria, Inter Milan, Bologna, Ascoli",
+          "ar": "سامبدوريا وإنتر ميلان وبولونيا وأسكولي"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Gianluca_Pagliuca_1994.jpg/330px-Gianluca_Pagliuca_1994.jpg",
           "fallbackText": "PAG"
         },
         "stat": {
-          "en": "153 Clean Sheets",
-          "ar": "153 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Sampdoria, Inter Milan, Bologna, Ascoli",
-          "ar": "سامبدوريا وإنتر ميلان وبولونيا وأسكولي"
+          "en": "192 Clean Sheets",
+          "ar": "192 مباراة بشباك نظيفة"
         }
       },
       {
@@ -738,30 +633,30 @@
           "en": "Angelo Peruzzi",
           "ar": "أنجيلو بيروتزي"
         },
+        "subText": {
+          "en": "Roma, Verona, Juventus, Inter & Lazio",
+          "ar": "روما وهيلاس فيرونا ويوفنتوس وإنتر ولاتسيو"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/288055.png",
           "fallbackText": "PER"
         },
         "stat": {
-          "en": "135 Clean Sheets",
-          "ar": "135 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Roma, Verona, Juventus, Inter & Lazio",
-          "ar": "روما وهيلاس فيرونا ويوفنتوس وإنتر ولاتسيو"
+          "en": "150 Clean Sheets",
+          "ar": "150 مباراة بشباك نظيفة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official Serie A clean sheets kept",
-      "ar": "إجمالي المباريات بشباك نظيفة (كلين شيت) في تاريخ السيريا آ"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 goalkeepers by UEFA Champions League penalties saved (excluding shootouts)",
-      "ar": "رتّب حراس المرمى الخمسة حسب عدد ركلات الجزاء المتصدى لها في دوري أبطال أوروبا"
+      "en": "Rank these 5 goalkeepers by UEFA Champions League penalties saved (excluding shootouts) (as of December 2026)",
+      "ar": "رتّب حراس المرمى الخمسة حسب عدد ركلات الجزاء المتصدى لها في دوري أبطال أوروبا (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Regular and extra-time penalty kicks saved in UCL matches",
+      "ar": "ركلات الجزاء المتصدى لها أثناء المباريات (دون ركلات الترجيح)"
     },
     "category": "players",
     "answers": [
@@ -771,58 +666,18 @@
           "en": "Iker Casillas",
           "ar": "إيكر كاسياس"
         },
+        "subText": {
+          "en": "Real Madrid & Porto",
+          "ar": "ريال مدريد وبورتو"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Iker_Casillas_2015.jpg/330px-Iker_Casillas_2015.jpg",
           "fallbackText": "IK1"
         },
         "stat": {
-          "en": "7 Penalties Saved",
-          "ar": "7 تصديات لركلات جزاء"
-        },
-        "subText": {
-          "en": "Real Madrid & Porto",
-          "ar": "ريال مدريد وبورتو"
-        }
-      },
-      {
-        "answerKey": "ucp_cech",
-        "name": {
-          "en": "Petr Čech",
-          "ar": "بيتر تشيك"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg",
-          "fallbackText": "CECH"
-        },
-        "stat": {
-          "en": "5 Penalties Saved",
-          "ar": "5 تصديات لركلات جزاء"
-        },
-        "subText": {
-          "en": "Chelsea & Arsenal (2012 Final Hero)",
-          "ar": "تشيلسي وأرسنال (بطل نهائي 2012)"
-        }
-      },
-      {
-        "answerKey": "ucp_oblak",
-        "name": {
-          "en": "Jan Oblak",
-          "ar": "يان أوبلاك"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/29.png",
-          "fallbackText": "OBL"
-        },
-        "stat": {
           "en": "4 Penalties Saved",
           "ar": "4 تصديات لركلات جزاء"
-        },
-        "subText": {
-          "en": "Atlético Madrid",
-          "ar": "أتلتيكو مدريد"
         }
       },
       {
@@ -830,6 +685,10 @@
         "name": {
           "en": "Thibaut Courtois",
           "ar": "تيبو كورتوا"
+        },
+        "subText": {
+          "en": "Atlético, Chelsea & Real Madrid",
+          "ar": "أتلتيكو وتشيلسي وريال مدريد"
         },
         "media": {
           "type": "player",
@@ -839,10 +698,46 @@
         "stat": {
           "en": "3 Penalties Saved",
           "ar": "3 تصديات لركلات جزاء"
+        }
+      },
+      {
+        "answerKey": "ucp_oblak",
+        "name": {
+          "en": "Jan Oblak",
+          "ar": "يان أوبلاك"
         },
         "subText": {
-          "en": "Atlético, Chelsea & Real Madrid",
-          "ar": "أتلتيكو وتشيلسي وريال مدريد"
+          "en": "Atlético Madrid",
+          "ar": "أتلتيكو مدريد"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://media.api-sports.io/football/players/29.png",
+          "fallbackText": "OBL"
+        },
+        "stat": {
+          "en": "2 Penalties Saved",
+          "ar": "تصديان لركلتي جزاء"
+        }
+      },
+      {
+        "answerKey": "ucp_cech",
+        "name": {
+          "en": "Petr Čech",
+          "ar": "بيتر تشيك"
+        },
+        "subText": {
+          "en": "Chelsea & Arsenal (2012 Final Hero)",
+          "ar": "تشيلسي وأرسنال (بطل نهائي 2012)"
+        },
+        "media": {
+          "type": "player",
+          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg",
+          "fallbackText": "CECH"
+        },
+        "stat": {
+          "en": "1 Penalty Saved",
+          "ar": "تصدٍّ واحد لركلة جزاء"
         }
       },
       {
@@ -851,30 +746,30 @@
           "en": "Alisson Becker",
           "ar": "أليسون بيكر"
         },
+        "subText": {
+          "en": "AS Roma & Liverpool",
+          "ar": "روما وليفربول"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/280.png",
           "fallbackText": "ALI1"
         },
         "stat": {
-          "en": "2 Penalties Saved",
-          "ar": "تصديان لركلتي جزاء"
-        },
-        "subText": {
-          "en": "AS Roma & Liverpool",
-          "ar": "روما وليفربول"
+          "en": "0 Penalties Saved",
+          "ar": "0 تصديات لركلات جزاء"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Regular and extra-time penalty kicks saved in UCL matches",
-      "ar": "ركلات الجزاء المتصدى لها أثناء المباريات (دون ركلات الترجيح)"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 iconic goalscoring goalkeepers by career official goals scored",
       "ar": "رتّب حراس المرمى الهدافين الخمسة حسب عدد الأهداف المسجلة في مسيرتهم الاحترافية"
+    },
+    "subtitle": {
+      "en": "Total career official goals scored by goalkeepers (free kicks & penalties)",
+      "ar": "إجمالي الأهداف الرسمية المسجلة لحراس المرمى (ضربات حرة وجزاء ولعب مفتوح)"
     },
     "category": "players",
     "answers": [
@@ -891,7 +786,7 @@
         },
         "stat": {
           "en": "131 Goals",
-          "ar": "131 هدفًا"
+          "ar": "131 هدفاً"
         },
         "subText": {
           "en": "São Paulo",
@@ -911,7 +806,7 @@
         },
         "stat": {
           "en": "67 Goals",
-          "ar": "67 هدفًا"
+          "ar": "67 هدفاً"
         },
         "subText": {
           "en": "Vélez Sársfield, Strasbourg & Paraguay",
@@ -931,7 +826,7 @@
         },
         "stat": {
           "en": "46 Goals",
-          "ar": "46 هدفًا"
+          "ar": "46 هدفاً"
         },
         "subText": {
           "en": "Pumas, Atlante, LA Galaxy & Mexico",
@@ -951,7 +846,7 @@
         },
         "stat": {
           "en": "45 Goals",
-          "ar": "45 هدفًا"
+          "ar": "45 هدفاً"
         },
         "subText": {
           "en": "Sport Boys, Melgar & Peru",
@@ -971,136 +866,23 @@
         },
         "stat": {
           "en": "43 Goals",
-          "ar": "43 هدفًا"
+          "ar": "43 هدفاً"
         },
         "subText": {
           "en": "Atlético Nacional, Valladolid & Colombia (El Loco)",
           "ar": "أتلتيكو ناسيونال وبلد الوليد وكولومبيا (المجنون)"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Total career official goals scored by goalkeepers (free kicks & penalties)",
-      "ar": "إجمالي الأهداف الرسمية المسجلة لحراس المرمى (ضربات حرة وجزاء ولعب مفتوح)"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 goalkeepers by all-time Premier League clean sheets",
-      "ar": "رتّب حراس المرمى الخمسة حسب عدد الشباك النظيفة في تاريخ البريميرليج"
+      "en": "Rank these 5 goalkeepers by UEFA Champions League clean sheets (as of December 2026)",
+      "ar": "رتّب حراس المرمى الخمسة حسب عدد الشباك النظيفة في دوري أبطال أوروبا (حتى ديسمبر 2026)"
     },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "cs_cech",
-        "name": {
-          "en": "Petr Čech",
-          "ar": "بيتر تشيك"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg",
-          "fallbackText": "CECH"
-        },
-        "stat": {
-          "en": "202 Clean Sheets",
-          "ar": "202 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Chelsea & Arsenal",
-          "ar": "تشيلسي وأرسنال"
-        }
-      },
-      {
-        "answerKey": "cs_james",
-        "name": {
-          "en": "David James",
-          "ar": "ديفيد جيمس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/19329.png",
-          "fallbackText": "JAM"
-        },
-        "stat": {
-          "en": "169 Clean Sheets",
-          "ar": "169 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Liverpool, Villa & Portsmouth",
-          "ar": "ليفربول وفيلا وبورتسموث"
-        }
-      },
-      {
-        "answerKey": "cs_schwarzer",
-        "name": {
-          "en": "Mark Schwarzer",
-          "ar": "مارك شفارزر"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Mark_Schwarzer_2013.jpg/330px-Mark_Schwarzer_2013.jpg",
-          "fallbackText": "SCH"
-        },
-        "stat": {
-          "en": "151 Clean Sheets",
-          "ar": "151 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Middlesbrough & Fulham",
-          "ar": "ميدلزبره وفولهام"
-        }
-      },
-      {
-        "answerKey": "cs_seaman",
-        "name": {
-          "en": "David Seaman",
-          "ar": "ديفيد سيمان"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/David_Seaman_2011.jpg",
-          "fallbackText": "SEA"
-        },
-        "stat": {
-          "en": "141 Clean Sheets",
-          "ar": "141 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Arsenal & Man City",
-          "ar": "أرسنال ومانشستر سيتي"
-        }
-      },
-      {
-        "answerKey": "cs_martyn",
-        "name": {
-          "en": "Nigel Martyn",
-          "ar": "نايجل مارتن"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/leagues/39.png",
-          "fallbackText": "MAR"
-        },
-        "stat": {
-          "en": "137 Clean Sheets",
-          "ar": "137 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Crystal Palace, Leeds & Everton",
-          "ar": "كريستال بالاس وليدز وإيفرتون"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Clean sheets recorded in Premier League matches",
-      "ar": "المباريات بشباك نظيفة في تاريخ الدوري الإنجليزي الممتاز"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 goalkeepers by UEFA Champions League clean sheets",
-      "ar": "رتّب حراس المرمى الخمسة حسب عدد الشباك النظيفة في دوري أبطال أوروبا"
+      "en": "Clean sheets in UCL group stage through final",
+      "ar": "المباريات بشباك نظيفة من دور المجموعات حتى النهائي"
     },
     "category": "players",
     "answers": [
@@ -1110,18 +892,18 @@
           "en": "Manuel Neuer",
           "ar": "مانويل نوير"
         },
+        "subText": {
+          "en": "Schalke 04 & Bayern Munich",
+          "ar": "شالكه وبايرن ميونخ"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://media.api-sports.io/football/players/497.png",
           "fallbackText": "MN1"
         },
         "stat": {
-          "en": "58 Clean Sheets",
-          "ar": "58 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Schalke 04 & Bayern Munich",
-          "ar": "شالكه وبايرن ميونخ"
+          "en": "64 Clean Sheets",
+          "ar": "64 مباراة بشباك نظيفة"
         }
       },
       {
@@ -1129,6 +911,10 @@
         "name": {
           "en": "Iker Casillas",
           "ar": "إيكر كاسياس"
+        },
+        "subText": {
+          "en": "Real Madrid & FC Porto",
+          "ar": "ريال مدريد وبورتو"
         },
         "media": {
           "type": "player",
@@ -1138,10 +924,6 @@
         "stat": {
           "en": "57 Clean Sheets",
           "ar": "57 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Real Madrid & FC Porto",
-          "ar": "ريال مدريد وبورتو"
         }
       },
       {
@@ -1149,6 +931,10 @@
         "name": {
           "en": "Gianluigi Buffon",
           "ar": "جانلويجي بوفون"
+        },
+        "subText": {
+          "en": "Parma, Juventus & PSG",
+          "ar": "بارما ويوفنتوس وباريس"
         },
         "media": {
           "type": "player",
@@ -1158,10 +944,6 @@
         "stat": {
           "en": "52 Clean Sheets",
           "ar": "52 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Parma, Juventus & PSG",
-          "ar": "بارما ويوفنتوس وباريس"
         }
       },
       {
@@ -1169,6 +951,10 @@
         "name": {
           "en": "Edwin van der Sar",
           "ar": "إدوين فان دير سار"
+        },
+        "subText": {
+          "en": "Ajax, Juventus & Man United",
+          "ar": "أياكس ويوفنتوس ومانشستر يونايتد"
         },
         "media": {
           "type": "player",
@@ -1178,10 +964,6 @@
         "stat": {
           "en": "50 Clean Sheets",
           "ar": "50 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Ajax, Juventus & Man United",
-          "ar": "أياكس ويوفنتوس ومانشستر يونايتد"
         }
       },
       {
@@ -1190,30 +972,30 @@
           "en": "Petr Čech",
           "ar": "بيتر تشيك"
         },
+        "subText": {
+          "en": "Sparta Prague, Chelsea & Arsenal",
+          "ar": "سبارتا براغ وتشيلسي وأرسنال"
+        },
         "media": {
           "type": "player",
           "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg",
           "fallbackText": "CECH"
         },
         "stat": {
-          "en": "49 Clean Sheets",
-          "ar": "49 مباراة بشباك نظيفة"
-        },
-        "subText": {
-          "en": "Sparta Prague, Chelsea & Arsenal",
-          "ar": "سبارتا براغ وتشيلسي وأرسنال"
+          "en": "47 Clean Sheets",
+          "ar": "47 مباراة بشباك نظيفة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Clean sheets in UCL group stage through final",
-      "ar": "المباريات بشباك نظيفة من دور المجموعات حتى النهائي"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these 5 legendary goalkeepers by international clean sheets",
       "ar": "رتّب حراس المرمى الخمسة حسب عدد الشباك النظيفة الدولية مع منتخباتهم"
+    },
+    "subtitle": {
+      "en": "Official senior men's international clean sheets",
+      "ar": "المباريات بشباك نظيفة في المباريات الدولية للمنتخبات الأولى"
     },
     "category": "players",
     "answers": [
@@ -1317,335 +1099,16 @@
           "ar": "إيطاليا"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Official senior men's international clean sheets",
-      "ar": "المباريات بشباك نظيفة في المباريات الدولية للمنتخبات الأولى"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 iconic goalkeepers by UEFA Champions League clean sheets kept",
-      "ar": "رتّب الحراس الأساطير الخمسة حسب عدد الشباك النظيفة (كلين شيت) في دوري أبطال أوروبا"
+      "en": "Rank these 5 players by all-time Premier League penalty goals scored (as of December 2026)",
+      "ar": "رتّب اللاعبين الخمسة حسب عدد الأهداف المسجلة من ضربات الجزاء في البريميرليغ (حتى ديسمبر 2026)"
     },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "ucs_neuer",
-        "name": {
-          "en": "Manuel Neuer",
-          "ar": "مانويل نوير"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/497.png",
-          "fallbackText": "MN1"
-        },
-        "stat": {
-          "en": "58 Clean Sheets",
-          "ar": "58 كلين شيت"
-        },
-        "subText": {
-          "en": "Schalke & Bayern Munich",
-          "ar": "شالكه وبايرن ميونخ"
-        }
-      },
-      {
-        "answerKey": "ucs_casillas",
-        "name": {
-          "en": "Iker Casillas",
-          "ar": "إيكر كاسياس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Iker_Casillas_2015.jpg/330px-Iker_Casillas_2015.jpg",
-          "fallbackText": "IK1"
-        },
-        "stat": {
-          "en": "57 Clean Sheets",
-          "ar": "57 كلين شيت"
-        },
-        "subText": {
-          "en": "Real Madrid & Porto",
-          "ar": "ريال مدريد وبورتو"
-        }
-      },
-      {
-        "answerKey": "ucs_buffon",
-        "name": {
-          "en": "Gianluigi Buffon",
-          "ar": "جانلويجي بوفون"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Gianluigi_Buffon_2017.jpg/330px-Gianluigi_Buffon_2017.jpg",
-          "fallbackText": "GIGI"
-        },
-        "stat": {
-          "en": "52 Clean Sheets",
-          "ar": "52 كلين شيت"
-        },
-        "subText": {
-          "en": "Parma, Juventus & PSG",
-          "ar": "بارما، يوفنتوس وباريس"
-        }
-      },
-      {
-        "answerKey": "ucs_sar",
-        "name": {
-          "en": "Edwin van der Sar",
-          "ar": "أدوين فان در سار"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Edwin_van_der_Sar_2015.jpg/330px-Edwin_van_der_Sar_2015.jpg",
-          "fallbackText": "VDS1"
-        },
-        "stat": {
-          "en": "50 Clean Sheets",
-          "ar": "50 كلين شيت"
-        },
-        "subText": {
-          "en": "Ajax, Juventus & Man United",
-          "ar": "أياكس، يوفنتوس ومان يونايتد"
-        }
-      },
-      {
-        "answerKey": "ucs_cech",
-        "name": {
-          "en": "Petr Čech",
-          "ar": "بيتر تشيك"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Arsenal_players_training_before_2019_UEFA_Europa_League_final_07_%28cropped%29.jpg",
-          "fallbackText": "PC1"
-        },
-        "stat": {
-          "en": "49 Clean Sheets",
-          "ar": "49 كلين شيت"
-        },
-        "subText": {
-          "en": "Sparta Prague, Chelsea & Arsenal",
-          "ar": "سبارتا براغ، تشيلسي وأرسنال"
-        }
-      }
-    ],
     "subtitle": {
-      "en": "Group stage to Final clean sheets",
-      "ar": "من دور المجموعات حتى النهائي"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 famous enforcers by career official red cards received",
-      "ar": "رتّب اللاعبين الخمسة حسب عدد البطاقات الحمراء في مسيرتهم الاحترافية"
-    },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "rc_ramos",
-        "name": {
-          "en": "Sergio Ramos",
-          "ar": "سيرخيو راموس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Sergio_Ramos_2018.jpg/330px-Sergio_Ramos_2018.jpg",
-          "fallbackText": "SR4"
-        },
-        "stat": {
-          "en": "29 Red Cards",
-          "ar": "29 بطاقة حمراء"
-        },
-        "subText": {
-          "en": "Sevilla, Real Madrid, PSG & Spain",
-          "ar": "إشبيلية وريال مدريد وباريس وإسبانيا"
-        }
-      },
-      {
-        "answerKey": "rc_davids",
-        "name": {
-          "en": "Edgar Davids",
-          "ar": "إدغار دافيدز"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Edgar_Davids_%28cropped%29.jpg/330px-Edgar_Davids_%28cropped%29.jpg",
-          "fallbackText": "DAV"
-        },
-        "stat": {
-          "en": "25 Red Cards",
-          "ar": "25 بطاقة حمراء"
-        },
-        "subText": {
-          "en": "Ajax, Juventus, Inter & Netherlands (The Pitbull)",
-          "ar": "أياكس ويوفنتوس وإنتر وهولندا (البيتبول)"
-        }
-      },
-      {
-        "answerKey": "rc_pepe",
-        "name": {
-          "en": "Pepe (Képler Laveran)",
-          "ar": "بيبي (كيبلر لافيران)"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/742.png",
-          "fallbackText": "PEP3"
-        },
-        "stat": {
-          "en": "17 Red Cards",
-          "ar": "17 بطاقة حمراء"
-        },
-        "subText": {
-          "en": "Porto, Real Madrid, Besiktas & Portugal",
-          "ar": "بورتو وريال مدريد وبشكتاش والبرتغال"
-        }
-      },
-      {
-        "answerKey": "rc_zlatan",
-        "name": {
-          "en": "Zlatan Ibrahimović",
-          "ar": "زلاتان إبراهيموفيتش"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Zlatan_Ibrahimovi%C4%87_nyc.jpg/330px-Zlatan_Ibrahimovi%C4%87_nyc.jpg",
-          "fallbackText": "IBRA"
-        },
-        "stat": {
-          "en": "15 Red Cards",
-          "ar": "15 بطاقة حمراء"
-        },
-        "subText": {
-          "en": "Ajax, Juve, Inter, Barca, Milan, PSG, Galaxy",
-          "ar": "أياكس ويوفي وإنتر وبرشلونة وميلان وباريس"
-        }
-      },
-      {
-        "answerKey": "rc_keane",
-        "name": {
-          "en": "Roy Keane",
-          "ar": "روي كين"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Roy_keane_2014.jpg/330px-Roy_keane_2014.jpg",
-          "fallbackText": "KEA"
-        },
-        "stat": {
-          "en": "14 Red Cards",
-          "ar": "14 بطاقة حمراء"
-        },
-        "subText": {
-          "en": "Nottingham Forest, Man United & Celtic",
-          "ar": "نوتنغهام فورست ومان يونايتد وسلتيك"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Total direct red and second-yellow dismissals in senior club & country",
-      "ar": "إجمالي البطاقات الحمراء وحالات الطرد مع الأندية والمنتخبات"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 players by Champions League penalties scored",
-      "ar": "رتّب اللاعبين الخمسة حسب عدد ركلات الجزاء المسجلة في دوري أبطال أوروبا"
-    },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "ucl_pen_cr7",
-        "name": {
-          "en": "Cristiano Ronaldo",
-          "ar": "كريستيانو رونالدو"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
-          "fallbackText": "CR7"
-        },
-        "stat": {
-          "en": "19 Penalties",
-          "ar": "19 ركلة"
-        }
-      },
-      {
-        "answerKey": "ucl_pen_messi",
-        "name": {
-          "en": "Lionel Messi",
-          "ar": "ليونيل ميسي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
-          "fallbackText": "LM10"
-        },
-        "stat": {
-          "en": "18 Penalties",
-          "ar": "18 ركلة"
-        }
-      },
-      {
-        "answerKey": "ucl_pen_kane",
-        "name": {
-          "en": "Harry Kane",
-          "ar": "هاري كين"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/184.png",
-          "fallbackText": "HK"
-        },
-        "stat": {
-          "en": "15 Penalties",
-          "ar": "15 ركلة"
-        }
-      },
-      {
-        "answerKey": "ucl_pen_rvn",
-        "name": {
-          "en": "Ruud van Nistelrooy",
-          "ar": "رود فان نيستلروي"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ruud_van_Nistelrooy_2012.jpg/330px-Ruud_van_Nistelrooy_2012.jpg",
-          "fallbackText": "RVN"
-        },
-        "stat": {
-          "en": "11 Penalties",
-          "ar": "11 ركلة"
-        }
-      },
-      {
-        "answerKey": "ucl_pen_haaland",
-        "name": {
-          "en": "Erling Haaland",
-          "ar": "إيرلينغ هالاند"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/1100.png",
-          "fallbackText": "EH9"
-        },
-        "stat": {
-          "en": "9 Penalties",
-          "ar": "9 ركلات"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Shootout penalties excluded, tournament matches only",
-      "ar": "ركلات الجزاء أثناء المباريات فقط (باستثناء ركلات الترجيح)"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these 5 players by all-time Premier League penalty goals scored",
-      "ar": "رتّب اللاعبين الخمسة حسب عدد الأهداف المسجلة من ضربات الجزاء في البريميرليج"
+      "en": "Successful penalty kicks in Premier League history",
+      "ar": "ركلات الجزاء الناجحة في تاريخ الدوري الإنجليزي الممتاز"
     },
     "category": "players",
     "answers": [
@@ -1653,7 +1116,7 @@
         "answerKey": "pen_shearer",
         "name": {
           "en": "Alan Shearer",
-          "ar": "ألان شيرر"
+          "ar": "آلان شيرر"
         },
         "media": {
           "type": "player",
@@ -1749,16 +1212,16 @@
           "ar": "وست هام يونايتد"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Successful penalty kicks in Premier League history",
-      "ar": "ركلات الجزاء الناجحة في تاريخ الدوري الإنجليزي الممتاز"
-    }
+    ]
   },
   {
     "title": {
-      "en": "Rank these 5 goalkeepers by total clean sheets kept in Premier League history",
-      "ar": "رتّب حراس المرمى الخمسة حسب إجمالي الشباك النظيفة (كلين شيت) في تاريخ البريميرليج"
+      "en": "Rank these 5 goalkeepers by total clean sheets kept in Premier League history (as of December 2026)",
+      "ar": "رتّب حراس المرمى الخمسة حسب إجمالي الشباك النظيفة (كلين شيت) في تاريخ البريميرليغ (حتى ديسمبر 2026)"
+    },
+    "subtitle": {
+      "en": "Premier League era (1992 through December 2026)",
+      "ar": "حقبة الدوري الإنجليزي الممتاز من 1992 حتى ديسمبر 2026"
     },
     "category": "players",
     "answers": [
@@ -1842,109 +1305,16 @@
           "ar": "137 مباراة بشباك نظيفة"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Premier League era (1992 to present)",
-      "ar": "حقبة الدوري الإنجليزي الممتاز من 1992 حتى الآن"
-    }
-  },
-  {
-    "title": {
-      "en": "Rank these iconic goalkeepers by total career GOALS scored",
-      "ar": "رتب هؤلاء الحراس الأساطير حسب عدد الأهداف المسجلة في مسيرتهم"
-    },
-    "category": "players",
-    "answers": [
-      {
-        "answerKey": "rogerio-ceni",
-        "name": {
-          "en": "Rogério Ceni",
-          "ar": "روجيريو سيني"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Rog%C3%A9rio_Ceni_2015.jpg/330px-Rog%C3%A9rio_Ceni_2015.jpg",
-          "fallbackText": "RC"
-        },
-        "stat": {
-          "en": "131 goals (World Record)",
-          "ar": "131 هدفاً (رقم قياسي عالمي)"
-        }
-      },
-      {
-        "answerKey": "jose-luis-chilavert",
-        "name": {
-          "en": "José Luis Chilavert",
-          "ar": "خوسيه لويس تشيلافيرت"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Jose_Luis_Chilavert.jpg/330px-Jose_Luis_Chilavert.jpg",
-          "fallbackText": "JL"
-        },
-        "stat": {
-          "en": "67 goals",
-          "ar": "67 هدفاً"
-        }
-      },
-      {
-        "answerKey": "jorge-campos",
-        "name": {
-          "en": "Jorge Campos",
-          "ar": "خورخي كامبوس"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Jorge_Campos_2018.jpg/330px-Jorge_Campos_2018.jpg",
-          "fallbackText": "JC"
-        },
-        "stat": {
-          "en": "46 goals",
-          "ar": "46 هدفاً"
-        }
-      },
-      {
-        "answerKey": "rene-higuita",
-        "name": {
-          "en": "René Higuita",
-          "ar": "رينيه هيجيتا"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Rene_Higuita_2012.jpg/330px-Rene_Higuita_2012.jpg",
-          "fallbackText": "RH"
-        },
-        "stat": {
-          "en": "43 goals",
-          "ar": "43 هدفاً"
-        }
-      },
-      {
-        "answerKey": "hans-jorg-butt",
-        "name": {
-          "en": "Hans-Jörg Butt",
-          "ar": "هانز يورغ بوت"
-        },
-        "media": {
-          "type": "player",
-          "primaryUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hans-J%C3%B6rg_Butt_2010.jpg/330px-Hans-J%C3%B6rg_Butt_2010.jpg",
-          "fallbackText": "HB"
-        },
-        "stat": {
-          "en": "32 goals",
-          "ar": "32 هدفاً"
-        }
-      }
-    ],
-    "subtitle": {
-      "en": "Goalkeepers who mastered penalties, free-kicks, and open-play goals",
-      "ar": "حراس اشتهروا بتسجيل الأهداف من ركلات جزاء وحرة وألعاب هوائية"
-    }
+    ]
   },
   {
     "title": {
       "en": "Rank these defenders by total career Premier League goals scored",
-      "ar": "رتب هؤلاء المدافعين حسب عدد الأهداف المسجلة في تاريخ الدوري الإنجليزي الممتاز"
+      "ar": "رتّب هؤلاء المدافعين حسب عدد الأهداف المسجلة في تاريخ الدوري الإنجليزي الممتاز"
+    },
+    "subtitle": {
+      "en": "Defenders with a deadly eye for goal from open play and set-pieces",
+      "ar": "مدافعون امتلكوا حساً تهديفياً عالياً في البريميرليغ"
     },
     "category": "players",
     "answers": [
@@ -2013,26 +1383,21 @@
         }
       },
       {
-        "answerKey": "gary-cahill",
+        "answerKey": "william-gallas",
         "name": {
-          "en": "Gary Cahill",
-          "ar": "غاري كاهيل"
+          "en": "William Gallas",
+          "ar": "ويليام غالاس"
         },
         "media": {
           "type": "player",
-          "primaryUrl": "https://media.api-sports.io/football/players/18844.png",
-          "fallbackText": "GC"
+          "fallbackText": "WG"
         },
         "stat": {
-          "en": "27 goals",
-          "ar": "27 هدفاً"
+          "en": "25 goals",
+          "ar": "25 هدفاً"
         }
       }
-    ],
-    "subtitle": {
-      "en": "Defenders with a deadly eye for goal from open play and set-pieces",
-      "ar": "مدافعون امتلكوا حساً تهديفياً عالياً في البريميرليج"
-    }
+    ]
   },
   {
     "title": {
@@ -2149,8 +1514,8 @@
   },
   {
     "title": {
-      "en": "Rank these 5 iconic defenders by career official goals scored",
-      "ar": "رتّب هؤلاء المدافعين الأساطير الخمسة حسب إجمالي الأهداف الرسمية في مسيرتهم"
+      "en": "Rank these 5 iconic defenders by career official goals scored (as of December 2026)",
+      "ar": "رتّب هؤلاء المدافعين الأساطير الخمسة حسب إجمالي الأهداف الرسمية في مسيرتهم (حتى ديسمبر 2026)"
     },
     "subtitle": {
       "en": "Highest scoring defenders in world football history",
@@ -2245,8 +1610,8 @@
           "ar": "سيرخيو راموس"
         },
         "subText": {
-          "en": "Sevilla, Real Madrid, PSG & Spain",
-          "ar": "إشبيلية، ريال مدريد، باريس وإسبانيا"
+          "en": "Sevilla, Real Madrid, PSG, Monterrey & Spain",
+          "ar": "إشبيلية، ريال مدريد، باريس، مونتيري وإسبانيا"
         },
         "media": {
           "type": "player",
@@ -2254,8 +1619,8 @@
           "fallbackText": "SR4"
         },
         "stat": {
-          "en": "140 Goals",
-          "ar": "140 هدفاً"
+          "en": "148 Goals",
+          "ar": "148 هدفاً"
         }
       }
     ]
