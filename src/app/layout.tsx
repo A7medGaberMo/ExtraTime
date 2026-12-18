@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import {
-  Cairo,
-  Playfair_Display,
+  Alexandria,
+  Barlow_Condensed,
+  IBM_Plex_Sans_Arabic,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
 import './globals.css';
@@ -12,21 +13,31 @@ import { Header } from '@/components/layout/header';
 import { MainWrapper } from '@/components/layout/main-wrapper';
 import { ErrorBoundary } from '@/components/shared/error-boundary';
 
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-cairo',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  weight: ['600', '700', '800'],
+  variable: '--font-barlow-condensed',
   display: 'swap',
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const alexandria = Alexandria({
+  subsets: ['arabic', 'latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-alexandria',
+  display: 'swap',
+});
+
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-arabic',
   display: 'swap',
 });
 
@@ -149,7 +160,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`dark ${cairo.variable} ${playfair.variable} ${plusJakarta.variable}`}
+      className={`dark ${barlowCondensed.variable} ${plusJakarta.variable} ${alexandria.variable} ${ibmPlexArabic.variable}`}
     >
       <head>
         <script

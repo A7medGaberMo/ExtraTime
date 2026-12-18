@@ -55,23 +55,45 @@
   }
 }
 
-/* Broadcast Tactical Pitch Turf (Mowed stripes + subtle depth) */
+/* Broadcast Night Stadium Tactical Pitch Turf */
 .arena-pitch-turf {
-  background-color: #080e16;
+  background-color: #061311;
   background-image:
+    /* Top-corner stadium floodlight beams */
+    radial-gradient(ellipse 60% 38% at 15% 0%, rgba(167, 243, 208, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 38% at 85% 0%, rgba(167, 243, 208, 0.08) 0%, transparent 70%),
+    /* Subtle center broadcast spotlight */
     radial-gradient(
-      ellipse at 50% 42%,
-      color-mix(in srgb, var(--hub-accent) 11%, transparent) 0%,
-      transparent 72%
+      ellipse 70% 52% at 50% 48%,
+      rgba(16, 185, 129, 0.09) 0%,
+      color-mix(in srgb, var(--hub-accent) 4%, transparent) 55%,
+      transparent 80%
     ),
+    /* Crisp mowed grass bands */
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 22px,
-      rgba(0, 0, 0, 0.12) 22px,
-      rgba(0, 0, 0, 0.12) 44px
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 24px,
+      rgba(0, 0, 0, 0.12) 24px,
+      rgba(0, 0, 0, 0.12) 48px
     ),
-    linear-gradient(180deg, #0b1420 0%, #080e17 50%, #060a11 100%);
+    /* Rich midnight-emerald base */
+    linear-gradient(180deg, #0a1f1b 0%, #071614 48%, #040d0c 100%);
+}
+
+/* Soft golden crown halo for Man of the Match */
+@keyframes motmPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.38), 0 0 24px rgba(251, 191, 36, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.62), 0 0 32px rgba(251, 191, 36, 0.25);
+  }
+}
+
+.motm-pulse {
+  animation: motmPulse 2.4s ease-in-out infinite;
 }
 
 /* Calm Radar Ping for Active Live Pitch Slot */
@@ -93,6 +115,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arena-target-ping,
+  .motm-pulse,
   .hub-cta-shine,
   .hub-cta-progress::after,
   .hub-title-sheen,

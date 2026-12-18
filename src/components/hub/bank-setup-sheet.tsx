@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useEffect, useState, useId } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
-  Shuffle,
   CaretDown,
   CircleNotch,
   ArrowRight,
@@ -16,6 +15,8 @@ import {
   Crown,
 } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
+import { ManagerNameChanger } from '@/components/shared/manager-name-changer';
+import { useGuestNickname } from '@/hooks/use-guest-nickname';
 import { randomEgyptianManagerName as randomName } from '@/lib/random-names';
 import { useI18n } from '@/lib/i18n';
 import { calculateLadderPoints } from '@/types/bank';
@@ -44,15 +45,9 @@ export function BankSetupSheet({
 }: BankSetupSheetProps) {
   const { t, lang } = useI18n();
   const isArabic = lang === 'ar';
-  const nameInputId = useId();
 
-  // Nickname state
-  const [nickname, setNickname] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('extratime_guestName') || randomName();
-    }
-    return randomName();
-  });
+  // Synced global nickname state
+  const [nickname, setNickname] = useGuestNickname('');
 
   // Join PIN code (for join mode)
   const [joinCode, setJoinCode] = useState('');
@@ -67,15 +62,6 @@ export function BankSetupSheet({
       setShowRules(true);
     }
   }
-
-  // Randomize nickname
-  const handleRandomize = () => {
-    const next = randomName();
-    setNickname(next);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('extratime_guestName', next);
-    }
-  };
 
   // Close on Escape
   useEffect(() => {
@@ -112,9 +98,6 @@ export function BankSetupSheet({
 
     const trimmed = nickname.trim() || randomName();
     setNickname(trimmed);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('extratime_guestName', trimmed);
-    }
 
     await onConfirm({
       nickname: trimmed,
@@ -135,23 +118,21 @@ export function BankSetupSheet({
     else buttonTitle = isArabic ? 'دخول الغرفة' : 'ENTER BANK ROOM';
   }
 
-  const initialLetter = nickname.trim().charAt(0).toUpperCase() || 'M';
-
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="bank-setup-sheet-title"
-      className="fixed inset-0 z-[100] flex flex-col justify-end bg-black/75 backdrop-blur-md animate-fade-in select-none"
+      className="fixed inset-0 z-[100] flex flex-col justify-end md:justify-center md:p-4 bg-black/75 backdrop-blur-md animate-fade-in select-none"
       onClick={onClose}
     >
       <div
-        className="relative mx-auto flex w-full max-w-[480px] sm:max-w-[500px] flex-col overflow-hidden rounded-t-[28px] sm:rounded-t-[32px] border-t border-x border-white/12 bg-[#0c1017]/95 p-4 sm:p-5 shadow-[0_-16px_48px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-2xl animate-slide-up"
+        className="relative mx-auto flex w-full max-w-[480px] sm:max-w-[500px] flex-col overflow-hidden rounded-t-[28px] sm:rounded-t-[32px] md:rounded-3xl border-t border-x md:border border-white/12 bg-surface/95 p-4 sm:p-5 shadow-[0_-16px_48px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-2xl animate-slide-up md:animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Centered Drag Handle */}
+        {/* Top Centered Drag Handle (Mobile Only) */}
         <div
-          className="mx-auto mb-2 h-1 w-10 shrink-0 rounded-full bg-white/25 cursor-grab active:cursor-grabbing"
+          className="mx-auto mb-2 h-1 w-10 shrink-0 rounded-full bg-white/25 cursor-grab active:cursor-grabbing md:hidden"
           aria-hidden="true"
         />
 
@@ -207,54 +188,9 @@ export function BankSetupSheet({
             </div>
           )}
 
-          {/* ── Manager Name Row: Avatar + Name + Randomize Button (except pure rules view) ── */}
+          {/* ── Manager Name Row (Unified Dynamic Component) ── */}
           {mode !== 'rules' && (
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-2.5 sm:p-3 shadow-inner">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full border text-base font-bold text-white shadow-sm"
-                  style={{
-                    borderColor: 'color-mix(in srgb, var(--hub-accent) 40%, transparent)',
-                    background:
-                      'linear-gradient(135deg, color-mix(in srgb, var(--hub-accent) 25%, transparent), rgba(255,255,255,0.05))',
-                  }}
-                >
-                  {initialLetter}
-                </div>
-                <div className="min-w-0">
-                  <label
-                    htmlFor={nameInputId}
-                    className="text-[9.5px] font-bold tracking-widest uppercase text-muted block"
-                  >
-                    {isArabic ? 'اسم المدير' : 'MANAGER NAME'}
-                  </label>
-                  <input
-                    id={nameInputId}
-                    type="text"
-                    value={nickname}
-                    onChange={(e) => setNickname(e.target.value.slice(0, 24))}
-                    className="w-full bg-transparent p-0 text-sm font-bold text-white truncate focus:outline-none border-b border-transparent focus:border-[var(--hub-accent)]"
-                    placeholder="Manager Name"
-                    maxLength={24}
-                  />
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleRandomize}
-                className="btn-haptic flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-foreground hover:border-[var(--hub-accent)] hover:text-white transition-all cursor-pointer shadow-sm"
-                title={isArabic ? 'اسم عشوائي' : 'Randomize name'}
-              >
-                <AppIcon
-                  icon={Shuffle}
-                  size={14}
-                  weight="bold"
-                  className="text-[var(--hub-accent)]"
-                />
-                <span className="text-[11.5px]">{isArabic ? 'عشوائي' : 'Random'}</span>
-              </button>
-            </div>
+            <ManagerNameChanger value={nickname} onChange={setNickname} variant="card" />
           )}
 
           {/* ── Interactive Rules Drawer ── */}
@@ -367,7 +303,7 @@ export function BankSetupSheet({
               className="btn-haptic group relative flex h-[54px] w-full items-center justify-center gap-2 overflow-hidden rounded-2xl text-sm font-black uppercase tracking-wider text-black transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_24px_var(--game-glow)]"
               style={{
                 background:
-                  'linear-gradient(135deg, var(--hub-accent-light, #fecdd3), var(--hub-accent, #fb7185) 50%, var(--hub-accent-deep, #be123c))',
+                  'linear-gradient(135deg, var(--hub-accent-light, #ffc2ad), var(--hub-accent, #ff8a65) 50%, var(--hub-accent-deep, #f4511e))',
                 color: 'var(--game-on-accent, #4c0519)',
               }}
             >

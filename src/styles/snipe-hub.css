@@ -3,10 +3,6 @@
 /* Shared visual tokens for Snipe surfaces. */
 [data-game='snipe'] {
   --snipe-bg: #07090f;
-  --snipe-gold-light: #fbbf24;
-  --snipe-gold-mid: #f59e0b;
-  --snipe-gold-deep: #d97706;
-  --snipe-gold-glow: rgba(251, 191, 36, 0.35);
   --snipe-text-primary: #f5f5f7;
   --snipe-text-subtitle: #b8becc;
   --snipe-text-muted: #9aa0ae;
@@ -53,7 +49,7 @@ html[dir='rtl'] .snipe-hero-title {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--snipe-gold-light);
+  color: var(--game-accent);
 }
 
 html[dir='rtl'] .snipe-eyebrow {
@@ -90,13 +86,13 @@ html[dir='rtl'] .snipe-zone-hero .snipe-body {
 .snipe-cta-btn {
   background: linear-gradient(
     to right,
-    var(--snipe-gold-light),
-    var(--snipe-gold-mid) 50%,
-    var(--snipe-gold-deep)
+    var(--game-accent),
+    color-mix(in srgb, var(--game-accent), var(--game-grad-from)) 50%,
+    var(--game-grad-from)
   );
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.5),
-    0 0 28px var(--snipe-gold-glow),
+    0 0 28px color-mix(in srgb, var(--game-accent) 35%, transparent),
     0 2px 8px rgba(0, 0, 0, 0.25);
   transition:
     filter 0.25s ease,
@@ -107,9 +103,9 @@ html[dir='rtl'] .snipe-zone-hero .snipe-body {
 html[dir='rtl'] .snipe-cta-btn {
   background: linear-gradient(
     to left,
-    var(--snipe-gold-light),
-    var(--snipe-gold-mid) 50%,
-    var(--snipe-gold-deep)
+    var(--game-accent),
+    color-mix(in srgb, var(--game-accent), var(--game-grad-from)) 50%,
+    var(--game-grad-from)
   );
 }
 
@@ -117,8 +113,8 @@ html[dir='rtl'] .snipe-cta-btn {
   filter: brightness(1.08);
   box-shadow:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 0.65),
-    0 0 44px rgba(251, 191, 36, 0.5),
-    0 8px 24px -4px rgba(251, 191, 36, 0.3);
+    0 0 44px color-mix(in srgb, var(--game-accent) 50%, transparent),
+    0 8px 24px -4px color-mix(in srgb, var(--game-accent) 30%, transparent);
 }
 
 .snipe-cta-btn:active {
@@ -131,7 +127,7 @@ html[dir='rtl'] .snipe-cta-btn {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(120, 53, 15, 0.18);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--game-grad-to) 18%, transparent);
 }
 
 html[dir='rtl'] .snipe-cta-text,
@@ -199,7 +195,7 @@ html[dir='rtl'] .snipe-feature-subline {
 
 .snipe-radar-display {
   opacity: 0.96;
-  filter: drop-shadow(0 0 26px rgba(251, 191, 36, 0.12));
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--game-accent) 12%, transparent));
   width: min(78vw, 320px);
   height: min(78vw, 320px);
 }
@@ -213,36 +209,36 @@ html[dir='rtl'] .snipe-feature-subline {
 }
 
 .snipe-radar-ring {
-  border: 1px solid rgba(251, 191, 36, 0.19);
-  box-shadow: inset 0 0 28px rgba(251, 191, 36, 0.035);
+  border: 1px solid color-mix(in srgb, var(--game-accent) 19%, transparent);
+  box-shadow: inset 0 0 28px color-mix(in srgb, var(--game-accent) 3.5%, transparent);
   animation: snipeRingPulse 3.2s ease-in-out infinite alternate;
 }
 
 .snipe-radar-ring-middle {
-  border-color: rgba(251, 191, 36, 0.14);
+  border-color: color-mix(in srgb, var(--game-accent) 14%, transparent);
   animation-delay: 0.35s;
 }
 
 .snipe-radar-ring-inner {
-  border-color: rgba(251, 191, 36, 0.1);
+  border-color: color-mix(in srgb, var(--game-accent) 10%, transparent);
   animation-delay: 0.7s;
 }
 
 .snipe-radar-ticks {
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(251, 191, 36, 0.5) 0deg 0.3deg,
+    color-mix(in srgb, var(--game-accent) 50%, transparent) 0deg 0.3deg,
     transparent 0.3deg 6deg
   );
   mask: radial-gradient(circle, transparent 0 94%, #000 95% 100%);
 }
 
 .snipe-radar-axis {
-  background: linear-gradient(transparent, rgba(251, 191, 36, 0.2), transparent);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--game-accent) 20%, transparent), transparent);
 }
 
 .snipe-radar-axis-horizontal {
-  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--game-accent) 20%, transparent), transparent);
 }
 
 .snipe-radar-sweep {
@@ -250,25 +246,25 @@ html[dir='rtl'] .snipe-feature-subline {
     from 0deg,
     transparent 0deg,
     transparent 260deg,
-    rgba(251, 191, 36, 0.025) 315deg,
-    rgba(251, 191, 36, 0.3) 360deg
+    color-mix(in srgb, var(--game-accent) 2.5%, transparent) 315deg,
+    color-mix(in srgb, var(--game-accent) 30%, transparent) 360deg
   );
   mask: radial-gradient(circle, transparent 0 20%, #000 34% 96%, transparent 100%);
   animation: snipeRadarSweep 4s linear infinite;
 }
 
 .snipe-radar-core {
-  border: 1px solid rgba(251, 191, 36, 0.4);
+  border: 1px solid color-mix(in srgb, var(--game-accent) 40%, transparent);
   background: linear-gradient(165deg, #211b10, #111116 58%, #090a10);
-  color: #fbbf24;
+  color: var(--game-accent);
   box-shadow:
-    0 0 28px rgba(251, 191, 36, 0.28),
+    0 0 28px color-mix(in srgb, var(--game-accent) 28%, transparent),
     inset 0 1px 1px rgba(255, 255, 255, 0.24);
 }
 
 .snipe-radar-blip {
-  background: #fbbf24;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+  background: var(--game-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--game-accent) 90%, transparent);
   animation: snipeRadarBlip 4s ease-in-out infinite;
 }
 
@@ -473,9 +469,9 @@ html[dir='rtl'] .snipe-feature-subline {
     110deg,
     #ffffff 0%,
     #eceef3 42%,
-    #fde68a 49%,
-    #fbbf24 50%,
-    #fde68a 51%,
+    var(--game-accent-light) 49%,
+    var(--game-accent) 50%,
+    var(--game-accent-light) 51%,
     #eceef3 58%,
     #ffffff 100%
   );
@@ -516,14 +512,14 @@ html[dir='rtl'] .snipe-feature-subline {
   opacity: 0.55;
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(251, 191, 36, 0.55) 0deg 0.6deg,
+    color-mix(in srgb, var(--game-accent) 55%, transparent) 0deg 0.6deg,
     transparent 0.6deg 10deg
   );
   mask: radial-gradient(circle closest-side, transparent 0 91%, #000 92% 99%, transparent 100%);
 }
 
 .snipe-radar-bezel {
-  border: 1px dashed rgba(251, 191, 36, 0.13);
+  border: 1px dashed color-mix(in srgb, var(--game-accent) 13%, transparent);
   animation: snipeRadarSweep 60s linear infinite reverse;
 }
 
@@ -541,7 +537,7 @@ html[dir='rtl'] .snipe-feature-subline {
   width: 14px;
   height: 14px;
   pointer-events: none;
-  border-color: rgba(251, 191, 36, 0.45);
+  border-color: color-mix(in srgb, var(--game-accent) 45%, transparent);
   border-style: solid;
   border-width: 0;
 }
@@ -587,7 +583,7 @@ html[dir='rtl'] .snipe-feature-subline {
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 9999px;
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  border: 1px solid color-mix(in srgb, var(--game-accent) 50%, transparent);
   pointer-events: none;
   opacity: 0;
   animation: snipeSonarPing 4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
@@ -685,8 +681,8 @@ html[dir='rtl'] .snipe-cta-sub {
 
 .snipe-action-card:hover {
   box-shadow:
-    inset 0 1px 0 rgba(251, 191, 36, 0.15),
-    0 6px 20px -4px rgba(251, 191, 36, 0.2),
+    inset 0 1px 0 color-mix(in srgb, var(--game-accent) 15%, transparent),
+    0 6px 20px -4px color-mix(in srgb, var(--game-accent) 20%, transparent),
     0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -703,7 +699,7 @@ html[dir='rtl'] .snipe-cta-sub {
   border-radius: inherit;
   background: radial-gradient(
     160px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgba(251, 191, 36, 0.18),
+    color-mix(in srgb, var(--game-accent) 18%, transparent),
     transparent 65%
   );
   transition: opacity 0.3s ease;
@@ -727,8 +723,8 @@ html[dir='rtl'] .snipe-cta-sub {
   height: 28px;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(251, 191, 36, 0.18);
-  background: radial-gradient(circle at 50% 30%, rgba(251, 191, 36, 0.16), rgba(251, 191, 36, 0.03));
+  border: 1px solid color-mix(in srgb, var(--game-accent) 18%, transparent);
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--game-accent) 16%, transparent), color-mix(in srgb, var(--game-accent) 3%, transparent));
 }
 
 /* ───────────────────────── Typography & buttons ───────────────────────── */
@@ -737,19 +733,19 @@ html[dir='rtl'] .snipe-cta-sub {
 .snipe-eyebrow-line {
   width: 22px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.7));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--game-accent) 70%, transparent));
 }
 
 .snipe-eyebrow-line-end {
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.7), transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--game-accent) 70%, transparent), transparent);
 }
 
 html[dir='rtl'] .snipe-eyebrow-line {
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.7), transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--game-accent) 70%, transparent), transparent);
 }
 
 html[dir='rtl'] .snipe-eyebrow-line-end {
-  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.7));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--game-accent) 70%, transparent));
 }
 
 html[dir='rtl'] .snipe-eyebrow {
@@ -765,8 +761,8 @@ html[dir='rtl'] .snipe-eyebrow {
 .snipe-cta-btn:not(:disabled):active {
   transform: translateY(0) scale(0.975);
   box-shadow:
-    inset 0 3px 8px rgba(120, 53, 15, 0.4),
-    0 0 14px var(--snipe-gold-glow);
+    inset 0 3px 8px color-mix(in srgb, var(--game-grad-to) 40%, transparent),
+    0 0 14px color-mix(in srgb, var(--game-accent) 35%, transparent);
   transition-duration: 0.1s;
 }
 
@@ -790,7 +786,7 @@ html[dir='rtl'] .snipe-cta-text {
   background-color: #07090f;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 0 12px rgba(251, 191, 36, 0.3);
+    0 0 12px color-mix(in srgb, var(--game-accent) 30%, transparent);
   transform: translateX(3px);
 }
 
@@ -877,9 +873,9 @@ html[dir='rtl'] .snipe-feature-subline {
 }
 
 .snipe-live-pill:hover {
-  border-color: rgba(251, 191, 36, 0.42);
+  border-color: color-mix(in srgb, var(--game-accent) 42%, transparent);
   background-color: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.12);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--game-accent) 12%, transparent);
   transform: translateY(-1px);
 }
 
@@ -902,13 +898,13 @@ html[dir='rtl'] .snipe-live-pill {
 }
 
 .snipe-feature-strip > div:hover {
-  background-color: rgba(251, 191, 36, 0.04);
+  background-color: color-mix(in srgb, var(--game-accent) 4%, transparent);
 }
 
 .snipe-feature-strip > div:hover .snipe-feature-icon {
-  border-color: rgba(251, 191, 36, 0.35);
-  background: radial-gradient(circle at 50% 30%, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.06));
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.15);
+  border-color: color-mix(in srgb, var(--game-accent) 35%, transparent);
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--game-accent) 25%, transparent), color-mix(in srgb, var(--game-accent) 6%, transparent));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--game-accent) 15%, transparent);
 }
 
 .snipe-feature-icon {

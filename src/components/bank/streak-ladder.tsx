@@ -29,9 +29,9 @@ export function StreakLadder({
   if (variant === 'vertical') {
     const reversedSteps = [...LADDER_STEPS].reverse();
     return (
-      <div className="w-full apple-glass-elevated rounded-3xl p-4 sm:p-5 shadow-[0_24px_50px_var(--et-shade-70),0_0_40px_var(--game-glow)] backdrop-blur-3xl flex flex-col gap-3 select-none border border-game-accent/30 bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95 relative overflow-hidden">
+      <div className="w-full apple-glass-elevated rounded-3xl p-4 sm:p-5 shadow-[var(--et-shadow-elev-2)] backdrop-blur-3xl flex flex-col gap-3 select-none border border-white/12 bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95 relative overflow-hidden">
         {/* Ambient Top Shimmer */}
-        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-game-accent to-transparent opacity-85" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/55 to-transparent" />
 
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/10">
@@ -147,7 +147,7 @@ export function StreakLadder({
           <div
             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xl text-xs font-black transition-all ${
               currentStreak > 0
-                ? 'bg-game-accent/20 border border-game-accent/50 text-white shadow-[0_0_14px_var(--game-glow)]'
+                ? 'bg-game-accent/15 border border-game-accent/40 text-white shadow-[0_0_10px_var(--game-glow)]'
                 : 'bg-white/5 border border-white/10 text-muted'
             }`}
           >
@@ -178,7 +178,7 @@ export function StreakLadder({
           <span className="text-muted text-[10px] uppercase font-stats">{isArabic ? 'القادم:' : 'Next:'}</span>
           <span className="font-stats font-black text-game-accent tabular-nums">
             {currentStreak >= 12
-              ? (isArabic ? 'الحد الأقصى 🏆' : 'MAX (JACKPOT) 🏆')
+              ? (isArabic ? 'الحد الأقصى' : 'MAX (JACKPOT)')
               : `+${nextStepPoints} pts`}
           </span>
         </div>
@@ -194,12 +194,12 @@ export function StreakLadder({
           let barBg = 'bg-white/[0.08] border-white/5';
           if (isActive) {
             barBg =
-              'bg-gradient-to-t from-game-accent via-game-accent-light to-white shadow-[0_0_18px_var(--game-glow)] border-white scale-y-125 z-10 animate-pulse';
+              'bg-gradient-to-t from-game-accent via-game-accent-light to-white shadow-[0_0_14px_var(--game-glow)] border-white scale-y-125 z-10 animate-pulse';
           } else if (isPassed) {
             barBg =
-              'bg-gradient-to-t from-game-accent/70 to-game-accent shadow-[0_0_8px_var(--game-glow)] border-game-accent/50';
+              'bg-gradient-to-t from-game-accent/65 to-game-accent/90 border-game-accent/40';
           } else if (isJackpot) {
-            barBg = 'bg-game-accent/20 border-game-accent/40';
+            barBg = 'bg-game-accent/15 border-game-accent/30';
           }
 
           return (

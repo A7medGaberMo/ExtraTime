@@ -54,7 +54,7 @@ export function MatchCommentaryFeed({
 
       {events.length === 0 ? (
         <div className="py-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#07090F]/70 px-3.5 py-2 text-xs text-[#C5CAD6]">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-canvas/70 px-3.5 py-2 text-xs text-foreground/80">
             <AppIcon icon={ShieldCheck} size={16} weight="duotone" className="text-game-accent" />
             <span className="font-stats text-[11px] font-bold uppercase tracking-wider">
               {t('results.commentary.cleanSheet')}
@@ -83,7 +83,7 @@ export function MatchCommentaryFeed({
                   className={cn(
                     'flex h-7 min-w-[32px] shrink-0 items-center justify-center rounded-lg px-1.5 text-[11px] font-black font-stats tabular-nums',
                     isViewerTeam
-                      ? 'bg-game-accent text-[#07090F]'
+                      ? 'bg-game-accent text-game-on-accent'
                       : 'bg-rose-500 text-white',
                   )}
                 >
@@ -121,7 +121,7 @@ export function MatchCommentaryFeed({
                 {/* Score Snapshot Pill */}
                 <div
                   className={cn(
-                    'shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-black font-stats tabular-nums bg-[#07090F]/85',
+                    'shrink-0 rounded-lg border px-2.5 py-1 text-[11px] font-black font-stats tabular-nums bg-canvas/85',
                     isViewerTeam
                       ? 'border-game-accent/30 text-game-accent'
                       : 'border-rose-500/30 text-rose-400',

@@ -109,10 +109,10 @@ export function RankDuelResult({
       return lang === 'ar' ? 'النتيجة النهائية' : 'FINAL RESULT';
     }
     if (isWinner) {
-      return lang === 'ar' ? '🏆 انتصار تكتيكي!' : '🏆 VICTORY';
+      return lang === 'ar' ? 'انتصار تكتيكي!' : 'VICTORY';
     }
     if (isDraw) {
-      return lang === 'ar' ? '🤝 تعادل قوي!' : '🤝 DRAW';
+      return lang === 'ar' ? 'تعادل قوي!' : 'DRAW';
     }
     return lang === 'ar' ? 'هزيمة' : 'DEFEAT';
   };
@@ -301,19 +301,19 @@ export function RankDuelResult({
       <div className="space-y-2 pt-1">
         {isDuel && onRequestRematch ? (
           <Button
-            variant={rematchState?.status === 'declined' ? 'danger' : 'gold'}
+            variant={rematchState?.status === 'declined' ? 'danger' : 'primary'}
             size="lg"
             fullWidth
             onClick={onRequestRematch || onPlayAgain}
             disabled={isRematching || (rematchState?.status === 'pending' && rematchState.iAmInviter) || rematchState?.status === 'accepted'}
             leftIcon={
               isRematching || (rematchState?.status === 'pending' && rematchState.iAmInviter) || rematchState?.status === 'accepted' ? (
-                <AppIcon icon={CircleNotch} size={18} weight="bold" className="animate-spin text-game-on-accent" />
+                <AppIcon icon={CircleNotch} size={18} weight="bold" className={rematchState?.status === 'declined' ? 'animate-spin text-danger' : 'animate-spin text-game-on-accent'} />
               ) : (
-                <AppIcon icon={ArrowCounterClockwise} size={18} weight="bold" className="text-game-on-accent" />
+                <AppIcon icon={ArrowCounterClockwise} size={18} weight="bold" className={rematchState?.status === 'declined' ? 'text-danger' : 'text-game-on-accent'} />
               )
             }
-            className="font-bold text-game-on-accent"
+            className={rematchState?.status === 'declined' ? 'font-bold' : 'font-bold text-game-on-accent'}
           >
             {rematchState?.status === 'accepted'
               ? (lang === 'ar' ? 'جارٍ بدء جولة الإعادة...' : 'Entering Rematch...')

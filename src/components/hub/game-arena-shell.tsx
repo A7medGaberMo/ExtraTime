@@ -49,7 +49,7 @@ export function GameArenaShell({
     <div
       data-game={gameId}
       className={cn(
-        'hub-page relative flex h-[100dvh] max-h-[100dvh] w-full flex-col items-center overflow-hidden bg-[#07090F] select-none',
+        'hub-page relative flex h-[100dvh] max-h-[100dvh] w-full flex-col items-center overflow-hidden bg-canvas select-none',
         className,
       )}
     >

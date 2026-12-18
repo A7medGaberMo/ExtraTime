@@ -15,18 +15,18 @@ export function HubTitle({ title, subtitle, className }: HubTitleProps) {
 
   return (
     <>
-      {/* ── Main Game Title (Fixed Height, One Line) ── */}
+      {/* ── Main Game Title (Fluid Single Line, No Vertical Overlap) ── */}
       <div
         data-hub-title
-        className={cn('flex w-full shrink-0 items-center justify-center text-center', className)}
+        className={cn('flex w-full shrink-0 items-center justify-center text-center px-1', className)}
         style={{
-          height: 'var(--hub-title-height)',
+          minHeight: 'var(--hub-title-height)',
           marginBottom: 'var(--hub-gap-title-subtitle)',
         }}
       >
-        <h2 className="hub-title hub-title-sheen leading-none drop-shadow-lg">
+        <h1 className="hub-title hub-title-sheen leading-[1.08] drop-shadow-lg whitespace-nowrap">
           {title}
-        </h2>
+        </h1>
       </div>
 
       {/* ── Subtitle (Fixed Height, Exactly 2 Lines Reserved) ── */}

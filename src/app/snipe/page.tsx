@@ -9,7 +9,7 @@ import { useI18n } from '@/lib/i18n';
 import { useGuestSession } from '@/hooks/use-guest-session';
 import { useGuestNickname } from '@/hooks/use-guest-nickname';
 import { randomEgyptianManagerName as randomName } from '@/lib/random-names';
-import { Users, Vault, LockKey, Target, UsersFour } from '@phosphor-icons/react';
+import { Users, Key, LockKey, Target, UsersFour } from '@phosphor-icons/react';
 import {
   GameHubShell,
   HubEyebrow,
@@ -135,7 +135,7 @@ export default function SnipeHubPage() {
         <SecondaryActionButton
           id="snipe-join-room-link"
           label={t('snipeHub.joinWithCode')}
-          icon={Vault}
+          icon={Key}
           href="/join-room"
           disabled={loading}
         />

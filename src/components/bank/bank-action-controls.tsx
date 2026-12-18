@@ -154,11 +154,11 @@ export function BankActionControls({
             <span>
               {isSprintComplete
                 ? isArabic
-                  ? '⚡ تم حفظ نقاطك تلقائياً في رصيدك النهائي!'
-                  : '⚡ All points auto-banked into your safe score!'
+                  ? 'تم حفظ نقاطك تلقائياً في رصيدك النهائي!'
+                  : 'All points auto-banked into your safe score!'
                 : isArabic
-                  ? '💡 اضغط بنِّك لتأمين النقاط المعلقة قبل ما تجاوب أو تخاطر!'
-                  : '💡 Tap BANK to lock your points into your safe score!'}
+                  ? 'اضغط بنِّك لتأمين النقاط المعلقة قبل ما تجاوب أو تخاطر!'
+                  : 'Tap BANK to lock your points into your safe score!'}
             </span>
           </span>
         ) : (

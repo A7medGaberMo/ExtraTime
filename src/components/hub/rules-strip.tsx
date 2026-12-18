@@ -66,7 +66,7 @@ export function RulesStrip({ items, className, moreLabel, onMore }: RulesStripPr
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="flex min-w-0 flex-col items-center justify-start gap-1.5 px-1 text-center"
+          className="flex min-w-0 w-full overflow-hidden flex-col items-center justify-start gap-1.5 px-1.5 text-center"
         >
           <span className="hub-feature-icon">
             <AppIcon
@@ -77,11 +77,11 @@ export function RulesStrip({ items, className, moreLabel, onMore }: RulesStripPr
               style={{ color: 'var(--hub-accent)' }}
             />
           </span>
-          <span className="hub-feature-copy flex min-w-0 flex-col items-center gap-0.5">
-            <span className="hub-feature-title leading-tight font-semibold text-[#F5F5F7] truncate max-w-full">
+          <span className="hub-feature-copy flex w-full min-w-0 flex-col items-center gap-0.5">
+            <span className="hub-feature-title w-full leading-tight font-semibold text-[#F5F5F7] truncate">
               {item.title}
             </span>
-            <span className="hub-feature-subline hub-rules-subline-slot leading-tight text-[#9AA0AE] truncate max-w-full">
+            <span className="hub-feature-subline hub-rules-subline-slot w-full leading-tight text-[#9AA0AE] truncate">
               {formatSignedNumbers(item.subtitle)}
             </span>
           </span>

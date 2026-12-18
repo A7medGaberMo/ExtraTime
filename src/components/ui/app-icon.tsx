@@ -1,9 +1,39 @@
 'use client';
 
 import React from 'react';
-import type { Icon as PhosphorIconType, IconWeight } from '@phosphor-icons/react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowSquareOut,
+  CaretLeft,
+  CaretRight,
+  Export,
+  FastForward,
+  Rewind,
+  SignIn,
+  SignOut,
+  SkipBack,
+  SkipForward,
+  type Icon as PhosphorIconType,
+  type IconWeight,
+} from '@phosphor-icons/react';
 import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+
+const DIRECTIONAL_ICONS = new Set<PhosphorIconType>([
+  ArrowLeft,
+  ArrowRight,
+  ArrowSquareOut,
+  CaretLeft,
+  CaretRight,
+  Export,
+  FastForward,
+  Rewind,
+  SignIn,
+  SignOut,
+  SkipBack,
+  SkipForward,
+]);
 
 export type AppIconWeight = 'duotone' | 'bold' | 'regular' | 'fill' | 'light' | 'thin';
 
@@ -30,12 +60,13 @@ export function AppIcon({
 }: AppIconProps) {
   const { isRTL } = useI18n();
 
-  // Determine if icon should be mirrored in RTL
+  // Determine if icon should be mirrored in RTL (reference Set + displayName fallback)
   const iconName = (IconComponent as { displayName?: string })?.displayName || '';
   const isCircularArrow = /CounterClockwise|Clockwise/i.test(iconName);
   const isDirectional =
-    !isCircularArrow &&
-    /Arrow|Caret|Chevron|FastForward|Rewind|Skip|SignOut|SignIn|Export|ArrowSquare/i.test(iconName);
+    DIRECTIONAL_ICONS.has(IconComponent) ||
+    (!isCircularArrow &&
+      /Arrow|Caret|Chevron|FastForward|Rewind|Skip|SignOut|SignIn|Export|ArrowSquare/i.test(iconName));
 
   const shouldFlip = flipRTL !== undefined ? flipRTL && isRTL : isDirectional && isRTL;
 

@@ -70,7 +70,9 @@ interface SquadSlot {
     position?: string;
     imageUrl?: string;
     club?: string;
+    clubLogo?: string;
     nation?: string;
+    nationFlag?: string;
     isLegend?: boolean;
     kitNumber?: number;
     rating?: number;
@@ -90,7 +92,9 @@ function buildDisplaySquad(
     position: slot.position || slot.player?.position || 'ST',
     imageUrl: slot.player?.imageUrl,
     club: slot.player?.club,
+    clubLogo: slot.player?.clubLogo,
     nation: slot.player?.nation,
+    nationFlag: slot.player?.nationFlag,
     isLegend: slot.player?.isLegend,
     kitNumber: slot.player?.kitNumber,
     isSub: slot.isSub,
@@ -464,28 +468,28 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
       >
         <div className="grid grid-cols-2 gap-3 pt-1">
           <Button
-            variant="gold"
+            variant="primary"
             size="md"
             onClick={handleAcceptRematch}
             disabled={isRematchLoading}
             leftIcon={
               isRematchLoading ? (
-                <AppIcon icon={CircleNotch} size={16} weight="bold" className="animate-spin text-[#07090F]" />
+                <AppIcon icon={CircleNotch} size={16} weight="bold" className="animate-spin text-game-on-accent" />
               ) : (
-                <AppIcon icon={CheckCircle} size={16} weight="bold" className="text-[#07090F]" />
+                <AppIcon icon={CheckCircle} size={16} weight="bold" className="text-game-on-accent" />
               )
             }
-            className="font-bold text-[#07090F]"
+            className="font-bold text-game-on-accent"
           >
             {t('results.rematchModal.accept')}
           </Button>
           <Button
-            variant="secondary"
+            variant="danger"
             size="md"
             onClick={handleDeclineRematch}
             disabled={isRematchLoading}
-            leftIcon={<AppIcon icon={X} size={15} weight="bold" className="text-rose-400" />}
-            className="border-rose-500/35 bg-rose-500/10 hover:border-rose-500/55 text-rose-300 font-semibold"
+            leftIcon={<AppIcon icon={X} size={15} weight="bold" className="text-danger" />}
+            className="font-semibold"
           >
             {t('results.rematchModal.decline')}
           </Button>
@@ -507,14 +511,14 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
               className="hub-cta-shine pointer-events-none absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
               aria-hidden="true"
             />
-            <div className="relative z-10 flex w-full items-center justify-between text-[#07090F]">
+            <div className="relative z-10 flex w-full items-center justify-between text-game-on-accent">
               <span className="flex items-center gap-2 font-bold">
-                <AppIcon icon={Crosshair} size={17} weight="bold" className="text-[#07090F]" />
+                <AppIcon icon={Crosshair} size={17} weight="bold" className="text-game-on-accent" />
                 <span className="hub-cta-text leading-tight">{t('results.newMatch')}</span>
               </span>
-              <span className="hub-cta-arrow flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#07090F]/90">
+              <span className="hub-cta-arrow flex size-8 shrink-0 items-center justify-center rounded-xl bg-canvas/90">
                 <AppIcon
-                  icon={isRTL ? ArrowLeft : ArrowRight}
+                  icon={ArrowRight}
                   size={15}
                   weight="bold"
                   style={{ color: 'var(--hub-accent-light)' }}
@@ -540,7 +544,7 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
             {(isRematchLoading || isWaitingRematch || isAcceptingRematch) && (
               <span className="hub-cta-progress" aria-hidden="true" />
             )}
-            <div className="relative z-10 flex w-full items-center justify-between text-[#07090F]">
+            <div className="relative z-10 flex w-full items-center justify-between text-game-on-accent">
               <span className="flex items-center gap-2 font-bold">
                 <AppIcon
                   icon={
@@ -551,7 +555,7 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
                   size={17}
                   weight="bold"
                   className={cn(
-                    'text-[#07090F]',
+                    'text-game-on-accent',
                     (isRematchLoading || isWaitingRematch || isAcceptingRematch) && 'animate-spin',
                   )}
                 />
@@ -563,9 +567,9 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
                       : t('results.rematch')}
                 </span>
               </span>
-              <span className="hub-cta-arrow flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#07090F]/90">
+              <span className="hub-cta-arrow flex size-8 shrink-0 items-center justify-center rounded-xl bg-canvas/90">
                 <AppIcon
-                  icon={isRTL ? ArrowLeft : ArrowRight}
+                  icon={ArrowRight}
                   size={15}
                   weight="bold"
                   style={{ color: 'var(--hub-accent-light)' }}

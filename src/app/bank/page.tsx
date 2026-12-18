@@ -28,7 +28,8 @@ import { useGuestSession } from '@/hooks/use-guest-session';
 export default function BankHubPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const isArabic = lang === 'ar';
 
   const { ensureGuestId } = useGuestSession();
   const [nickname, setNickname] = useGuestNickname();
@@ -67,7 +68,7 @@ export default function BankHubPage() {
       router.push(`/bank/${res.gameId}`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Matchmaking failed';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
       setLoadingAction(null);
     }
   };
@@ -82,7 +83,7 @@ export default function BankHubPage() {
       router.push(`/bank/${res.gameId}`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to start solo game';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
       setLoadingAction(null);
     }
   };
@@ -134,7 +135,7 @@ export default function BankHubPage() {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Operation failed';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setLoadingAction(null);
     }

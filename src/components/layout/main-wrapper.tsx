@@ -14,13 +14,12 @@ export function MainWrapper({ children }: { children: React.ReactNode }) {
     pathname === '/rank' ||
     pathname === '/bank' ||
     pathname === '/create-room' ||
+    pathname === '/join-room' ||
     pathname.startsWith('/auction/') ||
-    (pathname.startsWith('/rank/') && pathname !== '/rank') ||
     (pathname.startsWith('/bank/') && pathname !== '/bank') ||
     pathname.startsWith('/result/');
 
-  const isHubPage =
-    pathname === '/join-room';
+  const isScrollableArena = pathname.startsWith('/rank/') && pathname !== '/rank';
 
   return (
     <main
@@ -28,10 +27,10 @@ export function MainWrapper({ children }: { children: React.ReactNode }) {
         'animate-fade-in mx-auto w-full max-w-full overflow-x-clip flex flex-col items-center',
         isZeroScrollArena
           ? 'h-[100dvh] max-h-[100dvh] overflow-x-clip justify-between p-0'
-          : isGameplay
-            ? 'h-[100dvh] max-h-[100dvh] overflow-y-auto overflow-x-hidden justify-start sm:justify-center px-1.5 sm:px-4 lg:px-6 pt-1 sm:pt-2 pb-2 sm:pb-4'
-            : isHubPage
-              ? 'flex-1 w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl px-2 sm:px-4 lg:px-8 xl:px-12 pt-11 sm:pt-13 pb-2 sm:pb-3 justify-start'
+          : isScrollableArena
+            ? 'h-[100dvh] max-h-[100dvh] overflow-y-auto overflow-x-clip justify-start p-0'
+            : isGameplay
+              ? 'h-[100dvh] max-h-[100dvh] overflow-y-auto overflow-x-hidden justify-start sm:justify-center px-1.5 sm:px-4 lg:px-6 pt-1 sm:pt-2 pb-2 sm:pb-4'
               : 'flex-1 w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl px-2 sm:px-4 lg:px-8 xl:px-12 pt-11 sm:pt-13 pb-2 sm:pb-3 justify-start',
       )}
     >

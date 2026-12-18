@@ -104,7 +104,7 @@
 .et-header-btn {
   border: 1px solid rgba(255, 255, 255, 0.1);
   background-color: rgba(255, 255, 255, 0.04);
-  color: var(--et-text-muted, #a1a1aa);
+  color: var(--et-muted, #9da4b4);
   transition:
     transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1),
     background-color 0.2s ease,

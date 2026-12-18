@@ -16,6 +16,7 @@ import {
   Key,
 } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
+import { ManagerNameChanger } from '@/components/shared/manager-name-changer';
 import {
   GameHubShell,
   HubEyebrow,
@@ -246,33 +247,34 @@ export default function JoinRoomPage() {
 
       {/* ── Tactical 6-Slot PIN Input Deck ── */}
       <div
-        className="relative flex w-full shrink-0 flex-col items-center justify-center cursor-pointer select-none"
-        onClick={handleSlotClick}
+        className="relative flex w-full shrink-0 flex-col items-center justify-center select-none"
         style={{
           marginBottom: 'var(--hub-gap-pill-row1)',
         }}
       >
-        {/* Hidden Accessible Input for Native Keyboard & Paste */}
-        <input
-          ref={inputRef}
-          type="text"
-          value={roomCode}
-          onChange={(e) => {
-            const val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
-            setRoomCode(val);
-            if (val.length > roomCode.length) sfx.tap();
-          }}
-          maxLength={6}
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="characters"
-          spellCheck="false"
-          aria-label={t('joinRoom.roomCode')}
-          className="absolute inset-0 size-full opacity-0 cursor-pointer text-transparent"
-        />
-
-        {/* 6 Visual Tactical Cells */}
-        <div className="flex w-full max-w-[288px] items-center justify-between gap-1.5 sm:gap-2 px-1" dir="ltr">
+        {/* 6 Visual Tactical Cells + Overlay Input (scoped so Manager chip below is never occluded) */}
+        <div
+          className="relative flex w-full max-w-[288px] items-center justify-between gap-1.5 sm:gap-2 px-1 cursor-pointer"
+          dir="ltr"
+          onClick={handleSlotClick}
+        >
+          <input
+            ref={inputRef}
+            type="text"
+            value={roomCode}
+            onChange={(e) => {
+              const val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
+              setRoomCode(val);
+              if (val.length > roomCode.length) sfx.tap();
+            }}
+            maxLength={6}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="characters"
+            spellCheck="false"
+            aria-label={t('joinRoom.roomCode')}
+            className="absolute inset-0 size-full opacity-0 cursor-pointer text-transparent z-10"
+          />
           {[0, 1, 2, 3, 4, 5].map((idx) => {
             const char = normalizedCode[idx];
             const isCurrent = normalizedCode.length === idx;
@@ -295,22 +297,13 @@ export default function JoinRoomPage() {
           })}
         </div>
 
-        {/* Inline Manager Identity Chip */}
-        <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#9AA0AE]">
-          <span>{isRtl ? 'المدرب:' : 'Manager:'}</span>
-          <span className="font-bold text-white font-mono">
-            {nickname || 'Manager'}
-          </span>
-          <button
-            type="button"
-            onClick={handleRandomizeName}
-            title={isRtl ? 'تغيير الاسم' : 'Randomize name'}
-            aria-label={isRtl ? 'تغيير الاسم' : 'Randomize name'}
-            className="btn-haptic p-1 text-[#9AA0AE] hover:text-white transition-colors cursor-pointer"
-          >
-            <AppIcon icon={Shuffle} size={13} weight="bold" />
-          </button>
-        </div>
+        {/* Inline Manager Identity Chip (Unified Dynamic Component) */}
+        <ManagerNameChanger
+          value={nickname}
+          onChange={setNickname}
+          variant="compact"
+          className="mt-2.5"
+        />
       </div>
 
       {/* ── Row 1: Target Match Intel Card (Fixed 68px) ── */}

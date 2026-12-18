@@ -100,7 +100,7 @@ export function ResultsModal({
         : 'IT’S A DRAW!'
       : isWinner
         ? isArabic
-          ? 'فوز مستحق! 🏆'
+          ? 'فوز مستحق!'
           : 'VICTORY!'
         : isArabic
           ? 'هاردلك!'
@@ -117,11 +117,11 @@ export function ResultsModal({
   const timeUsedSecs = (myParticipant.totalTimeUsedMs / 1000).toFixed(1);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-2xl animate-fade-in select-none">
-      <div className="w-full max-w-md apple-glass-elevated border border-game-accent/30 rounded-3xl p-5 sm:p-7 shadow-[0_24px_60px_var(--et-shade-80),0_0_80px_var(--game-glow)] backdrop-blur-3xl relative overflow-hidden flex flex-col items-center text-center bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95">
-        {/* Monaco Vault Gold Shimmer */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-2xl animate-fade-in select-none">
+      <div className="w-full max-w-md apple-glass-elevated border border-white/14 rounded-3xl p-5 sm:p-7 shadow-[var(--et-shadow-elev-3)] backdrop-blur-3xl relative overflow-hidden flex flex-col items-center text-center bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95">
+        {/* Top Shimmer */}
         <div
-          className="absolute top-0 inset-x-0 h-1.5 opacity-90"
+          className="absolute top-0 inset-x-0 h-px opacity-90"
           style={{
             background: isWinner || isSolo
               ? 'linear-gradient(90deg, transparent, var(--game-accent), var(--game-accent-light), var(--game-accent), transparent)'
@@ -163,8 +163,10 @@ export function ResultsModal({
         {/* Stats Grid */}
         <div className="w-full grid grid-cols-3 gap-2 sm:gap-2.5 mb-4 sm:mb-5">
           {/* Correct Answers */}
-          <div className="apple-glass-card border border-white/10 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center">
-            <AppIcon icon={CheckCircle} size={18} weight="fill" className="text-success mb-0.5" />
+          <div className="apple-glass-card border border-white/10 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center gap-0.5">
+            <div className="w-7 h-7 rounded-lg bg-success/12 border border-success/25 flex items-center justify-center mb-0.5">
+              <AppIcon icon={CheckCircle} size={15} weight="fill" className="text-success" />
+            </div>
             <span className="text-[10px] text-muted font-bold uppercase font-stats">
               {isArabic ? 'صح' : 'Correct'}
             </span>
@@ -174,8 +176,10 @@ export function ResultsModal({
           </div>
 
           {/* Highest Streak */}
-          <div className="apple-glass-card border border-white/10 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center">
-            <AppIcon icon={Flame} size={18} weight="fill" className="text-game-accent mb-0.5" />
+          <div className="apple-glass-card border border-white/10 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center gap-0.5">
+            <div className="w-7 h-7 rounded-lg bg-game-accent/12 border border-game-accent/25 flex items-center justify-center mb-0.5">
+              <AppIcon icon={Flame} size={15} weight="fill" className="text-game-accent" />
+            </div>
             <span className="text-[10px] text-muted font-bold uppercase font-stats">
               {isArabic ? 'أطول متتالية' : 'Best Streak'}
             </span>
@@ -185,8 +189,10 @@ export function ResultsModal({
           </div>
 
           {/* Time Used */}
-          <div className="apple-glass-card border border-white/10 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center">
-            <AppIcon icon={Clock} size={18} weight="duotone" className="text-info mb-0.5" />
+          <div className="apple-glass-card border border-white/10 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center gap-0.5">
+            <div className="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/12 flex items-center justify-center mb-0.5">
+              <AppIcon icon={Clock} size={15} weight="duotone" className="text-foreground" />
+            </div>
             <span className="text-[10px] text-muted font-bold uppercase font-stats">
               {isArabic ? 'الوقت' : 'Time'}
             </span>
@@ -233,12 +239,16 @@ export function ResultsModal({
             <Button
               type="button"
               size="lg"
-              variant={rematchState?.status === 'declined' ? 'danger' : 'gold'}
+              variant={rematchState?.status === 'declined' ? 'danger' : 'primary'}
               fullWidth
               loading={isRematchPending || (rematchState?.status === 'pending' && rematchState.iAmInviter) || rematchState?.status === 'accepted'}
               disabled={isRematchPending || (rematchState?.status === 'pending' && rematchState.iAmInviter) || rematchState?.status === 'accepted'}
               onClick={onRematch}
-              className="bg-gradient-to-r from-game-accent-light via-game-accent to-game-accent-deep rtl:bg-gradient-to-l text-game-on-accent font-black shadow-lg shadow-game-accent/30 rounded-xl sm:rounded-2xl cursor-pointer"
+              className={
+                rematchState?.status === 'declined'
+                  ? 'font-black rounded-xl sm:rounded-2xl cursor-pointer'
+                  : 'bg-gradient-to-r from-game-accent-light via-game-accent to-game-accent-deep rtl:bg-gradient-to-l text-game-on-accent font-black shadow-lg shadow-game-accent/30 rounded-xl sm:rounded-2xl cursor-pointer'
+              }
             >
               <AppIcon icon={rematchGameId ? Lightning : ArrowClockwise} size={18} weight="bold" />
               <span className={isArabic ? 'font-cairo font-black text-sm' : 'font-display font-black tracking-wide'}>

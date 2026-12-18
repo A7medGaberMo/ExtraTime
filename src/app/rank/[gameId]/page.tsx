@@ -355,7 +355,7 @@ export default function RankArenaPage() {
 
           {/* Apple Glass Room Code Card */}
           <div className="relative p-4 rounded-2xl bg-white/[0.04] border border-white/15 flex items-center justify-between shadow-inner">
-            <span className="text-2xl sm:text-3xl font-stats font-black text-white tracking-[0.24em] pl-2">
+            <span dir="ltr" className="text-2xl sm:text-3xl font-stats font-black text-white tracking-[0.24em] ps-2">
               {gameState.code}
             </span>
             <Button

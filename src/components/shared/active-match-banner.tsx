@@ -9,6 +9,7 @@ import { useGuestSession } from '@/hooks/use-guest-session';
 import { useI18n } from '@/lib/i18n';
 import { useToast } from '@/components/shared/toast';
 import { AppIcon } from '@/components/ui/app-icon';
+import { ConfirmModal } from '@/components/ui/confirm-modal';
 import {
   Crosshair,
   Ranking,
@@ -22,10 +23,11 @@ import {
 export function ActiveMatchBanner() {
   const router = useRouter();
   const { guestId, sessionToken } = useGuestSession(false);
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { toast } = useToast();
 
   const [isLeaving, setIsLeaving] = useState(false);
+  const [confirmAbandonOpen, setConfirmAbandonOpen] = useState(false);
 
   const activeMatch = useQuery(
     api.rooms.queries.getUserActiveMatch,
@@ -78,10 +80,8 @@ export function ActiveMatchBanner() {
     }
   }
 
-  async function handleAbandon() {
+  async function executeAbandon() {
     if (!activeMatch || isLeaving) return;
-    const confirmed = window.confirm(t('home.activeMatch.abandonConfirm'));
-    if (!confirmed) return;
 
     setIsLeaving(true);
     try {
@@ -92,6 +92,7 @@ export function ActiveMatchBanner() {
         matchId: activeMatch.id,
       });
 
+      setConfirmAbandonOpen(false);
       toast(t('home.activeMatch.abandonSuccess'), 'success');
     } catch (err: unknown) {
       const error = err as { message?: string };
@@ -103,45 +104,46 @@ export function ActiveMatchBanner() {
 
   return (
     <aside
+      data-game={activeMatch.type}
       aria-label={t('home.activeMatch.badge')}
-      className="animate-fade-in w-full rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/10 via-slate-900/90 to-slate-950/90 p-3.5 sm:p-4 shadow-lg shadow-gold/5 backdrop-blur-md transition-all select-none"
+      className="animate-fade-in w-full rounded-2xl border border-game-accent/30 bg-gradient-to-r from-game-accent/10 via-surface-2/90 to-surface/95 p-3.5 sm:p-4 shadow-[0_8px_24px_-6px_var(--et-shade-60),0_0_20px_-4px_var(--game-glow)] backdrop-blur-md transition-all select-none"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         {/* Left side: Icon & Game Details */}
         <div className="flex items-center gap-3 min-w-0">
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/20 text-gold shadow-md shadow-gold/20">
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-game-accent/40 bg-game-accent/15 text-game-accent shadow-[0_0_16px_-2px_var(--game-glow)]">
             <span className="absolute -top-1 -end-1 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-gold" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-game-accent opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-game-accent" />
             </span>
             <AppIcon icon={isSnipe ? Crosshair : isRank ? Ranking : Vault} size={22} weight="duotone" />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-black uppercase text-gold tracking-wider">
+              <span className="rounded-full bg-game-accent/15 px-2 py-0.5 text-[10px] font-black uppercase text-game-accent tracking-wider">
                 {t('home.activeMatch.badge')}
               </span>
-              <span className="flex items-center gap-1 font-stats text-[11px] font-bold text-steel">
+              <span className="flex items-center gap-1 font-stats text-[11px] font-bold text-muted" dir="ltr">
                 <AppIcon icon={Clock} size={12} weight="duotone" />
                 {activeMatch.code}
               </span>
             </div>
 
-            <h2 className="text-sm font-black text-white uppercase font-display truncate">
+            <h2 className="text-base font-bold text-foreground uppercase font-display tracking-wide truncate">
               {title}
             </h2>
-            <p className="text-xs text-steel font-medium truncate">{subtitle}</p>
+            <p className="text-xs text-muted font-medium truncate">{subtitle}</p>
           </div>
         </div>
 
-        {/* Right side: Action Buttons (Luxury Edition) */}
+        {/* Right side: Action Buttons */}
         <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
           <button
             type="button"
-            onClick={handleAbandon}
+            onClick={() => setConfirmAbandonOpen(true)}
             disabled={isLeaving}
-            className="btn-haptic flex items-center justify-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-400 transition-all cursor-pointer shadow-sm disabled:opacity-50"
+            className="btn-haptic flex items-center justify-center gap-1.5 rounded-xl border border-danger/30 bg-danger/10 hover:bg-danger/20 px-3 py-1.5 text-xs font-bold text-danger transition-all cursor-pointer shadow-sm disabled:opacity-50"
           >
             {isLeaving ? (
               <CircleNotch className="h-3.5 w-3.5 animate-spin" />
@@ -155,14 +157,25 @@ export function ActiveMatchBanner() {
             type="button"
             onClick={handleResume}
             disabled={isLeaving}
-            className="btn-haptic group relative flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-[#F5D77F] via-[#E5B842] to-[#C99824] px-4 py-1.5 text-xs font-black text-slate-950 shadow-[0_4px_16px_rgba(229,184,66,0.35),inset_0_1px_0_rgba(255,255,255,0.7)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer overflow-hidden border border-gold/60"
+            className="btn-haptic group relative flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-game-accent-light via-game-accent to-game-accent-deep px-4 py-1.5 text-xs font-black text-game-on-accent shadow-[0_4px_16px_var(--game-glow),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer overflow-hidden border border-game-accent/60"
           >
             <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out" />
-            <AppIcon icon={Play} size={13} weight="fill" className="text-slate-950 transition-transform group-hover:scale-110" />
+            <AppIcon icon={Play} size={13} weight="fill" className="text-game-on-accent transition-transform group-hover:scale-110" />
             <span className="tracking-tight">{t('home.activeMatch.resume')}</span>
           </button>
         </div>
       </div>
+      <ConfirmModal
+        isOpen={confirmAbandonOpen}
+        onClose={() => setConfirmAbandonOpen(false)}
+        onConfirm={executeAbandon}
+        title={t('home.activeMatch.leave')}
+        description={t('home.activeMatch.abandonConfirm')}
+        confirmLabel={t('home.activeMatch.leave')}
+        cancelLabel={lang === 'ar' ? 'إلغاء' : 'Cancel'}
+        variant="danger"
+        loading={isLeaving}
+      />
     </aside>
   );
 }

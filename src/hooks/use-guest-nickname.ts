@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore, useCallback } from 'react';
+import { useSyncExternalStore, useCallback } from 'react';
 
 function subscribe(cb: () => void) {
   if (typeof window === 'undefined') return () => {};
@@ -26,20 +26,17 @@ function getServerSnapshot() {
 }
 
 /**
- * Hydration-safe guest nickname state that syncs with localStorage on client
- * while allowing full user editing and randomization without cascading renders.
+ * Hydration-safe guest nickname state synced across all tabs and components
+ * via localStorage + custom `extratime_guestName_change` event.
  */
 export function useGuestNickname(defaultFallback = 'Guest') {
   const storedName = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const [localName, setLocalName] = useState<string | null>(null);
-
-  const nickname = localName !== null ? localName : (storedName || defaultFallback);
+  const nickname = storedName || defaultFallback;
 
   const setNickname = useCallback((name: string) => {
-    const trimmed = name.trimStart();
-    setLocalName(trimmed);
+    const cleaned = name.trimStart().slice(0, 18);
     try {
-      localStorage.setItem('extratime_guestName', trimmed);
+      localStorage.setItem('extratime_guestName', cleaned);
       window.dispatchEvent(new Event('extratime_guestName_change'));
       window.dispatchEvent(new Event('storage'));
     } catch {}

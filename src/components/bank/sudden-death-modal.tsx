@@ -40,15 +40,15 @@ export function SuddenDeathModal({
   const isArabic = lang === 'ar';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl animate-fade-in select-none">
-      <div className="w-full max-w-xl apple-glass-elevated border border-game-accent/40 rounded-3xl p-5 sm:p-7 shadow-[0_0_60px_var(--game-glow)] relative overflow-hidden bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95">
-        {/* Top Gold Lighting Bar */}
-        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-game-accent via-game-accent-light to-game-accent" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-2xl animate-fade-in select-none">
+      <div className="w-full max-w-xl apple-glass-elevated border border-white/14 rounded-3xl p-5 sm:p-7 shadow-[var(--et-shadow-elev-3)] relative overflow-hidden bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95">
+        {/* Top Accent Lighting Bar */}
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/70 to-transparent" />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-3 mb-5">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-2xl bg-game-accent/20 border border-game-accent/40 flex items-center justify-center text-game-accent shadow-[0_0_15px_var(--game-glow)]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-game-accent/12 border border-game-accent/30 flex items-center justify-center text-game-accent">
               <AppIcon icon={Lightning} size={20} weight="fill" />
             </div>
             <div>

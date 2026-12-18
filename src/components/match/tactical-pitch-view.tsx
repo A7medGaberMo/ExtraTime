@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { TacticalPitch, type TacticalSquadSlot } from '@/components/shared/tactical-pitch';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { useI18n } from '@/lib/i18n';
+import type { MatchSimulationResult } from '@/core/simulation/simulation.interface';
 
 export interface PitchSquadPlayer {
   playerId: string;
@@ -12,7 +13,9 @@ export interface PitchSquadPlayer {
   position: string;
   imageUrl?: string;
   club?: string;
+  clubLogo?: string;
   nation?: string;
+  nationFlag?: string;
   isLegend?: boolean;
   kitNumber?: number;
   isSub?: boolean;
@@ -31,6 +34,7 @@ export interface TacticalPitchViewProps {
   defaultTab?: 'host' | 'guest';
   hostColor?: string;
   guestColor?: string;
+  simulation?: MatchSimulationResult | null;
 }
 
 function toSlots(squad: PitchSquadPlayer[]): TacticalSquadSlot[] {
@@ -43,7 +47,9 @@ function toSlots(squad: PitchSquadPlayer[]): TacticalSquadSlot[] {
       tier: p.tier,
       imageUrl: p.imageUrl,
       club: p.club,
+      clubLogo: p.clubLogo,
       nation: p.nation,
+      nationFlag: p.nationFlag,
       isLegend: p.isLegend,
       kitNumber: p.kitNumber,
       rating: p.rating,
@@ -64,6 +70,7 @@ export function TacticalPitchView({
   defaultTab,
   hostColor = 'var(--game-accent)',
   guestColor = 'var(--et-danger)',
+  simulation,
 }: TacticalPitchViewProps) {
   const { t } = useI18n();
   const initialTab = defaultTab ?? (viewerIsHost ? 'host' : 'guest');
@@ -73,6 +80,17 @@ export function TacticalPitchView({
   const cleanTeamName = rawTeamName.replace(/^You \((.*)\)$/i, '$1');
   const isViewerTab = (tab === 'host' && viewerIsHost) || (tab === 'guest' && !viewerIsHost);
   const accent = isViewerTab ? hostColor : guestColor;
+
+  const activePlayerStats = simulation
+    ? tab === 'host'
+      ? simulation.playerRatings.host
+      : simulation.playerRatings.guest
+    : undefined;
+  const activeSectors = simulation
+    ? tab === 'host'
+      ? simulation.sectors.host
+      : simulation.sectors.guest
+    : undefined;
 
   return (
     <div className="space-y-2.5 flex flex-col items-center">
@@ -106,7 +124,9 @@ export function TacticalPitchView({
         badgeLabel={tab === 'host' ? t('results.pitchView.homeSquad') : t('results.pitchView.awaySquad')}
         variant="result"
         compact={false}
-        className="w-full max-w-[330px] sm:max-w-[370px]"
+        playerStats={activePlayerStats}
+        sectors={activeSectors}
+        className="w-full max-w-[340px] sm:max-w-[384px]"
       />
     </div>
   );

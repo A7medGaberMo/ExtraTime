@@ -582,8 +582,8 @@ export default function CreateRoomPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-[#07090F]">
-          <div className="size-8 rounded-full border-2 border-gold/20 border-t-gold animate-spin" />
+        <div className="flex h-screen items-center justify-center bg-canvas">
+          <div className="size-8 rounded-full border-2 border-brand/20 border-t-brand animate-spin" />
         </div>
       }
     >

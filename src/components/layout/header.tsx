@@ -30,7 +30,7 @@ import { type GameId } from '@/config/games';
 export const GAME_ACCENT_COLORS: Record<GameId, string> = {
   snipe: '#fbbf24', // Snipe amber
   rank: '#22d3ee',  // Rank cyan
-  bank: '#fb7185',  // Bank rose
+  bank: '#ff8a65',  // Bank coral
 };
 
 export const DEFAULT_BRAND_COLOR = '#e5b842'; // ExtraTime gold
@@ -81,10 +81,12 @@ export function Header({
   const [managerNickname] = useGuestNickname();
   const [isManagerModalOpen, setIsManagerModalOpen] = useState(false);
 
+  const isHeaderVisible = !((isOverlayActive || isGameplay) && !forceVisible);
+
   useEffect(() => {
-    registerHeaderActive(true);
+    registerHeaderActive(isHeaderVisible);
     return () => registerHeaderActive(false);
-  }, [registerHeaderActive]);
+  }, [isHeaderVisible, registerHeaderActive]);
 
   const muted = useSyncExternalStore(
     subscribeSound,
@@ -189,7 +191,7 @@ export function Header({
   };
 
   // If overlay modal is open or inside active gameplay (unless explicitly forced), hide
-  if ((isOverlayActive || isGameplay) && !forceVisible) {
+  if (!isHeaderVisible) {
     return null;
   }
 
@@ -276,15 +278,16 @@ export function Header({
           {activeToast ? (
             <div
               key={activeToast.id}
-              role="status"
-              aria-live="polite"
+              dir={lang === 'ar' ? 'rtl' : 'ltr'}
+              role={activeToast.variant === 'error' ? 'alert' : 'status'}
+              aria-live={activeToast.variant === 'error' ? 'assertive' : 'polite'}
               className={cn(
-                'pointer-events-auto animate-slide-down flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-3 py-1 text-xs font-bold max-w-full shadow-lg backdrop-blur-xl truncate transition-all',
+                'pointer-events-auto animate-slide-down flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-3 py-1 text-xs font-bold max-w-full backdrop-blur-xl truncate transition-all',
                 toastVariantStyles[activeToast.variant],
               )}
             >
               {toastVariantIcons[activeToast.variant]}
-              <span className="truncate text-[10.5px] sm:text-xs font-bold text-white tracking-tight">
+              <span className="truncate text-[10.5px] sm:text-xs font-bold text-foreground">
                 {activeToast.message}
               </span>
               <button
@@ -294,7 +297,7 @@ export function Header({
                   dismiss(activeToast.id);
                 }}
                 aria-label="Dismiss notification"
-                className="text-white/60 hover:text-white shrink-0 p-0.5 rounded-full transition-colors cursor-pointer"
+                className="text-foreground/60 hover:text-foreground shrink-0 p-0.5 rounded-full transition-colors cursor-pointer"
               >
                 <AppIcon icon={X} size={12} weight="bold" />
               </button>

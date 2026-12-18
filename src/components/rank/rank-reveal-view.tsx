@@ -215,13 +215,16 @@ export function RankRevealView({
                       ({item.stat || item.valueLabel})
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-[11px] sm:text-xs text-muted font-normal truncate leading-none pt-0.5">
-                    {item.subText && <span>{item.subText} • </span>}
-                    <span>
-                      {lang === 'ar' ? `ترتيبك: #${submittedRank}` : `You guessed: #${submittedRank}`}
+                  <div className="flex items-center gap-1 text-[11px] sm:text-xs text-muted font-normal leading-tight pt-0.5 min-w-0">
+                    {item.subText && (
+                      <span className="min-w-0 truncate">{item.subText}</span>
+                    )}
+                    {item.subText && <span className="shrink-0 opacity-60">•</span>}
+                    <span className="shrink-0 text-foreground/85 font-medium">
+                      {lang === 'ar' ? `ترتيبك: #${submittedRank}` : `You: #${submittedRank}`}
                     </span>
                     {isExact && (
-                      <span className="text-success font-semibold">
+                      <span className="shrink-0 text-success font-semibold">
                         {lang === 'ar' ? ' (مطابق ✓)' : ' (Exact ✓)'}
                       </span>
                     )}
@@ -242,7 +245,7 @@ export function RankRevealView({
           type="button"
           onClick={handleAdvanceClick}
           disabled={isAdvancing}
-          className="btn-haptic flex h-11 sm:h-12 w-full items-center justify-center gap-2 rounded-2xl text-xs sm:text-sm font-bold text-game-on-accent bg-gradient-to-r from-game-accent to-game-accent-light shadow-[0_8px_20px_var(--game-glow),inset_0_1px_0_0_var(--et-hi-35)] transition-all active:scale-[0.97] disabled:active:scale-100 cursor-pointer disabled:pointer-events-none font-display uppercase"
+          className="btn-haptic flex h-11 sm:h-12 w-full items-center justify-center gap-2 rounded-2xl text-xs sm:text-sm font-bold text-game-on-accent bg-gradient-to-r from-game-accent to-game-accent-light shadow-[0_8px_20px_var(--game-glow),inset_0_1px_0_0_var(--et-hi-35)] transition-all active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100 cursor-pointer disabled:pointer-events-none font-display uppercase"
         >
           {isLastRound ? (
             <>

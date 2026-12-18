@@ -5,15 +5,23 @@
 
 @theme {
   /* ═══════════════════════════════════════════════════════════════════
-     TYPOGRAPHY — Amiri (Arabic) + Playfair Display / Plus Jakarta Sans (English)
-     Exposed as font-ui and font-display.
+     TYPOGRAPHY — Broadcast Sports + Modern Luxury
+     EN Display: Barlow Condensed | EN UI: Plus Jakarta Sans
+     AR Display: Alexandria       | AR UI: IBM Plex Sans Arabic
+     Exposed as font-ui, font-display, and font-cairo (legacy alias).
      ═══════════════════════════════════════════════════════════════════ */
-  --font-ui: var(--font-jakarta), var(--font-cairo), system-ui, sans-serif;
-  --font-display: var(--font-playfair), var(--font-cairo), sans-serif;
+  --font-ui: var(--font-jakarta), var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-alexandria), sans-serif;
   --font-sans: var(--font-ui);
+  --font-cairo: var(--font-ibm-arabic), system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
+  /* Custom Breakpoints */
+  --breakpoint-xs: 25rem;
+
   /* Apple Type Scale */
+  --text-micro: 0.625rem;
+  /* 10px */
   --text-caption2: 0.6875rem;
   /* 11px */
   --text-caption1: 0.75rem;
@@ -50,12 +58,13 @@
 
 :root {
   color-scheme: dark;
-  --font-ui: var(--font-jakarta), var(--font-cairo), system-ui, sans-serif;
-  --font-display: var(--font-playfair), var(--font-cairo), sans-serif;
-  --font-arabic: var(--font-cairo), sans-serif;
-  --font-cairo-arabic: var(--font-cairo), sans-serif;
-  --font-noto-kufi: var(--font-cairo), sans-serif;
-  --font-display-arabic: var(--font-cairo), sans-serif;
+  --font-ui: var(--font-jakarta), var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-alexandria), sans-serif;
+  --font-arabic: var(--font-ibm-arabic), sans-serif;
+  --font-cairo: var(--font-ibm-arabic), sans-serif;
+  --font-cairo-arabic: var(--font-ibm-arabic), sans-serif;
+  --font-noto-kufi: var(--font-ibm-arabic), sans-serif;
+  --font-display-arabic: var(--font-alexandria), sans-serif;
 }
 
 html,
@@ -150,7 +159,7 @@ html[dir='rtl'] body,
   line-height: 1.6;
 }
 
-html[dir='rtl'] * {
+html[dir='rtl'] *:not([dir='ltr']):not([dir='ltr'] *) {
   letter-spacing: 0 !important;
 }
 
@@ -162,7 +171,7 @@ html[dir='rtl'] :is(.uppercase, [class*='uppercase']),
 
 html[dir='rtl'] :is(h1, h2, h3, h4, h5, h6),
 :lang(ar) :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-display);
+  font-family: var(--font-display-arabic);
   letter-spacing: 0 !important;
   line-height: 1.25;
   text-wrap: balance;
@@ -397,12 +406,14 @@ html[dir='rtl'] :is(.font-stats, .font-display-number, .tabular-nums),
   color: var(--et-white);
 }
 
-.scrollbar-hidden {
+.scrollbar-hidden,
+.scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.scrollbar-hidden::-webkit-scrollbar {
+.scrollbar-hidden::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
 }
 

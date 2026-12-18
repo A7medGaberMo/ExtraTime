@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useId } from 'react';
 import { X, Shuffle, Check, UserCircle } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
+import { Button } from '@/components/ui/button';
 import { useGuestNickname } from '@/hooks/use-guest-nickname';
 import { useGuestSession } from '@/hooks/use-guest-session';
 import { randomEgyptianManagerName as randomName } from '@/lib/random-names';
@@ -13,19 +14,20 @@ import { sfx } from '@/lib/sfx';
 interface ManagerNameModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** @deprecated Dynamic CSS variables (--game-accent) are used automatically via [data-game]. */
   accentColor?: string;
 }
 
-export function ManagerNameModal({
-  isOpen,
-  onClose,
-  accentColor = '#e5b842',
-}: ManagerNameModalProps) {
+const MAX_HANDLE_LENGTH = 18;
+
+export function ManagerNameModal({ isOpen, onClose }: ManagerNameModalProps) {
   const [currentNickname, setNickname] = useGuestNickname();
   const { ensureGuestId } = useGuestSession(false);
   const { lang } = useI18n();
   const { toast } = useToast();
   const isArabic = lang === 'ar';
+  const inputId = useId();
+  const titleId = useId();
 
   const [inputValue, setInputValue] = useState(currentNickname);
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
@@ -41,36 +43,40 @@ export function ManagerNameModal({
     }
   }
 
-  // Autofocus input
+  // Autofocus input when opened
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    if (!isOpen) return;
+    const timer = setTimeout(() => inputRef.current?.focus(), 60);
+    return () => clearTimeout(timer);
   }, [isOpen]);
 
-  // Handle escape key
+  // Close on Escape
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !isSaving) onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, isSaving, onClose]);
 
   if (!isOpen) return null;
 
+  const trimmedValue = inputValue.trim();
+  const avatarInitial = (trimmedValue || currentNickname || 'M').charAt(0).toUpperCase();
+  const isAtLimit = inputValue.length >= MAX_HANDLE_LENGTH;
+
   const handleRandomize = () => {
     sfx.tap();
-    const generated = randomName();
-    setInputValue(generated);
+    setInputValue(randomName());
+    inputRef.current?.focus();
   };
 
   const handleSave = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const trimmed = inputValue.trim();
-    if (!trimmed) {
+    if (!trimmedValue) {
       toast(isArabic ? 'يرجى كتابة اسم المدرب' : 'Please enter a manager name', 'warning');
+      inputRef.current?.focus();
       return;
     }
 
@@ -78,10 +84,9 @@ export function ManagerNameModal({
     sfx.tap();
 
     try {
-      setNickname(trimmed);
-      // Persist to server session if guest session exists
+      setNickname(trimmedValue);
       try {
-        await ensureGuestId(trimmed);
+        await ensureGuestId(trimmedValue);
       } catch {
         // Fallback to local persistence
       }
@@ -95,117 +100,129 @@ export function ManagerNameModal({
 
   return (
     <div
+      dir={isArabic ? 'rtl' : 'ltr'}
       role="dialog"
       aria-modal="true"
-      aria-label={isArabic ? 'تعديل اسم المدرب' : 'Edit Manager Name'}
-      className="fixed inset-0 z-[120] pointer-events-auto flex items-center justify-center p-3.5 bg-black/60 backdrop-blur-md animate-fade-in select-none"
-      onClick={onClose}
+      aria-labelledby={titleId}
+      className="fixed inset-0 z-[120] pointer-events-auto flex items-center justify-center p-4 bg-canvas/80 backdrop-blur-xl animate-fade-in select-none"
+      onClick={() => {
+        if (!isSaving) onClose();
+      }}
     >
       <div
-        className="relative w-full max-w-[340px] sm:max-w-[360px] overflow-hidden rounded-3xl border p-4.5 sm:p-5 shadow-2xl backdrop-blur-2xl animate-scale-in"
-        style={{
-          backgroundColor: 'rgba(11, 15, 23, 0.94)',
-          borderColor: `color-mix(in srgb, ${accentColor} 35%, rgba(255, 255, 255, 0.12))`,
-          boxShadow: `0 16px 40px -8px color-mix(in srgb, ${accentColor} 20%, rgba(0, 0, 0, 0.8))`,
-        }}
+        className="relative w-full max-w-[380px] overflow-hidden rounded-3xl border border-game-accent/35 bg-surface/95 p-5 sm:p-6 shadow-[0_24px_60px_-10px_var(--et-shade-85),0_0_32px_-6px_var(--game-glow),inset_0_1px_0_0_var(--et-hi-12)] backdrop-blur-2xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Subtle top ambient accent glow */}
+        <div
+          className="pointer-events-none absolute -top-16 left-1/2 h-32 w-56 -translate-x-1/2 rounded-full bg-game-accent/20 blur-3xl"
+          aria-hidden="true"
+        />
+
         {/* Top Header */}
-        <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-white/8">
-          <div className="flex items-center gap-2 min-w-0">
-            <div
-              className="flex h-7 w-7 items-center justify-center rounded-full shrink-0 shadow-sm"
-              style={{
-                backgroundColor: `color-mix(in srgb, ${accentColor} 18%, transparent)`,
-                color: accentColor,
-              }}
-            >
-              <AppIcon icon={UserCircle} size={18} weight="fill" />
+        <div className="relative flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-game-accent/35 bg-game-accent/15 text-game-accent shadow-[0_0_14px_-2px_var(--game-glow)] font-display text-lg font-black">
+              {trimmedValue ? (
+                <bdi dir="ltr">{avatarInitial}</bdi>
+              ) : (
+                <AppIcon icon={UserCircle} size={22} weight="duotone" />
+              )}
             </div>
             <div className="min-w-0">
-              <h3 className="text-xs sm:text-sm font-black text-white uppercase font-display truncate">
+              <h3
+                id={titleId}
+                className="text-base sm:text-lg font-extrabold text-foreground uppercase font-display tracking-wide leading-tight truncate"
+              >
                 {isArabic ? 'اسم المدرب' : 'Manager Handle'}
               </h3>
+              <p className="text-[11px] text-muted leading-tight truncate">
+                {isArabic ? 'يظهر لمنافسيك في جميع الألعاب' : 'Shown to rivals across all games'}
+              </p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/5 text-muted hover:text-white transition-colors cursor-pointer"
-            aria-label="Close"
+            disabled={isSaving}
+            className="btn-haptic flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/5 text-muted hover:border-game-accent/40 hover:text-foreground transition-colors cursor-pointer disabled:opacity-40"
+            aria-label={isArabic ? 'إغلاق' : 'Close'}
           >
-            <AppIcon icon={X} size={14} weight="bold" />
+            <AppIcon icon={X} size={15} weight="bold" />
           </button>
         </div>
 
         {/* Input Form */}
-        <form onSubmit={handleSave} className="space-y-3.5 pt-3.5">
-          <div className="space-y-1">
-            <label className="text-[10px] font-bold text-muted uppercase font-stats tracking-wider block">
+        <form onSubmit={handleSave} className="relative space-y-4 pt-4">
+          <div className="space-y-1.5">
+            <label
+              htmlFor={inputId}
+              className="block text-[11px] font-bold text-muted uppercase font-stats tracking-wider"
+            >
               {isArabic ? 'الاسم الظاهر في المباريات' : 'Display Handle in Matches'}
             </label>
 
-            <div
-              className="relative flex items-center rounded-2xl border transition-all"
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                borderColor: 'rgba(255, 255, 255, 0.12)',
-              }}
-            >
+            <div className="relative flex items-center rounded-2xl border border-white/12 bg-well/90 transition-all focus-within:border-game-accent/65 focus-within:ring-2 focus-within:ring-game-accent/25">
               <input
+                id={inputId}
                 ref={inputRef}
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                maxLength={18}
+                maxLength={MAX_HANDLE_LENGTH}
                 placeholder={isArabic ? 'اكتب اسمك هنا…' : 'Enter handle…'}
                 dir="auto"
-                className="w-full bg-transparent px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white placeholder-muted/60 focus:outline-none"
+                className="w-full bg-transparent px-3.5 py-3 text-sm font-bold text-foreground placeholder:text-muted/60 focus:outline-none"
               />
 
-              {/* Shuffle button */}
+              {/* Randomize button */}
               <button
                 type="button"
                 onClick={handleRandomize}
                 title={isArabic ? 'اسم عشوائي' : 'Randomize name'}
                 aria-label={isArabic ? 'اسم عشوائي' : 'Randomize name'}
-                className="btn-haptic me-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted hover:text-white transition-colors cursor-pointer"
+                className="btn-haptic me-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted hover:border-game-accent/40 hover:bg-game-accent/10 hover:text-game-accent transition-colors cursor-pointer"
               >
-                <AppIcon icon={Shuffle} size={14} weight="bold" />
+                <AppIcon icon={Shuffle} size={16} weight="bold" />
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-muted px-1 font-stats">
-              <span>{isArabic ? 'الحد الأقصى 18 حرفاً' : 'Max 18 characters'}</span>
-              <span>{inputValue.length}/18</span>
+            <div className="flex items-center justify-between text-[11px] px-1 font-stats">
+              <span className="text-muted">
+                {isArabic ? `الحد الأقصى ${MAX_HANDLE_LENGTH} حرفاً` : `Max ${MAX_HANDLE_LENGTH} characters`}
+              </span>
+              <span className={isAtLimit ? 'text-warning font-bold' : 'text-muted'}>
+                {inputValue.length}/{MAX_HANDLE_LENGTH}
+              </span>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            <button
+          <div className="grid grid-cols-2 gap-2.5 pt-1">
+            <Button
               type="button"
+              variant="secondary"
+              size="md"
+              fullWidth
               onClick={onClose}
               disabled={isSaving}
-              className="btn-haptic flex h-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-muted hover:text-white transition-all cursor-pointer"
             >
               {isArabic ? 'إلغاء' : 'Cancel'}
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="submit"
-              disabled={isSaving || !inputValue.trim()}
-              className="btn-haptic flex h-9 items-center justify-center gap-1.5 rounded-xl text-xs font-black transition-all cursor-pointer shadow-md disabled:opacity-40"
-              style={{
-                backgroundColor: accentColor,
-                color: '#07090f',
-                boxShadow: `0 2px 14px color-mix(in srgb, ${accentColor} 40%, transparent)`,
-              }}
+              variant="primary"
+              size="md"
+              fullWidth
+              loading={isSaving}
+              disabled={!trimmedValue}
+              leftIcon={!isSaving ? <AppIcon icon={Check} size={16} weight="bold" className="text-game-on-accent" /> : undefined}
+              className="font-black text-game-on-accent"
             >
-              <AppIcon icon={Check} size={14} weight="bold" />
-              <span>{isSaving ? (isArabic ? 'جاري الحفظ…' : 'Saving…') : (isArabic ? 'حفظ' : 'Save')}</span>
-            </button>
+              {isSaving ? (isArabic ? 'جاري الحفظ…' : 'Saving…') : isArabic ? 'حفظ' : 'Save'}
+            </Button>
           </div>
         </form>
       </div>

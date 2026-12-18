@@ -221,7 +221,7 @@ export function PlayerCard({
           }
         }}
         className={cn(
-          'relative flex flex-col items-center text-start select-none outline-none focus-visible:ring-2 focus-visible:ring-gold/70',
+          'relative flex flex-col items-center text-start select-none outline-none focus-visible:ring-2 focus-visible:ring-brand/70',
           props.onClick ? 'cursor-pointer' : '',
           scaleMap.card,
           className,

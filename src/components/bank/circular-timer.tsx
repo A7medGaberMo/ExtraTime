@@ -64,21 +64,21 @@ export function CircularTimer({
   const totalSecs = Math.max(1, Math.round(totalDurationMs / 1000));
   const progressRatio = Math.min(1, Math.max(0, remainingSeconds / totalSecs));
 
-  // Dynamic urgency color calculation matching Hub Theme: Game Accent -> Warning Amber -> Urgent Crimson
+  // Dynamic urgency color calculation: Game Accent -> Crisp White Pulse -> Urgent Crimson
   const isUrgent = remainingSeconds <= 10;
   const isWarning = remainingSeconds <= 25 && !isUrgent;
 
   const strokeColor = isUrgent
     ? 'var(--et-danger, #ef4444)'
     : isWarning
-      ? 'var(--et-warning, #f59e0b)'
-      : 'var(--game-accent, #fb7185)';
+      ? 'var(--et-text, #f5f5f7)'
+      : 'var(--game-accent, #ff8a65)';
 
   const glowColor = isUrgent
     ? 'var(--et-danger-glow, rgba(239, 68, 68, 0.4))'
     : isWarning
-      ? 'rgba(245, 158, 11, 0.35)'
-      : 'var(--game-glow, rgba(251, 113, 133, 0.35))';
+      ? 'var(--et-hi-25, rgba(255, 255, 255, 0.25))'
+      : 'var(--game-glow, rgba(255, 138, 101, 0.35))';
 
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -122,7 +122,7 @@ export function CircularTimer({
           isUrgent
             ? 'animate-pulse scale-105 text-danger'
             : isWarning
-              ? 'text-warning'
+              ? 'animate-pulse text-foreground'
               : 'text-game-accent'
         }`}
       >

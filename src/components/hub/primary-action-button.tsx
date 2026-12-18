@@ -3,8 +3,7 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 import { AppIcon } from '@/components/ui/app-icon';
-import { ArrowRight, ArrowLeft, CircleNotch } from '@phosphor-icons/react';
-import { useI18n } from '@/lib/i18n';
+import { ArrowRight, CircleNotch } from '@phosphor-icons/react';
 
 export interface PrimaryActionButtonProps {
   id?: string;
@@ -29,9 +28,6 @@ export function PrimaryActionButton({
   className,
   containerClassName,
 }: PrimaryActionButtonProps) {
-  const { lang } = useI18n();
-  const isRtl = lang === 'ar';
-
   return (
     <div className={cn('h-full w-full', containerClassName)}>
       <button
@@ -41,7 +37,10 @@ export function PrimaryActionButton({
         disabled={disabled || loading}
         aria-busy={loading}
         className={cn(
-          'hub-cta-btn group relative flex h-full w-full items-center justify-between overflow-hidden rounded-2xl border px-4 sm:px-6 text-start focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait',
+          'hub-cta-btn group relative flex h-full w-full items-center justify-between overflow-hidden rounded-2xl border px-4 sm:px-6 text-start focus-visible:outline-2 focus-visible:outline-offset-2 transition-opacity',
+          loading
+            ? 'disabled:cursor-wait disabled:opacity-85'
+            : 'disabled:cursor-not-allowed disabled:opacity-45 disabled:saturate-50',
           className,
         )}
         style={{
@@ -58,14 +57,14 @@ export function PrimaryActionButton({
         {/* Indeterminate progress bar while matchmaking */}
         {loading && <span className="hub-cta-progress" aria-hidden="true" />}
 
-        <div className="relative z-10 flex w-full items-center justify-between text-[#07090F]">
+        <div className="relative z-10 flex w-full items-center justify-between text-game-on-accent">
           {loading ? (
             <div className="flex w-full items-center justify-center gap-2" role="status">
               <AppIcon
                 icon={CircleNotch}
                 size={20}
                 weight="bold"
-                className="animate-spin text-[#07090F]"
+                className="animate-spin text-game-on-accent"
               />
               <span className="hub-cta-text leading-tight">
                 {loadingTitle || title}
@@ -77,13 +76,13 @@ export function PrimaryActionButton({
                 <span className="hub-cta-text leading-tight">
                   {title}
                 </span>
-                <span className="hub-cta-sub leading-tight font-semibold text-[#07090F]/70">
+                <span className="hub-cta-sub leading-tight font-semibold text-game-on-accent/75">
                   {subtitle}
                 </span>
               </span>
-              <span className="hub-cta-arrow flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#07090F]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+              <span className="hub-cta-arrow flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#05070B]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
                 <AppIcon
-                  icon={isRtl ? ArrowLeft : ArrowRight}
+                  icon={ArrowRight}
                   size={18}
                   weight="bold"
                   style={{ color: 'var(--hub-accent-light)' }}

@@ -201,6 +201,7 @@ export function ScoreHub({
                   hostName={hostName}
                   guestName={guestName}
                   viewerIsHost={viewerIsHost}
+                  simulation={simulation}
                 />
               </div>
             )}

@@ -211,24 +211,24 @@
 [data-game='rank'] {
   --game-accent: #22d3ee;
   --game-accent-light: #67e8f9;
-  --game-accent-deep: #0e7490;
+  --game-accent-deep: #0891b2;
   --game-grad-from: #0891b2;
   --game-grad-to: #164e63;
   --game-glow: rgba(34, 211, 238, 0.25);
   --game-tint: rgba(34, 211, 238, 0.12);
-  --game-on-accent: #083344;
+  --game-on-accent: #05070b;
 }
 
 
 [data-game='bank'] {
-  --game-accent: #fb7185;
-  --game-accent-light: #fecdd3;
-  --game-accent-deep: #be123c;
-  --game-grad-from: #e11d48;
-  --game-grad-to: #881337;
-  --game-glow: rgba(251, 113, 133, 0.25);
-  --game-tint: rgba(251, 113, 133, 0.12);
-  --game-on-accent: #4c0519;
+  --game-accent: #ff8a65; /* coral */
+  --game-accent-light: #ffc2ad;
+  --game-accent-deep: #f4511e;
+  --game-grad-from: #f4511e;
+  --game-grad-to: #9a3412;
+  --game-glow: rgba(255, 138, 101, 0.28);
+  --game-tint: rgba(255, 138, 101, 0.12);
+  --game-on-accent: #05070b;
 }
 
 /* ── LAYER 3 · SEMANTIC TOKENS (built from Layers 1 & 2) ─────────────────

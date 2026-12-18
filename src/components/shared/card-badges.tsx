@@ -298,7 +298,11 @@ export function CountryFlagBadge({ nationName, flagUrl, className, imgClassName 
 
   const cleanNation = (nationName || '').trim().toLowerCase();
   const iso = countryIso[cleanNation];
-  const logoSrc = flagUrl || (iso ? `https://flagcdn.com/w160/${iso}.png` : null);
+  const isValidExternalFlag =
+    Boolean(flagUrl) &&
+    !flagUrl!.includes('logos/nations/') &&
+    (flagUrl!.startsWith('http://') || flagUrl!.startsWith('https://') || flagUrl!.startsWith('data:'));
+  const logoSrc = isValidExternalFlag ? flagUrl! : iso ? `https://flagcdn.com/w160/${iso}.png` : null;
 
   return (
     <div
@@ -311,6 +315,7 @@ export function CountryFlagBadge({ nationName, flagUrl, className, imgClassName 
       {logoSrc && !error ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
+          key={logoSrc}
           src={logoSrc}
           alt={nationName}
           referrerPolicy="no-referrer"

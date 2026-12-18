@@ -7,7 +7,16 @@ import { StreakLadder } from './streak-ladder';
 import { QuestionCard } from './question-card';
 import { Button } from '@/components/ui/button';
 import { UserIdentity } from '@/components/ui/user-identity';
-import { Broadcast, Warning, Trophy } from '@phosphor-icons/react';
+import {
+  Broadcast,
+  Warning,
+  Trophy,
+  CheckCircle,
+  XCircle,
+  Vault,
+  SkipForward,
+  ChatCircleDots,
+} from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
 import { sfx } from '@/lib/sfx';
 
@@ -168,12 +177,12 @@ export function SpectatorArena({
         }`}
       >
         <span className="flex items-center gap-2 truncate">
-          <span>
-            {lastAction?.type === 'correct' && '✅'}
-            {lastAction?.type === 'wrong' && '💥'}
-            {lastAction?.type === 'bank' && '🏦'}
-            {lastAction?.type === 'pass' && '⏭️'}
-            {!lastAction && '💬'}
+          <span className="shrink-0 flex items-center">
+            {lastAction?.type === 'correct' && <AppIcon icon={CheckCircle} size={15} weight="fill" className="text-success" />}
+            {lastAction?.type === 'wrong' && <AppIcon icon={XCircle} size={15} weight="fill" className="text-danger" />}
+            {lastAction?.type === 'bank' && <AppIcon icon={Vault} size={15} weight="fill" className="text-game-accent" />}
+            {lastAction?.type === 'pass' && <AppIcon icon={SkipForward} size={15} weight="fill" className="text-muted" />}
+            {!lastAction && <AppIcon icon={ChatCircleDots} size={15} weight="duotone" className="text-muted" />}
           </span>
           <span className={`truncate ${isArabic ? 'font-cairo' : 'font-ui'}`}>
             {lastAction?.type === 'correct'
@@ -206,9 +215,9 @@ export function SpectatorArena({
 
       {/* Disconnection Warning Banner */}
       {isDisconnected && (
-        <div className="w-full bg-game-accent/15 border border-game-accent/30 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-game-accent text-xs font-medium animate-pulse shrink-0">
+        <div className="w-full bg-warning/15 border border-warning/35 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-warning text-xs font-medium animate-pulse shrink-0">
           <div className="flex items-center gap-2">
-            <AppIcon icon={Warning} size={16} weight="bold" className="shrink-0 text-game-accent" />
+            <AppIcon icon={Warning} size={16} weight="bold" className="shrink-0 text-warning" />
             <span className={isArabic ? 'font-cairo' : 'font-ui'}>
               {isArabic
                 ? `اتصال المنافس غير مستقر (انقطاع منذ ${secondsDisconnected}ث)`
@@ -243,8 +252,9 @@ export function SpectatorArena({
 
       {/* Live Question Card OR Opponent Completed Sprint Card */}
       {isSprintComplete ? (
-        <div className="w-full max-w-md mx-auto h-[295px] min-h-[295px] max-h-[295px] sm:h-[305px] sm:min-h-[305px] sm:max-h-[305px] apple-glass-elevated rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-game-accent/30 bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95 shadow-[0_16px_36px_var(--et-shade-60),0_0_40px_var(--game-glow)] flex flex-col items-center justify-between text-center relative overflow-hidden select-none shrink-0 animate-fade-in">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-game-accent/20 border border-game-accent/40 flex items-center justify-center text-game-accent shadow-[0_0_20px_var(--game-glow)] animate-pulse shrink-0 mt-0.5">
+        <div className="w-full max-w-md mx-auto h-[295px] min-h-[295px] max-h-[295px] sm:h-[305px] sm:min-h-[305px] sm:max-h-[305px] apple-glass-elevated rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-white/12 bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95 shadow-[var(--et-shadow-elev-2)] flex flex-col items-center justify-between text-center relative overflow-hidden select-none shrink-0 animate-fade-in">
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/50 to-transparent" />
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-game-accent/12 border border-game-accent/30 flex items-center justify-center text-game-accent animate-pulse shrink-0 mt-0.5">
             <AppIcon icon={Trophy} size={24} weight="fill" />
           </div>
 
@@ -284,11 +294,28 @@ export function SpectatorArena({
           correctOptionId={revealedCorrect}
         />
       ) : (
-        <div className="w-full max-w-md mx-auto h-[295px] min-h-[295px] max-h-[295px] sm:h-[305px] sm:min-h-[305px] sm:max-h-[305px] apple-glass-elevated rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-white/10 bg-surface/60 shadow-[0_16px_36px_var(--et-shade-60)] backdrop-blur-3xl flex flex-col items-center justify-center gap-3 shrink-0 animate-pulse text-center text-muted text-xs sm:text-sm">
-          <AppIcon icon={Broadcast} size={28} className="text-game-accent animate-pulse" />
-          <span className={isArabic ? 'font-cairo' : 'font-ui'}>
-            {isArabic ? 'المنافس يجهز للبدء...' : 'Opponent is preparing for challenge...'}
-          </span>
+        <div className="w-full max-w-md mx-auto h-[295px] min-h-[295px] max-h-[295px] sm:h-[305px] sm:min-h-[305px] sm:max-h-[305px] apple-glass-elevated rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-white/12 bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95 shadow-[var(--et-shadow-elev-2)] backdrop-blur-3xl flex flex-col justify-between relative overflow-hidden shrink-0 text-center">
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/45 to-transparent" />
+          <div className="flex items-center justify-between">
+            <div className="h-6 w-24 rounded-full bg-game-accent/12 border border-game-accent/20 animate-pulse" />
+            <div className="h-6 w-20 rounded-full bg-white/[0.05] border border-white/10 animate-pulse" />
+          </div>
+          <div className="flex flex-col items-center justify-center gap-2.5">
+            <div className="w-10 h-10 rounded-xl bg-game-accent/12 border border-game-accent/25 flex items-center justify-center text-game-accent">
+              <AppIcon icon={Broadcast} size={20} weight="duotone" className="animate-pulse" />
+            </div>
+            <span className={`text-xs font-semibold text-muted ${isArabic ? 'font-cairo' : 'font-ui'}`}>
+              {isArabic ? 'المنافس يجهز للبدء...' : 'Opponent is preparing for challenge...'}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-[58px] sm:h-[60px] rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/[0.07] animate-pulse"
+              />
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -8,7 +8,7 @@ import { Id } from '../../../convex/_generated/dataModel';
 import { useToast } from '@/components/shared/toast';
 import { useI18n } from '@/lib/i18n';
 import { randomEgyptianManagerName as randomName } from '@/lib/random-names';
-import { Users, Vault, ArrowsDownUp, Timer, Target } from '@phosphor-icons/react';
+import { Users, Key, ArrowsDownUp, Timer, Target } from '@phosphor-icons/react';
 import {
   GameHubShell,
   HubEyebrow,
@@ -199,7 +199,7 @@ export default function RankHubPage() {
         <SecondaryActionButton
           id="rank-join-code-btn"
           label={t('rankHub.joinWithCode')}
-          icon={Vault}
+          icon={Key}
           onClick={() => handleOpenSheet('join')}
           disabled={loading}
         />

@@ -133,47 +133,55 @@ export function cleanToastMessage(raw: unknown): string {
 
 export const variantStyles: Record<ToastVariant, string> = {
   success:
-    'border-emerald-500/40 bg-emerald-500/15 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.3)]',
+    'bg-surface/92 border-success/35 text-success shadow-[var(--et-shadow-elev-2),0_0_16px_var(--et-success-glow)]',
   error:
-    'border-rose-500/40 bg-rose-500/15 text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.3)]',
+    'bg-surface/92 border-danger/40 text-danger shadow-[var(--et-shadow-elev-2),0_0_16px_var(--et-danger-glow)]',
   warning:
-    'border-amber-500/40 bg-amber-500/15 text-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.3)]',
+    'bg-surface/92 border-warning/35 text-warning shadow-[var(--et-shadow-elev-2),0_0_16px_var(--et-warning-glow)]',
   info:
-    'border-cyan-500/40 bg-cyan-500/15 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.3)]',
+    'bg-surface/92 border-white/18 text-foreground shadow-[var(--et-shadow-elev-2)]',
 };
 
 export const variantIcons: Record<ToastVariant, ReactNode> = {
   success: (
-    <AppIcon
-      icon={CheckCircle}
-      size={16}
-      weight="fill"
-      className="text-emerald-400 shrink-0"
-    />
+    <span className="w-6 h-6 rounded-lg bg-success/15 border border-success/30 flex items-center justify-center shrink-0">
+      <AppIcon
+        icon={CheckCircle}
+        size={14}
+        weight="fill"
+        className="text-success"
+      />
+    </span>
   ),
   error: (
-    <AppIcon
-      icon={WarningCircle}
-      size={16}
-      weight="fill"
-      className="text-rose-400 shrink-0"
-    />
+    <span className="w-6 h-6 rounded-lg bg-danger/15 border border-danger/30 flex items-center justify-center shrink-0">
+      <AppIcon
+        icon={WarningCircle}
+        size={14}
+        weight="fill"
+        className="text-danger"
+      />
+    </span>
   ),
   warning: (
-    <AppIcon
-      icon={Warning}
-      size={16}
-      weight="fill"
-      className="text-amber-400 shrink-0"
-    />
+    <span className="w-6 h-6 rounded-lg bg-warning/15 border border-warning/30 flex items-center justify-center shrink-0">
+      <AppIcon
+        icon={Warning}
+        size={14}
+        weight="fill"
+        className="text-warning"
+      />
+    </span>
   ),
   info: (
-    <AppIcon
-      icon={Info}
-      size={16}
-      weight="fill"
-      className="text-cyan-400 shrink-0"
-    />
+    <span className="w-6 h-6 rounded-lg bg-game-accent/15 border border-game-accent/30 flex items-center justify-center shrink-0">
+      <AppIcon
+        icon={Info}
+        size={14}
+        weight="fill"
+        className="text-game-accent"
+      />
+    </span>
   ),
 };
 
@@ -283,31 +291,29 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     >
       {children}
 
-      {/* ── Standalone Top-Center Toast Pill (Centered at Header position) ──
-          Always centered at header level. Displays if header is not rendering the toast or in gameplay. */}
+      {/* ── Standalone Top-Center Toast Pill (Below gameplay HUD header so it never covers scores/timer) ── */}
       {toasts.length > 0 && !isHeaderActive && (
         <div
-          dir="ltr"
-          className="fixed top-[max(0.6rem,calc(env(safe-area-inset-top,0px)+0.4rem))] inset-x-0 z-[100] flex flex-col items-center pointer-events-none select-none px-3 gap-1.5"
+          className="fixed top-[calc(env(safe-area-inset-top,0px)+4.25rem)] inset-x-0 z-[100] flex flex-col items-center pointer-events-none select-none px-3 gap-1.5"
         >
           {toasts.map((t) => (
             <div
               key={t.id}
-              role="status"
-              aria-live="polite"
+              role={t.variant === 'error' ? 'alert' : 'status'}
+              aria-live={t.variant === 'error' ? 'assertive' : 'polite'}
               className={cn(
-                'pointer-events-auto animate-slide-down flex max-w-sm sm:max-w-md items-center gap-2 rounded-full border px-3.5 py-1.5 shadow-2xl backdrop-blur-2xl transition-all',
+                'pointer-events-auto animate-slide-down flex max-w-sm sm:max-w-md items-center gap-2.5 rounded-2xl border px-3 py-2 backdrop-blur-2xl transition-all',
                 variantStyles[t.variant],
               )}
             >
               {variantIcons[t.variant]}
-              <p className="flex-1 truncate text-xs font-bold text-white tracking-tight">
+              <p className="flex-1 line-clamp-2 text-xs leading-snug font-bold text-foreground">
                 {t.message}
               </p>
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                className="text-white/60 hover:text-white shrink-0 p-0.5 rounded-full transition-colors cursor-pointer"
+                className="text-foreground/60 hover:text-foreground shrink-0 p-1 rounded-full transition-colors cursor-pointer"
                 aria-label="Dismiss toast"
               >
                 <AppIcon icon={X} size={13} weight="bold" />

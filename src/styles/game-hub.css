@@ -99,8 +99,8 @@
 .hub-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: var(--hub-title-font-size);
-  line-height: 1;
+  font-size: clamp(2rem, 10.5vw, var(--hub-title-font-size));
+  line-height: 1.05;
   letter-spacing: -0.035em;
   background: linear-gradient(180deg, #ffffff 15%, #e9e9ef 100%);
   -webkit-background-clip: text;
@@ -109,11 +109,11 @@
 }
 
 html[dir='rtl'] .hub-title {
-  font-family: var(--font-cairo), var(--font-display), sans-serif !important;
+  font-family: var(--font-alexandria), var(--font-display-arabic), sans-serif !important;
   letter-spacing: normal !important;
-  font-size: calc(var(--hub-title-font-size) * 0.88);
+  font-size: clamp(1.85rem, 9.5vw, calc(var(--hub-title-font-size) * 0.84));
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.18;
   background: linear-gradient(180deg, #ffffff 12%, #e5e7eb 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -152,12 +152,12 @@ html[dir='rtl'] .hub-title {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--hub-accent);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 20px;
 }
 
 html[dir='rtl'] .hub-eyebrow {
-  font-family: var(--font-cairo), sans-serif !important;
+  font-family: var(--font-ibm-arabic), sans-serif !important;
   letter-spacing: normal !important;
   text-transform: none;
   font-size: 14px !important;
@@ -350,7 +350,7 @@ html[dir='rtl'] .hub-body {
   box-sizing: border-box;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
-  font-family: var(--font-plus-jakarta), var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), sans-serif;
   font-size: 12px;
   backdrop-filter: blur(12px) saturate(140%);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
@@ -433,7 +433,7 @@ html[dir='rtl'] .hub-cta-btn {
 }
 
 .hub-cta-text {
-  font-family: var(--font-plus-jakarta), var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), sans-serif;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -449,7 +449,7 @@ html[dir='rtl'] .hub-cta-text {
 }
 
 .hub-cta-sub {
-  font-family: var(--font-plus-jakarta), var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), sans-serif;
   letter-spacing: 0.01em;
   font-size: 11.5px;
   font-weight: 500;
@@ -613,7 +613,7 @@ html[dir='rtl'] .hub-solo-label {
 
 .hub-card-title {
   color: var(--hub-text-primary);
-  font-family: var(--font-plus-jakarta), var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -659,7 +659,7 @@ html[dir='rtl'] .hub-card-title {
 }
 
 .hub-feature-title {
-  font-family: var(--font-plus-jakarta), var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), sans-serif;
   font-weight: 600;
   font-size: 12px;
   letter-spacing: -0.005em;
@@ -667,7 +667,7 @@ html[dir='rtl'] .hub-card-title {
 }
 
 .hub-feature-subline {
-  font-family: var(--font-plus-jakarta), var(--font-sans), sans-serif;
+  font-family: var(--font-jakarta), var(--font-sans), sans-serif;
   color: var(--hub-text-muted);
   font-size: 11px;
   font-weight: 300;

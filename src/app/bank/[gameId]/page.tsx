@@ -18,6 +18,7 @@ import { SuddenDeathModal } from '@/components/bank/sudden-death-modal';
 import { ResultsModal } from '@/components/bank/results-modal';
 import { GameShell } from '@/components/game-ui';
 import { Button } from '@/components/ui/button';
+import { ConfirmModal } from '@/components/ui/confirm-modal';
 import { AppIcon } from '@/components/ui/app-icon';
 import {
   ArrowLeft,
@@ -93,6 +94,7 @@ export default function BankArenaPage() {
   // Local UI state
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [isAnswering, setIsAnswering] = useState(false);
+  const [confirmForfeitOpen, setConfirmForfeitOpen] = useState(false);
   const [isBanking, setIsBanking] = useState(false);
   const [isPassing, setIsPassing] = useState(false);
   const [isSubmittingSD, setIsSubmittingSD] = useState(false);
@@ -129,7 +131,11 @@ export default function BankArenaPage() {
       setCopiedCode(true);
       sfx.tap();
       setTimeout(() => setCopiedCode(false), 2000);
-      toast({ title: 'Code Copied', message: game.code, type: 'success' });
+      toast({
+        title: isArabic ? 'تم نسخ الكود' : 'Code Copied',
+        message: game.code,
+        type: 'success',
+      });
     } catch {
       // ignore
     }
@@ -152,7 +158,11 @@ export default function BankArenaPage() {
       if (res.expired) {
         sfx.wipeout();
         sfx.haptic('warning');
-        toast({ title: "Time's Up", message: 'Run expired!', type: 'warning' });
+        toast({
+          title: isArabic ? 'انتهى الوقت' : "Time's Up",
+          message: isArabic ? 'انتهت الجولة!' : 'Run expired!',
+          type: 'warning',
+        });
       } else if (res.correct) {
         sfx.goal();
         sfx.haptic('success');
@@ -167,7 +177,7 @@ export default function BankArenaPage() {
       await new Promise((resolve) => setTimeout(resolve, ANSWER_FEEDBACK_DELAY_MS));
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to submit answer';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setSelectedOptionId(null);
       setIsAnswering(false);
@@ -195,7 +205,7 @@ export default function BankArenaPage() {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to bank';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setIsBanking(false);
     }
@@ -215,7 +225,7 @@ export default function BankArenaPage() {
       sfx.haptic('warning');
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to pass';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setIsPassing(false);
     }
@@ -261,7 +271,7 @@ export default function BankArenaPage() {
       });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Claim failed';
-      toast({ title: 'Notice', message: msg, type: 'info' });
+      toast({ title: isArabic ? 'تنبيه' : 'Notice', message: msg, type: 'info' });
     }
   };
 
@@ -273,16 +283,10 @@ export default function BankArenaPage() {
     }
   }, [game?.status, router, toast, isArabic]);
 
-  // Forfeit / Cancel Match
-  const handleForfeit = async () => {
+  // Execute forfeit / cancel match
+  const executeForfeit = async () => {
     if (!game || !guestId) return;
-    const isWaiting = game.status === 'waiting';
-    if (!isWaiting) {
-      const confirmMsg = isArabic
-        ? 'هل أنت متأكد من الانسحاب من الماتش؟'
-        : 'Are you sure you want to forfeit this match?';
-      if (!window.confirm(confirmMsg)) return;
-    }
+    setConfirmForfeitOpen(false);
 
     // Direct cancel: immediate route to Bank Hub
     router.replace('/bank');
@@ -295,6 +299,17 @@ export default function BankArenaPage() {
         sessionToken: sessionToken ?? undefined,
       });
     } catch {}
+  };
+
+  // Forfeit / Cancel Match
+  const handleForfeit = async () => {
+    if (!game || !guestId) return;
+    const isWaiting = game.status === 'waiting';
+    if (!isWaiting) {
+      setConfirmForfeitOpen(true);
+      return;
+    }
+    await executeForfeit();
   };
 
   // Sudden Death answer handler
@@ -318,7 +333,7 @@ export default function BankArenaPage() {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Shootout error';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setIsSubmittingSD(false);
       setSelectedOptionId(null);
@@ -363,7 +378,7 @@ export default function BankArenaPage() {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Rematch failed';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setIsRematching(false);
     }
@@ -383,7 +398,7 @@ export default function BankArenaPage() {
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to accept rematch';
-      toast({ title: 'Error', message: msg, type: 'error' });
+      toast({ title: isArabic ? 'خطأ' : 'Error', message: msg, type: 'error' });
     } finally {
       setIsRematching(false);
     }
@@ -410,19 +425,56 @@ export default function BankArenaPage() {
   // Loading Screen
   if (!guestId || isUpgrading || game === undefined) {
     return (
-      <div className="min-h-screen bg-canvas relative flex flex-col items-center justify-center p-4 selection:bg-game-accent/20 overflow-hidden animate-fade-in">
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-game-accent/15 blur-[100px]" />
-        <div className="apple-glass-elevated relative z-10 rounded-3xl p-8 flex flex-col items-center justify-center gap-4 text-center max-w-sm border border-white/12 shadow-[0_24px_50px_var(--et-shade-70),0_0_30px_var(--game-glow)] backdrop-blur-3xl">
-          <div className="w-14 h-14 rounded-2xl bg-game-accent/15 border border-game-accent/30 flex items-center justify-center text-game-accent shadow-[0_0_20px_var(--game-glow)]">
-            <AppIcon icon={Vault} size={28} weight="duotone" className="animate-pulse" />
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            <span className={`text-base font-bold text-white ${isArabic ? 'font-cairo' : 'font-display'}`}>
-              {isArabic ? 'جاري تجهيز صالة بنك...' : 'Entering Bank Arena...'}
-            </span>
-            <div className="flex items-center gap-1.5 text-xs text-muted">
-              <AppIcon icon={CircleNotch} size={14} className="text-game-accent animate-spin" />
-              <span>{isArabic ? 'الاتصال بالقاعة...' : 'Connecting to vault...'}</span>
+      <div
+        className="min-h-screen relative flex flex-col items-center justify-center p-4 selection:bg-game-accent/20 overflow-hidden animate-fade-in"
+        style={{ background: 'var(--page-bg)' }}
+      >
+        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-game-accent/10 blur-[120px]" />
+
+        <div className="relative z-10 w-full max-w-md flex flex-col items-center gap-4">
+          {/* Vault Prep Card */}
+          <div className="w-full apple-glass-elevated rounded-3xl p-6 sm:p-7 flex flex-col items-center justify-center gap-4 text-center border border-white/12 shadow-[var(--et-shadow-elev-3)] backdrop-blur-3xl relative overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/50 to-transparent" />
+
+            <div className="relative flex items-center justify-center">
+              <span className="absolute h-16 w-16 rounded-2xl border border-game-accent/25 animate-ping opacity-30" />
+              <div className="relative w-14 h-14 rounded-2xl bg-game-accent/12 border border-game-accent/30 flex items-center justify-center text-game-accent shadow-[0_0_20px_var(--game-glow)]">
+                <AppIcon icon={Vault} size={28} weight="duotone" className="animate-pulse" />
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="text-[10px] font-stats font-black uppercase tracking-[0.2em] text-game-accent">
+                {isArabic ? 'بنك • صالة التحدي' : 'BANK ARENA'}
+              </span>
+              <h2 className={`text-lg sm:text-xl font-black text-white tracking-tight ${isArabic ? 'font-cairo' : 'font-display'}`}>
+                {isArabic ? 'جاري تجهيز صالة بنك...' : 'Opening the Vault...'}
+              </h2>
+              <div className="flex items-center gap-2 text-xs text-muted mt-0.5">
+                <AppIcon icon={CircleNotch} size={14} className="text-game-accent animate-spin" />
+                <span className={isArabic ? 'font-cairo' : 'font-ui'}>
+                  {isArabic ? 'الاتصال بالقاعة وتجهيز الأسئلة...' : 'Connecting & loading questions...'}
+                </span>
+              </div>
+            </div>
+
+            {/* Subtle Arena Skeleton Preview */}
+            <div className="w-full pt-3 border-t border-white/[0.07] space-y-2.5 opacity-60">
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className={`h-2 flex-1 rounded-full ${
+                      i < 3 ? 'bg-game-accent/35' : 'bg-white/[0.08]'
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="h-10 w-full rounded-xl bg-white/[0.04] border border-white/[0.06] animate-pulse" />
+              <div className="grid grid-cols-2 gap-2">
+                <div className="h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] animate-pulse" />
+                <div className="h-9 rounded-xl bg-white/[0.04] border border-white/[0.06] animate-pulse" />
+              </div>
             </div>
           </div>
         </div>
@@ -433,10 +485,14 @@ export default function BankArenaPage() {
   // Not Found Screen
   if (!game) {
     return (
-      <div className="min-h-screen bg-canvas relative flex flex-col items-center justify-center p-4 text-center animate-fade-in overflow-hidden">
-        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-game-accent/15 blur-[100px]" />
-        <div className="apple-glass-elevated relative z-10 rounded-3xl p-8 flex flex-col items-center justify-center gap-4 text-center max-w-sm border border-white/12 shadow-[0_24px_50px_var(--et-shade-70)] backdrop-blur-3xl">
-          <div className="w-14 h-14 rounded-2xl bg-danger/15 border border-danger/30 flex items-center justify-center text-danger shadow-sm">
+      <div
+        className="min-h-screen relative flex flex-col items-center justify-center p-4 text-center animate-fade-in overflow-hidden"
+        style={{ background: 'var(--page-bg)' }}
+      >
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-game-accent/10 blur-[110px]" />
+        <div className="apple-glass-elevated relative z-10 rounded-3xl p-8 flex flex-col items-center justify-center gap-4 text-center max-w-sm border border-white/12 shadow-[var(--et-shadow-elev-3)] backdrop-blur-3xl overflow-hidden">
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-danger/50 to-transparent" />
+          <div className="w-14 h-14 rounded-2xl bg-danger/12 border border-danger/25 flex items-center justify-center text-danger shadow-sm">
             <AppIcon icon={Vault} size={28} weight="duotone" />
           </div>
           <h2 className={`text-xl font-bold text-white ${isArabic ? 'font-cairo' : 'font-display'}`}>
@@ -445,7 +501,7 @@ export default function BankArenaPage() {
           <Button
             variant="gold"
             onClick={() => router.push('/bank')}
-            className="w-full bg-gradient-to-r from-game-accent-light via-game-accent to-game-accent-deep rtl:bg-gradient-to-l text-game-on-accent font-black shadow-lg shadow-game-accent/30 rounded-2xl cursor-pointer"
+            className="w-full bg-gradient-to-r from-game-accent-light via-game-accent to-game-accent-deep rtl:bg-gradient-to-l text-game-on-accent font-black shadow-lg shadow-game-accent/25 rounded-2xl cursor-pointer"
           >
             <span className={isArabic ? 'font-cairo font-bold' : 'font-display font-bold'}>
               {isArabic ? 'الرجوع إلى مركز بنك' : 'Back to Bank Hub'}
@@ -472,12 +528,16 @@ export default function BankArenaPage() {
   // --- LOBBY WAITING SCREEN (Duel Mode) ---
   if (game.status === 'waiting') {
     return (
-      <article className="min-h-screen bg-canvas relative flex flex-col items-center justify-center px-4 py-8 text-center select-none overflow-hidden animate-fade-in">
-        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-80 rounded-full bg-game-accent/15 blur-[110px]" />
+      <article
+        className="min-h-screen relative flex flex-col items-center justify-center px-4 py-8 text-center select-none overflow-hidden animate-fade-in"
+        style={{ background: 'var(--page-bg)' }}
+      >
+        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-80 rounded-full bg-game-accent/10 blur-[120px]" />
 
-        <div className="apple-glass-elevated relative w-full max-w-md rounded-3xl p-6 sm:p-8 border border-white/18 shadow-[0_24px_50px_var(--et-shade-70),0_0_35px_var(--game-glow)] backdrop-blur-3xl space-y-6">
+        <div className="apple-glass-elevated relative w-full max-w-md rounded-3xl p-6 sm:p-8 border border-white/14 shadow-[var(--et-shadow-elev-3)] backdrop-blur-3xl space-y-6 overflow-hidden">
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/50 to-transparent" />
           <div className="relative space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-game-accent/50 bg-game-accent/15 px-3 py-1 shadow-sm">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-game-accent/35 bg-game-accent/10 px-3 py-1 shadow-sm">
               <AppIcon icon={Users} size={14} weight="fill" className="text-game-accent" />
               <span className={`text-xs font-black uppercase tracking-wider text-game-accent ${isArabic ? 'font-cairo' : 'font-barlow-condensed'}`}>
                 {isArabic ? 'في انتظار المنافس' : 'Waiting for Opponent'}
@@ -548,7 +608,7 @@ export default function BankArenaPage() {
       bodyClassName="flex flex-col"
       header={
         /* 🧭 Top Unified Navigation & HUD Header — Fixed 56px/64px single-line rhythm */
-      <header className="sticky top-0 z-40 bg-canvas/95 backdrop-blur-xl border-b border-game-accent/20 px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 select-none shrink-0">
+      <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-white/10 px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 select-none shrink-0">
         {/* Left: Back & Question / Round info */}
         <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
           <button
@@ -561,7 +621,7 @@ export default function BankArenaPage() {
           </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <div className="hidden md:flex w-8 h-8 rounded-xl bg-game-accent/15 border border-game-accent/30 items-center justify-center text-game-accent shrink-0 shadow-[0_0_12px_var(--game-glow)]">
+            <div className="hidden md:flex w-8 h-8 rounded-xl bg-game-accent/10 border border-game-accent/25 items-center justify-center text-game-accent shrink-0">
               <AppIcon icon={Vault} size={18} weight="duotone" />
             </div>
             <div className="flex flex-col leading-tight min-w-0">
@@ -589,7 +649,7 @@ export default function BankArenaPage() {
         {/* Center: Live Banked Score & Pot Counters */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Safe Banked Score */}
-          <div className="apple-glass-card flex items-center gap-1 sm:gap-1.5 border border-game-accent/30 bg-game-accent/10 px-2 sm:px-3 py-1 rounded-xl shadow-inner shrink-0">
+          <div className="apple-glass-card flex items-center gap-1 sm:gap-1.5 border border-game-accent/25 bg-game-accent/[0.07] px-2 sm:px-3 py-1 rounded-xl shadow-inner shrink-0">
             <span className="text-[9px] sm:text-[10px] font-bold text-game-accent uppercase hidden xs:inline font-stats">
               {isArabic ? 'المضمون' : 'Banked'}
             </span>
@@ -688,14 +748,14 @@ export default function BankArenaPage() {
           <div className="w-full flex flex-col gap-2 sm:gap-2.5 min-h-0">
             {/* 🎯 Prominent Apple-Style Duel Turn Capsule */}
             {!isSolo && opponent && (
-              <div className="w-full bg-gradient-to-r from-game-accent/15 via-game-accent/25 to-game-accent/15 border border-game-accent/40 rounded-2xl px-3 sm:px-3.5 py-1.5 flex items-center justify-between shadow-[0_0_20px_var(--game-glow)] animate-fade-in shrink-0">
+              <div className="w-full bg-gradient-to-r from-game-accent/10 via-game-accent/15 to-game-accent/10 border border-game-accent/30 rounded-2xl px-3 sm:px-3.5 py-1.5 flex items-center justify-between animate-fade-in shrink-0">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-game-accent opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-game-accent" />
                   </span>
                   <span className={`text-xs sm:text-sm font-black text-game-accent tracking-wide ${isArabic ? 'font-cairo' : 'font-display'}`}>
-                    {isArabic ? `🎯 دورك الآن · الجولة ${game.currentRound}/2` : `🎯 YOUR TURN · Round ${game.currentRound}/2`}
+                    {isArabic ? `دورك الآن · الجولة ${game.currentRound}/2` : `YOUR TURN · Round ${game.currentRound}/2`}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-stats font-bold text-white">
@@ -796,6 +856,7 @@ export default function BankArenaPage() {
                   options={displayedQuestion.options}
                   type={displayedQuestion.type}
                   category={displayedQuestion.category}
+                  difficulty={displayedQuestion.difficulty}
                   lang={lang}
                   onSelectOption={handleAnswerSelect}
                   selectedOptionId={selectedOptionId}
@@ -804,11 +865,28 @@ export default function BankArenaPage() {
                 />
               </div>
             ) : (
-              <div className="w-full max-w-md mx-auto h-[290px] min-h-[290px] max-h-[290px] sm:h-[300px] sm:min-h-[300px] sm:max-h-[300px] apple-glass-elevated rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-white/10 bg-surface/60 shadow-[0_16px_36px_var(--et-shade-60)] backdrop-blur-3xl flex flex-col items-center justify-center gap-3 shrink-0 animate-pulse">
-                <AppIcon icon={CircleNotch} size={28} className="text-game-accent animate-spin" />
-                <span className="text-xs font-semibold text-muted">
-                  {isArabic ? 'جاري تجهيز السؤال...' : 'Loading question...'}
-                </span>
+              <div className="w-full max-w-md mx-auto h-[290px] min-h-[290px] max-h-[290px] sm:h-[300px] sm:min-h-[300px] sm:max-h-[300px] apple-glass-elevated rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 border border-white/12 bg-gradient-to-b from-surface/95 via-well/95 to-canvas/95 shadow-[var(--et-shadow-elev-2)] backdrop-blur-3xl flex flex-col justify-between relative overflow-hidden shrink-0">
+                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/45 to-transparent" />
+                <div className="flex items-center justify-between">
+                  <div className="h-6 w-24 rounded-full bg-game-accent/12 border border-game-accent/20 animate-pulse" />
+                  <div className="h-6 w-20 rounded-full bg-white/[0.05] border border-white/10 animate-pulse" />
+                </div>
+                <div className="flex flex-col items-center justify-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-game-accent/10 border border-game-accent/25 flex items-center justify-center text-game-accent">
+                    <AppIcon icon={CircleNotch} size={20} weight="bold" className="animate-spin" />
+                  </div>
+                  <span className={`text-xs font-semibold text-muted ${isArabic ? 'font-cairo' : 'font-ui'}`}>
+                    {isArabic ? 'جاري تجهيز السؤال...' : 'Loading question...'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="h-[58px] sm:h-[60px] rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/[0.07] animate-pulse"
+                    />
+                  ))}
+                </div>
               </div>
             )}
 
@@ -862,6 +940,20 @@ export default function BankArenaPage() {
         rematchState={rematchState}
         onAcceptRematch={handleAcceptRematch}
         onDeclineRematch={handleDeclineRematch}
+      />
+      <ConfirmModal
+        isOpen={confirmForfeitOpen}
+        onClose={() => setConfirmForfeitOpen(false)}
+        onConfirm={executeForfeit}
+        title={isArabic ? 'الانسحاب من الماتش' : 'Forfeit Match'}
+        description={
+          isArabic
+            ? 'هل أنت متأكد من الانسحاب من الماتش؟ سيتم إنهاء الجولة الحالية.'
+            : 'Are you sure you want to forfeit this match? Your current run will end.'
+        }
+        confirmLabel={isArabic ? 'انسحاب' : 'Forfeit'}
+        cancelLabel={isArabic ? 'إلغاء' : 'Cancel'}
+        variant="danger"
       />
     </GameShell>
   );
