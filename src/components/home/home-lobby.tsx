@@ -156,7 +156,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                 </div>
 
                 {/* Bottom Section: Actions (1v1 Duel & Solo Mode) */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 lg:mt-auto z-10 w-full sm:w-auto self-start shrink-0">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center sm:justify-start min-h-[104px] sm:min-h-0 gap-3 sm:gap-4 lg:mt-auto z-10 w-full sm:w-auto self-start shrink-0">
                   {modeDef.id === 'snipe' ? (
                     <button
                       onClick={() => onPlayMode(modeDef.id, 'public')}
