@@ -14,12 +14,15 @@ import { PUBLIC_QUEUE_SUMMARY_CAP, PUBLIC_QUEUE_TTL_MS } from '../lib/queue';
  */
 export const getGame = query({
   args: {
-    gameId: v.id('bankGames'),
+    gameId: v.union(v.id('bankGames'), v.string()),
     guestId: v.optional(v.union(v.id('guestUsers'), v.string())),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const game = await ctx.db.get(args.gameId);
+    const normalizedGameId = ctx.db.normalizeId('bankGames', String(args.gameId));
+    if (!normalizedGameId) return null;
+
+    const game = await ctx.db.get(normalizedGameId);
     if (!game) return null;
 
     const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
@@ -122,15 +125,18 @@ export const getGame = query({
  */
 export const getCurrentQuestion = query({
   args: {
-    gameId: v.id('bankGames'),
+    gameId: v.union(v.id('bankGames'), v.string()),
     guestId: v.optional(v.union(v.id('guestUsers'), v.string())),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const normalizedGameId = ctx.db.normalizeId('bankGames', String(args.gameId));
+    if (!normalizedGameId) return null;
+
     const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
     if (!verifiedGuest) return null;
 
-    const game = await ctx.db.get(args.gameId);
+    const game = await ctx.db.get(normalizedGameId);
     if (!game) return null;
     if (!game.participants.some((p) => p.guestId === verifiedGuest._id)) {
       return null;
@@ -245,15 +251,18 @@ export const getByCode = query({
 
 export const getRematchState = query({
   args: {
-    gameId: v.id('bankGames'),
-    guestId: v.id('guestUsers'),
+    gameId: v.union(v.id('bankGames'), v.string()),
+    guestId: v.union(v.id('guestUsers'), v.string()),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const normalizedGameId = ctx.db.normalizeId('bankGames', String(args.gameId));
+    if (!normalizedGameId) return { status: 'none' as const };
+
     const verified = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
     if (!verified) return { status: 'none' as const };
 
-    const game = await ctx.db.get(args.gameId);
+    const game = await ctx.db.get(normalizedGameId);
     if (!game) return { status: 'none' as const };
     if (!game.participants.some((p) => p.guestId === verified._id)) {
       return { status: 'none' as const };

@@ -32,16 +32,19 @@ async function hydratePlayerIds(ctx: GenericQueryCtx<DataModel>, playerIds: Id<'
 
 export const getByRoom = query({
   args: {
-    roomId: v.id('rooms'),
-    userId: v.optional(v.id('guestUsers')),
+    roomId: v.union(v.id('rooms'), v.string()),
+    userId: v.optional(v.union(v.id('guestUsers'), v.string())),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const normalizedRoomId = ctx.db.normalizeId('rooms', String(args.roomId));
+    if (!normalizedRoomId) return null;
+
     const [room, match] = await Promise.all([
-      ctx.db.get(args.roomId),
+      ctx.db.get(normalizedRoomId),
       ctx.db
         .query('matches')
-        .withIndex('by_room', (q) => q.eq('roomId', args.roomId))
+        .withIndex('by_room', (q) => q.eq('roomId', normalizedRoomId))
         .first(),
     ]);
     if (!room || !match) return null;

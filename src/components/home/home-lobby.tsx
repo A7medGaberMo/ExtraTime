@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Plus, SignIn, ArrowRight, Database, Ranking, Vault } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
 import { ActiveMatchBanner } from '@/components/shared/active-match-banner';
+import { ErrorBoundary } from '@/components/shared/error-boundary';
 import { GAMES, HOME_GAMES, type GameId } from '@/config/games';
 import { cn } from '@/lib/utils';
 
@@ -192,7 +193,9 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
       </div>
 
       <div className="flex-none px-4 sm:px-8 pb-4 sm:pb-6 z-10 max-w-7xl mx-auto w-full flex flex-col gap-2.5 sm:gap-3">
-        <ActiveMatchBanner />
+        <ErrorBoundary fallback={null}>
+          <ActiveMatchBanner />
+        </ErrorBoundary>
 
         {/* Bottom Action Grid: Create, Join, and Live Stats */}
         <div className="grid grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3 w-full">

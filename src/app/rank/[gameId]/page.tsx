@@ -49,16 +49,13 @@ export default function RankArenaPage() {
   const router = useRouter();
   const { toast } = useToast();
   const { lang, t } = useI18n();
-  const { guestId, sessionToken } = useGuestSession();
-
+  const { guestId, sessionToken, isUpgrading } = useGuestSession();
 
   const gameId = params.gameId as Id<'rankGames'>;
 
-  const waitingForLegacyUpgrade = Boolean(guestId && !sessionToken);
-
   const gameState = useQuery(
     api.rank.queries.getGameState,
-    waitingForLegacyUpgrade
+    isUpgrading
       ? 'skip'
       : {
           gameId,
@@ -174,7 +171,7 @@ export default function RankArenaPage() {
     return () => clearInterval(interval);
   }, [gameState, gameId, guestId, sessionToken, isSubmitting, resolveExpiredMutation]);
 
-  if (waitingForLegacyUpgrade || gameState === undefined) {
+  if (isUpgrading || gameState === undefined) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
         <AppIcon icon={CircleNotch} size={32} weight="bold" className="text-game-accent animate-spin" />

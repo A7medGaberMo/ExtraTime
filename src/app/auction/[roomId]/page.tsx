@@ -52,7 +52,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
   const router = useRouter();
   const { t, isRTL } = useI18n();
   const { toast } = useToast();
-  const { guestId, sessionToken } = useGuestSession(true);
+  const { guestId, sessionToken, isUpgrading } = useGuestSession(true);
   const [codeCopied, setCodeCopied] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
 
@@ -62,12 +62,10 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
   const completedTriggeredRef = useRef(false);
   const audioRef = useRef(false);
 
-  const waitingForLegacyUpgrade = Boolean(guestId && !sessionToken);
-
   const state = useQuery(
     api.auctions.queries.getState,
-    guestId && sessionToken && roomId
-      ? { roomId: roomId as Id<'rooms'>, userId: guestId, sessionToken }
+    guestId && !isUpgrading && roomId
+      ? { roomId: roomId as Id<'rooms'>, userId: guestId, sessionToken: sessionToken ?? undefined }
       : 'skip',
   );
 
@@ -406,7 +404,7 @@ export default function AuctionPage({ params }: { params: Promise<{ roomId: stri
   }, [showReveal]);
 
   /* ── Loading State (Seamless Radar Handoff) ─────────────────── */
-  if (!guestId || waitingForLegacyUpgrade || state === undefined) {
+  if (!guestId || isUpgrading || state === undefined) {
     return (
       <GameArenaShell gameId="snipe" maxWidth="md">
         <div className="flex flex-1 flex-col items-center justify-center gap-6 py-8">

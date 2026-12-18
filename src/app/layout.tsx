@@ -10,6 +10,7 @@ import { ToastProvider } from '@/components/shared/toast';
 import { I18nProvider } from '@/lib/i18n';
 import { Header } from '@/components/layout/header';
 import { MainWrapper } from '@/components/layout/main-wrapper';
+import { ErrorBoundary } from '@/components/shared/error-boundary';
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -160,7 +161,9 @@ export default function RootLayout({
         <ConvexClientProvider>
           <I18nProvider>
             <ToastProvider>
-              <Header />
+              <ErrorBoundary fallback={null}>
+                <Header />
+              </ErrorBoundary>
               <MainWrapper>{children}</MainWrapper>
             </ToastProvider>
           </I18nProvider>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useSyncExternalStore, useCallback } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useMutation } from 'convex/react';
 import { api } from '../../convex/_generated/api';
@@ -34,14 +34,18 @@ export function useGuestSession(redirectToHomeIfMissing = false) {
   const guestId = (rawId as Id<'guestUsers'> | null) ?? null;
 
   const upgradingRef = useRef(false);
+  const attemptedForIdRef = useRef<string | null>(null);
+  const [isUpgrading, setIsUpgrading] = useState(false);
 
   // Auto-upgrade legacy browsers that hold a guestId without a sessionToken
   // so fail-closed backend auth never leaves returning players stranded.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (rawId && !rawToken && !upgradingRef.current) {
+    if (rawId && !rawToken && !upgradingRef.current && attemptedForIdRef.current !== rawId) {
       upgradingRef.current = true;
+      attemptedForIdRef.current = rawId;
       const savedName = readStorage(GUEST_NAME_KEY)?.trim() || 'Guest Manager';
+      const startTimer = setTimeout(() => setIsUpgrading(true), 0);
       void ensureGuest({
         existingId: rawId,
         sessionToken: undefined,
@@ -57,9 +61,11 @@ export function useGuestSession(redirectToHomeIfMissing = false) {
           // Will retry on next user action
         })
         .finally(() => {
+          clearTimeout(startTimer);
           upgradingRef.current = false;
+          setIsUpgrading(false);
         });
-      return;
+      return () => clearTimeout(startTimer);
     }
     if (redirectToHomeIfMissing && !readStorage(GUEST_ID_KEY)) {
       router.push('/');
@@ -99,5 +105,5 @@ export function useGuestSession(redirectToHomeIfMissing = false) {
     [ensureGuest, guestId, rawToken, saveGuestSession],
   );
 
-  return { guestId, sessionToken: rawToken, ensureGuestId, saveGuestSession };
+  return { guestId, sessionToken: rawToken, isUpgrading, ensureGuestId, saveGuestSession };
 }

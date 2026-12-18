@@ -30,13 +30,16 @@ function seededShuffle<T>(array: T[], seedStr: string): T[] {
 
 export const getGameState = query({
   args: {
-    gameId: v.id("rankGames"),
-    guestId: v.optional(v.id("guestUsers")),
+    gameId: v.union(v.id("rankGames"), v.string()),
+    guestId: v.optional(v.union(v.id("guestUsers"), v.string())),
     sessionToken: v.optional(v.string()),
     locale: v.optional(v.union(v.literal("en"), v.literal("ar"))),
   },
   handler: async (ctx, args) => {
-    const game = await ctx.db.get(args.gameId);
+    const normalizedGameId = ctx.db.normalizeId("rankGames", String(args.gameId));
+    if (!normalizedGameId) return null;
+
+    const game = await ctx.db.get(normalizedGameId);
     if (!game) return null;
 
     const verifiedGuest = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
@@ -270,15 +273,18 @@ export const getByCode = query({
 
 export const getRematchState = query({
   args: {
-    gameId: v.id("rankGames"),
-    guestId: v.id("guestUsers"),
+    gameId: v.union(v.id("rankGames"), v.string()),
+    guestId: v.union(v.id("guestUsers"), v.string()),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const normalizedGameId = ctx.db.normalizeId("rankGames", String(args.gameId));
+    if (!normalizedGameId) return { status: "none" as const };
+
     const verified = await verifyGuestSessionQuery(ctx, args.guestId, args.sessionToken);
     if (!verified) return { status: "none" as const };
 
-    const game = await ctx.db.get(args.gameId);
+    const game = await ctx.db.get(normalizedGameId);
     if (!game) return { status: "none" as const };
     if (!game.participants.some((p) => p.guestId === verified._id)) {
       return { status: "none" as const };

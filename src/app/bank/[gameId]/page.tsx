@@ -46,7 +46,7 @@ export default function BankArenaPage() {
   const isArabic = lang === 'ar';
 
   const gameId = params.gameId as Id<'bankGames'>;
-  const { guestId, sessionToken, ensureGuestId } = useGuestSession();
+  const { guestId, sessionToken, isUpgrading, ensureGuestId } = useGuestSession();
 
   // Auto-bootstrap guest session if user visits room URL directly
   useEffect(() => {
@@ -58,8 +58,8 @@ export default function BankArenaPage() {
   // Single unified reactive query (includes sanitized currentQuestion — cuts active subscriptions in half)
   const game = useQuery(
     api.bank.queries.getGame,
-    guestId && sessionToken
-      ? { gameId, guestId, sessionToken }
+    guestId && !isUpgrading
+      ? { gameId, guestId, sessionToken: sessionToken ?? undefined }
       : 'skip'
   );
 
@@ -408,7 +408,7 @@ export default function BankArenaPage() {
   };
 
   // Loading Screen
-  if (!guestId || !sessionToken || game === undefined) {
+  if (!guestId || isUpgrading || game === undefined) {
     return (
       <div className="min-h-screen bg-canvas relative flex flex-col items-center justify-center p-4 selection:bg-game-accent/20 overflow-hidden animate-fade-in">
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-game-accent/15 blur-[100px]" />

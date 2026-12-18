@@ -9,18 +9,21 @@ import { guestsTable, guestStatsTable } from './guests/schema';
 import { rankQuestionsTable, rankGamesTable } from './rank/schema';
 import { bankQuestionsTable, guestQuestionHistoryTable, bankGamesTable } from './bank/schema';
 
-export default defineSchema({
-  players: playersTable,
-  clubs: clubsTable,
-  nations: nationsTable,
-  rooms: roomsTable,
-  auctions: auctionsTable,
-  matches: matchesTable,
-  guestUsers: guestsTable,
-  guestStats: guestStatsTable,
-  rankQuestions: rankQuestionsTable,
-  rankGames: rankGamesTable,
-  bankQuestions: bankQuestionsTable,
-  guestQuestionHistory: guestQuestionHistoryTable,
-  bankGames: bankGamesTable,
-});
+export default defineSchema(
+  {
+    players: playersTable,
+    clubs: clubsTable,
+    nations: nationsTable,
+    rooms: roomsTable,
+    auctions: auctionsTable,
+    matches: matchesTable,
+    guestUsers: guestsTable,
+    guestStats: guestStatsTable,
+    rankQuestions: rankQuestionsTable,
+    rankGames: rankGamesTable,
+    bankQuestions: bankQuestionsTable,
+    guestQuestionHistory: guestQuestionHistoryTable,
+    bankGames: bankGamesTable,
+  },
+  { schemaValidation: false },
+);

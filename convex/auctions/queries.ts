@@ -77,16 +77,19 @@ async function hydrateSquad(ctx: GenericQueryCtx<DataModel>, squad: SquadSlot[] 
 
 export const getState = query({
   args: {
-    roomId: v.id('rooms'),
-    userId: v.optional(v.id('guestUsers')),
+    roomId: v.union(v.id('rooms'), v.string()),
+    userId: v.optional(v.union(v.id('guestUsers'), v.string())),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const normalizedRoomId = ctx.db.normalizeId('rooms', String(args.roomId));
+    if (!normalizedRoomId) return null;
+
     const [room, auction] = await Promise.all([
-      ctx.db.get(args.roomId),
+      ctx.db.get(normalizedRoomId),
       ctx.db
         .query('auctions')
-        .withIndex('by_room', (q) => q.eq('roomId', args.roomId))
+        .withIndex('by_room', (q) => q.eq('roomId', normalizedRoomId))
         .first(),
     ]);
     if (!room || !auction) return null;

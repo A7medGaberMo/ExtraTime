@@ -257,15 +257,18 @@ export const getUserActiveMatch = query({
  */
 export const getRematchState = query({
   args: {
-    roomId: v.id('rooms'),
-    userId: v.id('guestUsers'),
+    roomId: v.union(v.id('rooms'), v.string()),
+    userId: v.union(v.id('guestUsers'), v.string()),
     sessionToken: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
+    const normalizedRoomId = ctx.db.normalizeId('rooms', String(args.roomId));
+    if (!normalizedRoomId) return { status: 'none' as const };
+
     const verified = await verifyGuestSessionQuery(ctx, args.userId, args.sessionToken);
     if (!verified) return { status: 'none' as const };
 
-    const room = await ctx.db.get(args.roomId);
+    const room = await ctx.db.get(normalizedRoomId);
     if (!room) return null;
     if (room.hostId !== verified._id && room.guestId !== verified._id) {
       return { status: 'none' as const };

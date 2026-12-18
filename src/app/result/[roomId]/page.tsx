@@ -137,13 +137,12 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
   const router = useRouter();
   const { t, isRTL } = useI18n();
   const { toast } = useToast();
-  const { guestId, sessionToken } = useGuestSession(false);
+  const { guestId, sessionToken, isUpgrading } = useGuestSession(false);
   const roomIdTyped = roomId as Id<'rooms'>;
-  const waitingForLegacyUpgrade = Boolean(guestId && !sessionToken);
 
   const state = useQuery(
     api.auctions.queries.getState,
-    roomId && !waitingForLegacyUpgrade
+    roomId && !isUpgrading
       ? {
           roomId: roomIdTyped,
           userId: guestId ?? undefined,
@@ -153,7 +152,7 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
   );
   const match = useQuery(
     api.matches.queries.getByRoom,
-    roomId && !waitingForLegacyUpgrade
+    roomId && !isUpgrading
       ? {
           roomId: roomIdTyped,
           userId: guestId ?? undefined,
@@ -318,7 +317,7 @@ export default function ResultsPage({ params }: { params: Promise<{ roomId: stri
   }, [simulation, viewerWon]);
 
   /* ── Loading State ──────────────────────────────────────────── */
-  if (waitingForLegacyUpgrade || state === undefined || match === undefined) {
+  if (isUpgrading || state === undefined || match === undefined) {
     return (
       <GameArenaShell gameId={game} maxWidth="md">
         <div className="flex flex-1 flex-col items-center justify-center gap-6 py-8">
