@@ -71,7 +71,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
       <h1 className="sr-only">ExtraTime - {t('home.heroBadge')}</h1>
 
       {/* Main Accordion Container (The Cards) */}
-      <div className="flex-1 min-h-0 lg:min-h-[320px] w-full max-w-7xl mx-auto px-3 sm:px-8 pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+3.75rem)] sm:pt-20 pb-2 sm:pb-6 flex flex-col lg:flex-row justify-center lg:justify-start gap-2.5 sm:gap-4 relative z-10">
+      <div className="flex-none lg:flex-1 min-h-0 lg:min-h-[320px] w-full max-w-7xl mx-auto px-3 sm:px-8 pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+1rem)] sm:pt-20 pb-2 sm:pb-6 flex flex-col lg:flex-row justify-start gap-2.5 sm:gap-4 relative z-10">
         {HOME_GAMES.map((modeDef) => {
           const isActive = activeMode === modeDef.id;
           const qc = queueCounts[modeDef.id] || 0;
@@ -83,10 +83,10 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
               data-game={modeDef.id}
               onClick={() => !isActive && setActiveMode(modeDef.id)}
               className={cn(
-                "group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem] border transition-[flex,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer flex flex-col lg:flex-row",
+                "group relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border transition-[flex,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer flex flex-col lg:flex-row",
                 isActive
                   ? cn("flex-none lg:flex-[5] bg-surface shadow-2xl", "border-game-accent/50")
-                  : "flex-1 min-h-11 max-h-18 lg:flex-1 lg:h-auto lg:max-h-none bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-game-accent/35"
+                  : "flex-none h-14 lg:flex-1 lg:h-auto lg:max-h-none bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-game-accent/35"
               )}
             >
               {/* Background Glow — game gradient from this card's own data-game scope */}
@@ -108,19 +108,19 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
 
               {/* Active State Content */}
               <div className={cn(
-                "relative flex flex-col justify-center lg:justify-between gap-4 sm:gap-6 lg:gap-4 h-full w-full p-5 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "relative flex flex-col justify-center lg:justify-between gap-4 sm:gap-6 lg:gap-4 h-full w-full p-6 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 isActive ? "opacity-100 translate-y-0 lg:translate-x-0 delay-75" : "opacity-0 translate-y-3 lg:translate-y-0 lg:translate-x-3 pointer-events-none absolute"
               )}>
                 {/* Giant faded watermark icon (anchored to card so it never crowds Hub/CTA) */}
                 <div className={cn("absolute -end-6 bottom-0 lg:-end-4 lg:bottom-auto lg:-top-8 opacity-[0.08] lg:opacity-10 pointer-events-none transform -rotate-12 transition-transform duration-[2s] text-game-accent", isActive ? "scale-100" : "scale-50")}>
-                  <AppIcon icon={ModeIcon} size={190} weight="fill" className="lg:w-[380px] lg:h-[380px]" />
+                  <AppIcon icon={ModeIcon} size={220} weight="fill" className="lg:w-[380px] lg:h-[380px]" />
                 </div>
 
                 {/* Top Section */}
                 <div className="flex flex-col relative z-10 min-h-0">
-                  <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-6">
+                  <div className="flex items-center justify-between gap-2 mb-3 sm:mb-6">
                     <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                      <div className="flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 rounded-full sm:rounded-2xl bg-game-accent/12 backdrop-blur-md border border-game-accent/35 shadow-lg text-game-accent shrink-0">
+                      <div className="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 rounded-full sm:rounded-2xl bg-game-accent/12 backdrop-blur-md border border-game-accent/35 shadow-lg text-game-accent shrink-0">
                         <AppIcon icon={ModeIcon} size={19} weight="duotone" className="sm:w-8 sm:h-8" />
                       </div>
                       <div className="flex items-center gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 sm:px-4 sm:py-2">
@@ -147,21 +147,21 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                     </Link>
                   </div>
 
-                  <h2 className="text-3xl sm:text-6xl lg:text-[5.5rem] font-display font-black text-foreground tracking-tighter leading-none mb-1.5 sm:mb-4 drop-shadow-md">
+                  <h2 className="text-4xl sm:text-6xl lg:text-[5.5rem] font-display font-black text-foreground tracking-tighter leading-none mb-1.5 sm:mb-4 drop-shadow-md">
                     {t(modeDef.titleKey)}
                   </h2>
-                  <p className="max-w-sm lg:max-w-md text-xs sm:text-base font-medium text-white/75 leading-snug sm:leading-relaxed drop-shadow-sm line-clamp-2 sm:line-clamp-none">
+                  <p className="max-w-sm lg:max-w-md text-sm sm:text-base font-medium text-white/75 leading-snug sm:leading-relaxed drop-shadow-sm line-clamp-2 sm:line-clamp-none">
                     {t(modeDef.taglineKey)}
                   </p>
                 </div>
 
                 {/* Bottom Section: Actions (1v1 Duel & Solo Mode) */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 lg:mt-auto z-10 w-full sm:w-auto self-start shrink-0">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 lg:mt-auto z-10 w-full sm:w-auto self-start shrink-0">
                   {modeDef.id === 'snipe' ? (
                     <button
                       onClick={() => onPlayMode(modeDef.id, 'public')}
                       disabled={loading}
-                      className="group flex items-center justify-center gap-2 sm:gap-3 rounded-full sm:rounded-2xl px-5 py-3 sm:px-10 sm:py-5 font-black tracking-wide transition-all hover:scale-[1.02] active:scale-95 shadow-xl border disabled:opacity-50 w-full sm:w-auto bg-gradient-to-b from-game-accent-light to-game-accent-deep text-game-on-accent border-game-accent/50 hover:brightness-110 cursor-pointer"
+                      className="group flex items-center justify-center gap-2 sm:gap-3 rounded-full sm:rounded-2xl px-5 py-3.5 sm:px-10 sm:py-5 font-black tracking-wide transition-all hover:scale-[1.02] active:scale-95 shadow-xl border disabled:opacity-50 w-full sm:w-auto bg-gradient-to-b from-game-accent-light to-game-accent-deep text-game-on-accent border-game-accent/50 hover:brightness-110 cursor-pointer"
                     >
                       <span className="text-xs sm:text-base uppercase tracking-wider rtl:tracking-normal">{isRTL ? 'مباراة عامة' : 'Public Match'}</span>
                       <AppIcon icon={ArrowRight} size={16} weight="bold" className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:w-[18px]" />
@@ -171,7 +171,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                       <button
                         onClick={() => onPlayMode(modeDef.id, 'public')}
                         disabled={loading}
-                        className="group flex items-center justify-center gap-2 sm:gap-3 rounded-full sm:rounded-2xl px-5 py-2.5 sm:px-10 sm:py-5 font-black tracking-wide transition-all hover:scale-[1.02] active:scale-95 shadow-xl border disabled:opacity-50 w-full sm:w-auto bg-gradient-to-b from-game-accent-light to-game-accent-deep text-game-on-accent border-game-accent/50 hover:brightness-110 cursor-pointer"
+                        className="group flex items-center justify-center gap-2 sm:gap-3 rounded-full sm:rounded-2xl px-5 py-3.5 sm:px-10 sm:py-5 font-black tracking-wide transition-all hover:scale-[1.02] active:scale-95 shadow-xl border disabled:opacity-50 w-full sm:w-auto bg-gradient-to-b from-game-accent-light to-game-accent-deep text-game-on-accent border-game-accent/50 hover:brightness-110 cursor-pointer"
                       >
                         <span className="text-xs sm:text-base uppercase tracking-wider rtl:tracking-normal whitespace-nowrap">{isRTL ? 'مباراة عامة 1ضد1' : '1v1 Public'}</span>
                         <AppIcon icon={ArrowRight} size={16} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 sm:w-[18px]" />
@@ -179,7 +179,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                       <button
                         onClick={() => onPlayMode(modeDef.id, 'solo')}
                         disabled={loading}
-                        className="flex items-center justify-center gap-2 rounded-full sm:rounded-2xl px-5 py-2.5 sm:px-10 sm:py-5 text-foreground font-bold tracking-wide transition-all bg-black/55 backdrop-blur-xl border border-white/18 hover:bg-white/10 hover:border-game-accent/40 shadow-lg w-full sm:w-auto uppercase text-xs sm:text-base whitespace-nowrap cursor-pointer"
+                        className="flex items-center justify-center gap-2 rounded-full sm:rounded-2xl px-5 py-3.5 sm:px-10 sm:py-5 text-foreground font-bold tracking-wide transition-all bg-black/55 backdrop-blur-xl border border-white/18 hover:bg-white/10 hover:border-game-accent/40 shadow-lg w-full sm:w-auto uppercase text-xs sm:text-base whitespace-nowrap cursor-pointer"
                       >
                         {isRTL ? 'لعب فردي' : 'Solo Mode'}
                       </button>
