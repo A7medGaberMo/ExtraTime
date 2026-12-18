@@ -108,7 +108,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
 
               {/* Active State Content */}
               <div className={cn(
-                "relative flex flex-col justify-between gap-2.5 sm:gap-6 lg:gap-4 h-full w-full p-3.5 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "relative flex flex-col justify-center lg:justify-between gap-5 sm:gap-6 lg:gap-4 h-full w-full p-4 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 isActive ? "opacity-100 translate-y-0 lg:translate-x-0 delay-75" : "opacity-0 translate-y-3 lg:translate-y-0 lg:translate-x-3 pointer-events-none absolute"
               )}>
                 {/* Giant faded watermark icon (anchored to card so it never crowds Hub/CTA) */}
