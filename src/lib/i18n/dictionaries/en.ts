@@ -307,13 +307,6 @@ export const en = {
     yourScore: 'Your Score',
     rivalScore: 'Rival Score',
     playAgain: 'Play Again',
-    roomNotFoundTitle: 'Room Not Found',
-    roomNotFoundDesc: 'This game session has expired or does not exist.',
-    backToHub: 'Back to Rank Hub',
-    winner: 'WINNER',
-    pointsUnit: 'pts',
-    shareDuel: '⚽ ExtraTime Rank: {result} I scored {userScore} pts vs {opponent} ({opponentScore} pts).',
-    shareSolo: '⚽ ExtraTime Rank: I scored {userScore}/{maxScore} pts in Solo Mode.',
   },
   results: {
     title: 'Match Outcome',

@@ -426,14 +426,17 @@ export default function BankArenaPage() {
   if (!guestId || isUpgrading || game === undefined) {
     return (
       <div
-        className="min-h-screen relative flex flex-col items-center justify-center p-4 selection:bg-game-accent/20 overflow-hidden animate-fade-in"
-        style={{ background: 'var(--page-bg)' }}
+        className="min-h-[100dvh] relative flex flex-col items-center justify-center p-4 selection:bg-game-accent/20 overflow-hidden animate-fade-in"
+        style={{
+          background:
+            'radial-gradient(ellipse 26rem 22rem at 50% 42%, color-mix(in srgb, var(--game-accent) 10%, transparent), transparent 72%), var(--page-bg)',
+        }}
       >
-        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-game-accent/10 blur-[120px]" />
+        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-56 w-56 rounded-full bg-game-accent/[0.06] blur-[72px]" />
 
         <div className="relative z-10 w-full max-w-md flex flex-col items-center gap-4">
           {/* Vault Prep Card */}
-          <div className="w-full apple-glass-elevated rounded-3xl p-6 sm:p-7 flex flex-col items-center justify-center gap-4 text-center border border-white/12 shadow-[var(--et-shadow-elev-3)] backdrop-blur-3xl relative overflow-hidden">
+          <div className="w-full apple-glass-elevated bg-gradient-to-br from-surface/92 via-surface/78 to-game-accent/[0.06] rounded-3xl p-6 sm:p-7 flex flex-col items-center justify-center gap-4 text-center border border-game-accent/20 shadow-[var(--et-shadow-elev-2)] backdrop-blur-2xl relative overflow-hidden">
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-game-accent/50 to-transparent" />
 
             <div className="relative flex items-center justify-center">
@@ -850,7 +853,7 @@ export default function BankArenaPage() {
                 </div>
               </div>
             ) : displayedQuestion ? (
-              <div className="w-full max-w-md mx-auto h-[290px] min-h-[290px] max-h-[290px] sm:h-[300px] sm:min-h-[300px] sm:max-h-[300px] shrink-0">
+              <div className="w-full max-w-md mx-auto h-[290px] min-h-[290px] max-h-[290px] sm:h-[300px] sm:min-h-[300px] sm:max-h-[300px] shrink-0 animate-fade-in">
                 <QuestionCard
                   questionText={displayedQuestion.question}
                   options={displayedQuestion.options}
