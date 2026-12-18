@@ -83,7 +83,7 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
               data-game={modeDef.id}
               onClick={() => !isActive && setActiveMode(modeDef.id)}
               className={cn(
-                "group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem] border transition-all duration-700 ease-[cubic-bezier(0.2,1,0.2,1)] cursor-pointer flex flex-col lg:flex-row",
+                "group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem] border transition-[flex,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none cursor-pointer flex flex-col lg:flex-row",
                 isActive
                   ? cn("flex-[2.5] min-h-fit lg:flex-[5] bg-surface shadow-2xl", "border-game-accent/50")
                   : "flex-[0.7] min-h-14 max-h-20 lg:flex-1 lg:h-auto lg:max-h-none bg-white/[0.02] border-white/10 hover:bg-white/[0.05] hover:border-game-accent/35"
@@ -91,13 +91,13 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
             >
               {/* Background Glow — game gradient from this card's own data-game scope */}
               <div className={cn(
-                "absolute inset-0 bg-gradient-to-br from-game-grad-from to-game-grad-to opacity-0 transition-opacity duration-700",
+                "absolute inset-0 bg-gradient-to-br from-game-grad-from to-game-grad-to opacity-0 transition-opacity duration-500 motion-reduce:transition-none",
                 isActive ? "opacity-20" : "group-hover:opacity-15"
               )} />
 
               {/* Inactive State Content (True vertical writing-mode on desktop so icon & label never collide) */}
               <div className={cn(
-                "absolute inset-0 flex flex-row lg:flex-col items-center justify-center gap-3 lg:gap-4 p-3 sm:p-4 transition-all duration-500",
+                "absolute inset-0 flex flex-row lg:flex-col items-center justify-center gap-3 lg:gap-4 p-3 sm:p-4 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
                 isActive ? "opacity-0 scale-95 pointer-events-none" : "opacity-100 scale-100 delay-100"
               )}>
                 <AppIcon icon={ModeIcon} size={22} className="shrink-0 text-muted group-hover:text-game-accent transition-colors lg:w-7 lg:h-7" />
@@ -108,8 +108,8 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
 
               {/* Active State Content */}
               <div className={cn(
-                "relative flex flex-col justify-center lg:justify-between gap-5 sm:gap-6 lg:gap-4 h-full w-full p-5 sm:p-8 lg:p-12 transition-all duration-700",
-                isActive ? "opacity-100 translate-y-0 lg:translate-x-0 delay-150" : "opacity-0 translate-y-8 lg:translate-y-0 lg:translate-x-8 pointer-events-none absolute"
+                "relative flex flex-col justify-center lg:justify-between gap-5 sm:gap-6 lg:gap-4 h-full w-full p-5 sm:p-8 lg:p-12 transition-[opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                isActive ? "opacity-100 translate-y-0 lg:translate-x-0 delay-75" : "opacity-0 translate-y-3 lg:translate-y-0 lg:translate-x-3 pointer-events-none absolute"
               )}>
                 {/* Giant faded watermark icon (anchored to card so it never crowds Hub/CTA) */}
                 <div className={cn("absolute -end-8 top-1/2 -translate-y-1/2 lg:-end-4 lg:-top-8 lg:translate-y-0 opacity-[0.06] lg:opacity-10 pointer-events-none transform -rotate-12 transition-transform duration-[2s] text-game-accent", isActive ? "scale-100" : "scale-50")}>
