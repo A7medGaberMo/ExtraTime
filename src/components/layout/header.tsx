@@ -282,12 +282,16 @@ export function Header({
               role={activeToast.variant === 'error' ? 'alert' : 'status'}
               aria-live={activeToast.variant === 'error' ? 'assertive' : 'polite'}
               className={cn(
-                'pointer-events-auto animate-slide-down flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-3 py-1 text-xs font-bold max-w-full backdrop-blur-xl truncate transition-all',
+                'pointer-events-auto animate-slide-down hidden sm:flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-bold max-w-full min-w-0 backdrop-blur-xl transition-all shadow-[var(--et-shadow-elev-2)]',
                 toastVariantStyles[activeToast.variant],
               )}
             >
               {toastVariantIcons[activeToast.variant]}
-              <span className="truncate text-[10.5px] sm:text-xs font-bold text-foreground">
+              <span
+                dir="auto"
+                title={activeToast.message}
+                className="min-w-0 flex-1 truncate text-xs leading-normal font-bold text-foreground"
+              >
                 {activeToast.message}
               </span>
               <button
@@ -340,11 +344,48 @@ export function Header({
               >
                 {t('common.liveMatch')}
               </span>
-              <span className="hidden xs:inline-block text-[10px] opacity-75 font-mono" dir="ltr">
+              <span className="hidden sm:inline-block text-[10px] opacity-75 font-mono" dir="ltr">
                 ({activeMatch.code})
               </span>
             </Link>
           ) : null}
+          {activeToast && showActivePill && (
+            <Link
+              href={
+                activeMatch.type === 'snipe'
+                  ? `/auction/${activeMatch.id}`
+                  : activeMatch.type === 'rank'
+                    ? `/rank/${activeMatch.id}`
+                  : `/bank/${activeMatch.id}`
+              }
+              className="sm:hidden et-header-live btn-haptic inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold truncate max-w-full shadow-sm"
+              style={{
+                borderColor: `color-mix(in srgb, var(--game-accent, ${currentAccent}) 60%, transparent)`,
+                backgroundColor: `color-mix(in srgb, var(--game-accent, ${currentAccent}) 16%, transparent)`,
+                color: `var(--game-accent, ${currentAccent})`,
+                boxShadow: `0 0 12px color-mix(in srgb, var(--game-accent, ${currentAccent}) 25%, transparent)`,
+              }}
+              title={t('common.resumeMatch')}
+              aria-label={`${t('common.liveMatch')} — ${t('common.resumeMatch')}`}
+            >
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span
+                  className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                  style={{ backgroundColor: `var(--game-accent, ${currentAccent})` }}
+                />
+                <span
+                  className="relative inline-flex rounded-full h-2 w-2"
+                  style={{ backgroundColor: `var(--game-accent, ${currentAccent})` }}
+                />
+              </span>
+              <span
+                className="font-stats uppercase text-[10px] font-black tracking-wider truncate"
+                dir={lang === 'ar' ? 'rtl' : 'ltr'}
+              >
+                {t('common.liveMatch')}
+              </span>
+            </Link>
+          )}
         </div>
 
         {/* ── RIGHT: Manager Name, Sound Toggle & Language Switcher on RIGHT in BOTH languages ── */}

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
@@ -36,7 +37,7 @@ export function ModalShell({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const maxWidthClass = {
     sm: 'max-w-sm',
@@ -45,7 +46,7 @@ export function ModalShell({
     xl: 'max-w-xl',
   }[maxWidth];
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -89,6 +90,7 @@ export function ModalShell({
 
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

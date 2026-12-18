@@ -106,22 +106,22 @@ export function ActiveMatchBanner() {
     <aside
       data-game={activeMatch.type}
       aria-label={t('home.activeMatch.badge')}
-      className="animate-fade-in w-full rounded-2xl border border-game-accent/30 bg-gradient-to-r from-game-accent/10 via-surface-2/90 to-surface/95 p-3.5 sm:p-4 shadow-[0_8px_24px_-6px_var(--et-shade-60),0_0_20px_-4px_var(--game-glow)] backdrop-blur-md transition-all select-none"
+      className="animate-fade-in w-full rounded-2xl border border-game-accent/30 bg-gradient-to-r from-game-accent/10 via-surface-2/90 to-surface/95 p-2.5 sm:p-4 shadow-[0_8px_24px_-6px_var(--et-shade-60),0_0_20px_-4px_var(--game-glow)] backdrop-blur-md transition-all select-none"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+      <div className="flex items-center justify-between gap-2 sm:gap-3.5">
         {/* Left side: Icon & Game Details */}
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-game-accent/40 bg-game-accent/15 text-game-accent shadow-[0_0_16px_-2px_var(--game-glow)]">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <div className="relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-game-accent/40 bg-game-accent/15 text-game-accent shadow-[0_0_16px_-2px_var(--game-glow)]">
             <span className="absolute -top-1 -end-1 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-game-accent opacity-75" />
               <span className="relative inline-flex rounded-full h-3 w-3 bg-game-accent" />
             </span>
-            <AppIcon icon={isSnipe ? Crosshair : isRank ? Ranking : Vault} size={22} weight="duotone" />
+            <AppIcon icon={isSnipe ? Crosshair : isRank ? Ranking : Vault} size={18} weight="duotone" className="sm:w-[22px] sm:h-[22px]" />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="rounded-full bg-game-accent/15 px-2 py-0.5 text-[10px] font-black uppercase text-game-accent tracking-wider">
+              <span className="rounded-full bg-game-accent/15 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase text-game-accent tracking-wider">
                 {t('home.activeMatch.badge')}
               </span>
               <span className="flex items-center gap-1 font-stats text-[11px] font-bold text-muted" dir="ltr">
@@ -130,7 +130,7 @@ export function ActiveMatchBanner() {
               </span>
             </div>
 
-            <h2 className="text-base font-bold text-foreground uppercase font-display tracking-wide truncate">
+            <h2 className="text-sm sm:text-base font-bold text-foreground uppercase font-display tracking-wide truncate">
               {title}
             </h2>
             <p className="text-xs text-muted font-medium truncate">{subtitle}</p>
@@ -138,26 +138,28 @@ export function ActiveMatchBanner() {
         </div>
 
         {/* Right side: Action Buttons */}
-        <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setConfirmAbandonOpen(true)}
             disabled={isLeaving}
-            className="btn-haptic flex items-center justify-center gap-1.5 rounded-xl border border-danger/30 bg-danger/10 hover:bg-danger/20 px-3 py-1.5 text-xs font-bold text-danger transition-all cursor-pointer shadow-sm disabled:opacity-50"
+            aria-label={t('home.activeMatch.leave')}
+            title={t('home.activeMatch.leave')}
+            className="btn-haptic flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl border border-danger/30 bg-danger/10 hover:bg-danger/20 h-8 w-8 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5 text-[10px] sm:text-xs font-bold text-danger transition-all cursor-pointer shadow-sm disabled:opacity-50"
           >
             {isLeaving ? (
               <CircleNotch className="h-3.5 w-3.5 animate-spin" />
             ) : (
               <AppIcon icon={Trash} size={14} weight="bold" />
             )}
-            <span>{t('home.activeMatch.leave')}</span>
+            <span className="hidden sm:inline">{t('home.activeMatch.leave')}</span>
           </button>
 
           <button
             type="button"
             onClick={handleResume}
             disabled={isLeaving}
-            className="btn-haptic group relative flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-game-accent-light via-game-accent to-game-accent-deep px-4 py-1.5 text-xs font-black text-game-on-accent shadow-[0_4px_16px_var(--game-glow),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer overflow-hidden border border-game-accent/60"
+            className="btn-haptic group relative flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl bg-gradient-to-b from-game-accent-light via-game-accent to-game-accent-deep px-2.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-black text-game-on-accent shadow-[0_4px_16px_var(--game-glow),inset_0_1px_0_rgba(255,255,255,0.65)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer overflow-hidden border border-game-accent/60"
           >
             <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out" />
             <AppIcon icon={Play} size={13} weight="fill" className="text-game-on-accent transition-transform group-hover:scale-110" />

@@ -291,10 +291,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     >
       {children}
 
-      {/* ── Standalone Top-Center Toast Pill (Below gameplay HUD header so it never covers scores/timer) ── */}
-      {toasts.length > 0 && !isHeaderActive && (
+      {/* ── Standalone Top-Center Toast Pill (Always on mobile when header is active; everywhere when header is hidden) ── */}
+      {toasts.length > 0 && (
         <div
-          className="fixed top-[calc(env(safe-area-inset-top,0px)+4.25rem)] inset-x-0 z-[100] flex flex-col items-center pointer-events-none select-none px-3 gap-1.5"
+          className={cn(
+            'fixed inset-x-0 z-[100] flex flex-col items-center pointer-events-none select-none px-3 gap-1.5',
+            isHeaderActive
+              ? 'sm:hidden top-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+3.75rem)]'
+              : 'top-[calc(env(safe-area-inset-top,0px)+4.25rem)]',
+          )}
         >
           {toasts.map((t) => (
             <div
@@ -302,21 +307,24 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               role={t.variant === 'error' ? 'alert' : 'status'}
               aria-live={t.variant === 'error' ? 'assertive' : 'polite'}
               className={cn(
-                'pointer-events-auto animate-slide-down flex max-w-sm sm:max-w-md items-center gap-2.5 rounded-2xl border px-3 py-2 backdrop-blur-2xl transition-all',
+                'pointer-events-auto animate-slide-down flex w-full max-w-sm sm:max-w-md items-center gap-2.5 rounded-2xl border px-3 py-2.5 sm:py-2 bg-surface/95 backdrop-blur-2xl shadow-[var(--et-shadow-elev-2)] transition-all',
                 variantStyles[t.variant],
               )}
             >
               {variantIcons[t.variant]}
-              <p className="flex-1 line-clamp-2 text-xs leading-snug font-bold text-foreground">
+              <p
+                dir="auto"
+                className="min-w-0 flex-1 line-clamp-3 break-words text-[13px] sm:text-xs leading-snug font-bold text-foreground"
+              >
                 {t.message}
               </p>
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                className="text-foreground/60 hover:text-foreground shrink-0 p-1 rounded-full transition-colors cursor-pointer"
+                className="text-foreground/70 hover:text-foreground shrink-0 flex h-7 w-7 items-center justify-center rounded-full transition-colors cursor-pointer"
                 aria-label="Dismiss toast"
               >
-                <AppIcon icon={X} size={13} weight="bold" />
+                <AppIcon icon={X} size={14} weight="bold" />
               </button>
             </div>
           ))}

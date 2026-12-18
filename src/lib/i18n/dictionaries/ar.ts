@@ -33,8 +33,8 @@ export const ar: TranslationDictionary = {
   nav: {
     arena: 'الملعب',
     snipe: 'سنايب',
-    rank: 'رتّب',
-    bank: 'أمّنها',
+    rank: 'رتب',
+    bank: 'بنك',
     create: 'اعمل ماتش',
     join: 'ادخل بالكود',
     rematch: 'ماتش تاني',
@@ -66,7 +66,7 @@ export const ar: TranslationDictionary = {
     },
     rankCard: {
       tag: 'مود الترتيب',
-      title: 'رتّب',
+      title: 'رتب',
       subtitle: 'تحدي الأرقام والتاريخ',
       desc: 'رتب 5 أندية أو أساطير أو بطولات حسب الأرقام والإحصائيات الرسمية.',
       previewTitle: 'مثال: رتّب الأكثر تتويجاً بدوري الأبطال',
@@ -83,16 +83,16 @@ export const ar: TranslationDictionary = {
     },
     bankCard: {
       tag: 'مود 4',
-      title: 'أمّنها',
+      title: 'بنك',
       subtitle: 'ضاعف نقاطك أو أمّنها',
       desc: 'سلسلة معلومات كروية سريعة: كل إجابة صحيحة بتضاعف نقاطك (1 ← 2 ← 4 ← 8...). أمّن رصيدك قبل أي غلطة تصفّر السلسلة!',
       ladderPill: '1 ← 2 ← 4 ← 8 مضاعف',
-      timer90s: 'تحدي أمّنها / 12 سؤال',
+      timer90s: 'تحدي بنك / 12 سؤال',
       timer90sSub: 'اختبار سرعة وأعصاب',
-      playSolo: 'أمّنها فردي',
+      playSolo: 'بنك فردي',
       playDuel: 'ماتش سريع 1 ضد 1',
       createRoom: 'اعمل روم خاصة',
-      hubLink: 'صالة أمّنها',
+      hubLink: 'صالة بنك',
     },
     play1v1: 'ماتش 1v1',
     databaseStat: {
@@ -112,7 +112,7 @@ export const ar: TranslationDictionary = {
     activeMatch: {
       badge: 'مباراة جارية حالياً',
       snipeTitle: 'مزاد سنايب السري',
-      rankTitle: 'تحدي رتّب الكروي',
+      rankTitle: 'تحدي رتب الكروي',
       waitingRival: 'في انتظار انضمام المنافس...',
       inProgress: 'الماتش شغال — دورك ومشاركتك مستمرة!',
       roundProgress: 'الجولة {current} من {total}',
@@ -136,11 +136,11 @@ export const ar: TranslationDictionary = {
       tagline: 'زايد بسريّة في المزادات وتعاقد مع أساطير كرة القدم في فريقك.',
     },
     rank: {
-      title: 'رنك',
+      title: 'رتب',
       tagline: 'تحدى معرفتك الكروية ورتب اللاعبين حسب الإحصائيات الرسمية.',
     },
     bank: {
-      title: 'أمّنها',
+      title: 'بنك',
       tagline: 'ضاعف نقاطك مع كل إجابة صحيحة، وأمّن رصيدك قبل أن تخسره.',
     },
   },
@@ -277,7 +277,7 @@ export const ar: TranslationDictionary = {
     },
   },
   rank: {
-    hubTitle: 'تحدي رتّب',
+    hubTitle: 'تحدي رتب',
     hubSubtitle: 'رتب 5 أندية أو أساطير أو بطولات حسب الأرقام والإحصائيات الرسمية.',
     hubBadge: 'أرقام وإحصائيات رسمية',
     soloTab: 'لعب فردي',
@@ -414,8 +414,8 @@ export const ar: TranslationDictionary = {
     },
   },
   bank: {
-    title: 'أمّنها',
-    badge: 'أمّنها (BANK IT)',
+    title: 'بنك',
+    badge: 'بنك (BANK IT)',
     subtitle: 'تحدي معلومات الكورة ومضاعفة النقاط',
     heroDesc:
       'سلسلة معلومات كروية: ضاعف نقاطك مع كل إجابة صحيحة (1 ← 2 ← 4 ← 8 ← 16...). اضغط «أمّن نقاطك» في أي وقت لتضيفها إلى رصيدك الدائم، أو خاطر بالسؤال التالي. إجابة خاطئة أو تخطي السؤال يصفّر النقاط المعلّقة!',
@@ -435,7 +435,7 @@ export const ar: TranslationDictionary = {
       questions12: '🎯 12 سؤال',
       doubling2x: '🔥 مضاعفة 2x',
       queueCount: '{count} منافس في الانتظار',
-      howToPlay: 'إزاي تلعب أمّنها؟',
+      howToPlay: 'إزاي تلعب بنك؟',
       radarTitle: 'رادار المطابقة السريعة',
       radarDesc: 'مطابقة فورية مع منافس لايف على نفس الملعب.',
       findOpponent: 'ابحث عن منافس',
@@ -532,7 +532,7 @@ export const ar: TranslationDictionary = {
       highestStreak: 'أطول سلسلة',
       tierAchieved: 'التصنيف المحقق',
       rematch: 'ماتش تاني',
-      backToHub: 'صالة أمّنها',
+      backToHub: 'صالة بنك',
       home: 'الملعب الرئيسي',
     },
     tiers: {
@@ -625,7 +625,7 @@ export const ar: TranslationDictionary = {
   },
   bankHub: {
     badge: 'تحدي كروي عالي المخاطر',
-    title: 'أمّنها',
+    title: 'بنك',
     description: 'أجب إجابات متتالية لمضاعفة نقاطك،\nثم أمّن رصيدك قبل أن تخسره بخطأ واحد.',
     liveLabel: 'مباشر',
     liveSuffix: 'في الانتظار',
@@ -655,7 +655,7 @@ export const ar: TranslationDictionary = {
       highestStreak: 'سلسلة x{streak}',
     },
     sheet: {
-      title: 'طريقة لعب أمّنها',
+      title: 'طريقة لعب بنك',
       subtitle: 'خاطر لمضاعفة رصيدك أو أمّن نقاطك قبل أن تخسرها.',
       ladderTitle: 'سلم مضاعفة النقاط',
       ladderDesc: 'كل إجابة صحيحة تضاعف رصيدك الحالي وصولاً إلى 2,048 نقطة.',
