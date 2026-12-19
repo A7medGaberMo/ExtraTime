@@ -362,7 +362,7 @@ export function PlayerCard({
                 {/* POSITION BADGE */}
                 <span
                   className={cn(
-                    'flex shrink-0 items-center justify-center rounded border border-white/15 bg-white/10 leading-none text-white uppercase font-stats',
+                    'flex shrink-0 items-center justify-center rounded border border-white/15 bg-white/10 leading-none text-white uppercase font-card',
                     scaleMap.posBadge,
                   )}
                 >

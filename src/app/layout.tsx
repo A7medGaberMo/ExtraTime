@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import {
   Alexandria,
   Barlow_Condensed,
+  Barlow_Semi_Condensed,
   IBM_Plex_Sans_Arabic,
   Plus_Jakarta_Sans,
 } from 'next/font/google';
@@ -17,6 +18,13 @@ const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--font-barlow-condensed',
+  display: 'swap',
+});
+
+const barlowSemiCondensed = Barlow_Semi_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-barlow-semi',
   display: 'swap',
 });
 
@@ -160,7 +168,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`dark ${barlowCondensed.variable} ${plusJakarta.variable} ${alexandria.variable} ${ibmPlexArabic.variable}`}
+      className={`dark ${barlowCondensed.variable} ${barlowSemiCondensed.variable} ${plusJakarta.variable} ${alexandria.variable} ${ibmPlexArabic.variable}`}
     >
       <head>
         <script

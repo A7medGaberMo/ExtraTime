@@ -108,7 +108,7 @@ export function ActiveMatchBanner() {
     <aside
       data-game={activeMatch.type}
       aria-label={t('home.activeMatch.badge')}
-      className="animate-fade-in w-full rounded-[1.125rem] sm:rounded-2xl border border-game-accent/35 bg-gradient-to-r rtl:bg-gradient-to-l from-game-accent/12 via-surface-2/92 to-surface/95 px-3 py-2 sm:px-4 sm:py-2.5 shadow-[0_8px_24px_-6px_var(--et-shade-60),0_0_20px_-4px_var(--game-glow)] backdrop-blur-md transition-all select-none"
+      className="animate-fade-in w-full rounded-[1.25rem] sm:rounded-2xl border border-game-accent/35 bg-gradient-to-r rtl:bg-gradient-to-l from-game-accent/12 via-surface-2/92 to-surface/95 px-3 py-2.5 sm:px-5 sm:py-3 shadow-[0_8px_24px_-6px_var(--et-shade-60),0_0_20px_-4px_var(--game-glow)] backdrop-blur-md transition-all select-none"
     >
       <div className="flex items-center justify-between gap-2 sm:gap-3">
         {/* Left side: Icon & Game Details */}

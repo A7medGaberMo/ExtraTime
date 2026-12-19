@@ -124,16 +124,23 @@ textarea {
   letter-spacing: -0.01em;
 }
 
-/* ═══════════════════ FUT CARD TYPOGRAPHY ═══════════════════ */
+/* ═══════════════════ FUT CARD TYPOGRAPHY (Barlow Semi Condensed — subtle athletic DIN) ═══════════════════ */
 .font-card {
-  font-family: var(--font-ui);
-  font-weight: 600;
+  font-family: var(--font-barlow-semi), var(--font-alexandria), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .font-card-num {
-  font-family: var(--font-ui);
-  font-weight: 700;
+  font-family: var(--font-barlow-semi), var(--font-ui), system-ui, sans-serif;
+  font-weight: 800;
   font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+html[dir='rtl'] .font-card,
+html[dir='rtl'] h3.font-card {
+  font-family: var(--font-barlow-semi), var(--font-alexandria), system-ui, sans-serif;
 }
 
 /* ═══════════════════ DISPLAY HEADINGS ═══════════════════ */
@@ -518,7 +525,271 @@ html[dir='rtl'] :is(.font-stats, .font-display-number, .tabular-nums),
   animation: ctaShineSweep 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* ═══ Home Card Showcase Innovative Animations (GPU-composited) ═══ */
+@keyframes etCardDealCenter {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(14px) rotateY(-14deg) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateY(0deg) scale(1);
+  }
+}
 
+@keyframes etCardFanLeft {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateX(24px) translateY(10px) rotate(0deg) rotateY(0deg) scale(0.82);
+  }
+  100% {
+    opacity: 0.82;
+    transform: perspective(900px) translateX(0) translateY(0) rotate(-9deg) rotateY(14deg) scale(1);
+  }
+}
+
+@keyframes etCardFanRight {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateX(-24px) translateY(10px) rotate(0deg) rotateY(0deg) scale(0.82);
+  }
+  100% {
+    opacity: 0.82;
+    transform: perspective(900px) translateX(0) translateY(0) rotate(9deg) rotateY(-14deg) scale(1);
+  }
+}
+
+@keyframes etCardLevitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes etHoloSheen {
+  0%, 18% {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  38% {
+    opacity: 0.7;
+  }
+  58%, 100% {
+    opacity: 0;
+    transform: translateX(180%) skewX(-22deg);
+  }
+}
+
+@keyframes etRowCascade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes etBarFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes etBankLockIn {
+  0%, 55% {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+  }
+  75% {
+    transform: scale(1.025);
+  }
+  100% {
+    background-color: color-mix(in srgb, var(--game-accent) 20%, transparent);
+    border-color: color-mix(in srgb, var(--game-accent) 60%, transparent);
+    box-shadow: 0 0 16px -4px var(--game-glow);
+    transform: scale(1);
+  }
+}
+
+@keyframes etBankBoltPop {
+  0%, 62% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-18deg);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1.2) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.et-card-deal-center {
+  animation: etCardDealCenter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.et-card-fan-left {
+  animation: etCardFanLeft 680ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.et-card-fan-right {
+  animation: etCardFanRight 680ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.et-card-levitate {
+  animation: etCardLevitate 4.2s ease-in-out 650ms infinite;
+}
+
+.et-holo-sheen {
+  animation: etHoloSheen 3.6s cubic-bezier(0.4, 0, 0.2, 1) 300ms infinite;
+}
+
+.et-row-cascade {
+  animation: etRowCascade 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.et-bar-fill {
+  transform-origin: left center;
+  animation: etBarFill 750ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+[dir='rtl'] .et-bar-fill {
+  transform-origin: right center;
+}
+
+.et-bank-lockin {
+  animation: etBankLockIn 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.et-bank-bolt-pop {
+  animation: etBankBoltPop 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Home mobile showcase height-aware adaptation (prevents partial clipping on short screens or when ActiveMatchBanner is visible) */
+.home-game-card {
+  isolation: isolate;
+  will-change: flex-grow, border-color, box-shadow;
+}
+
+.home-game-card[aria-expanded='false'] {
+  transition-property: flex-grow, height, transform, background-color, border-color, box-shadow;
+}
+
+.home-game-card[aria-expanded='false']:hover,
+.home-game-card[aria-expanded='false']:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -18px var(--game-glow);
+}
+
+.home-game-card[aria-expanded='true']::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    color-mix(in srgb, var(--game-accent) 8%, transparent) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  animation: homeCardShimmer 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+.home-game-card[aria-expanded='true'] .home-game-card-content {
+  animation: homeCardReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-game-card[aria-expanded='true'] .home-game-card-glow {
+  animation: homeCardGlow 900ms ease-out both;
+}
+
+@keyframes homeCardReveal {
+  from {
+    opacity: 0.72;
+    filter: blur(3px);
+    transform: translateY(14px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes homeCardShimmer {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes homeCardGlow {
+  0% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-game-card,
+  .home-game-card::after,
+  .home-game-card .home-game-card-content,
+  .home-game-card .home-game-card-glow {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-showcase-slot {
+    container: home-showcase / size;
+  }
+
+  @container home-showcase (max-height: 156px) {
+    .home-rank-row-3 {
+      display: none;
+    }
+  }
+
+  @container home-showcase (max-height: 138px) {
+    .home-snipe-deck {
+      transform: scale(0.84);
+      transform-origin: center;
+    }
+  }
+
+  @container home-showcase (max-height: 122px) {
+    .home-bank-options {
+      display: none;
+    }
+  }
+
+  @container home-showcase (max-height: 92px) {
+    .home-showcase-inner {
+      display: none;
+    }
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
