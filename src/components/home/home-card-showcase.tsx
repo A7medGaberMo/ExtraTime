@@ -1,7 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { DotsSixVertical, Lightning, SortDescending, Vault } from '@phosphor-icons/react';
+import {
+  CheckCircle,
+  Detective,
+  DotsSixVertical,
+  Lightning,
+  Prohibit,
+  SortDescending,
+  Vault,
+} from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
 import { PlayerCard } from '@/components/shared/player-card';
 import { RankEntityAvatar } from '@/components/rank/rank-entity-avatar';
@@ -9,6 +17,7 @@ import {
   SNIPE_TOP_TIER_POOL,
   RANK_SHOWCASE_POOL,
   BANK_SHOWCASE_POOL,
+  FAKE_SHOWCASE_POOL,
   shuffleArray,
 } from '@/components/home/home-showcase-data';
 import type { GameId } from '@/config/games';
@@ -33,6 +42,7 @@ export function HomeCardShowcase({ mode, isActive, isRTL }: HomeCardShowcaseProp
   const [snipeDeck, setSnipeDeck] = useState(SNIPE_TOP_TIER_POOL);
   const [rankDeck, setRankDeck] = useState(RANK_SHOWCASE_POOL);
   const [bankDeck, setBankDeck] = useState(BANK_SHOWCASE_POOL);
+  const [fakeDeck, setFakeDeck] = useState(FAKE_SHOWCASE_POOL);
   const [index, setIndex] = useState(0);
 
   // Auto-shuffle all decks client-side after mount (SSR-safe, 0 server reads)
@@ -41,6 +51,7 @@ export function HomeCardShowcase({ mode, isActive, isRTL }: HomeCardShowcaseProp
       setSnipeDeck(shuffleArray(SNIPE_TOP_TIER_POOL));
       setRankDeck(shuffleArray(RANK_SHOWCASE_POOL));
       setBankDeck(shuffleArray(BANK_SHOWCASE_POOL));
+      setFakeDeck(shuffleArray(FAKE_SHOWCASE_POOL));
     });
     return () => cancelAnimationFrame(rafId);
   }, []);
@@ -50,7 +61,9 @@ export function HomeCardShowcase({ mode, isActive, isRTL }: HomeCardShowcaseProp
       ? Math.max(1, Math.floor(snipeDeck.length / 3))
       : mode === 'rank'
         ? rankDeck.length
-        : bankDeck.length;
+        : mode === 'fake'
+          ? fakeDeck.length
+          : bankDeck.length;
 
   // Auto-cycle and automatically reshuffle when a full cycle completes (0 server reads)
   useEffect(() => {
@@ -66,6 +79,8 @@ export function HomeCardShowcase({ mode, isActive, isRTL }: HomeCardShowcaseProp
             setSnipeDeck(shuffleArray(SNIPE_TOP_TIER_POOL));
           } else if (mode === 'rank') {
             setRankDeck(shuffleArray(RANK_SHOWCASE_POOL));
+          } else if (mode === 'fake') {
+            setFakeDeck(shuffleArray(FAKE_SHOWCASE_POOL));
           } else {
             setBankDeck(shuffleArray(BANK_SHOWCASE_POOL));
           }
@@ -212,6 +227,84 @@ export function HomeCardShowcase({ mode, isActive, isRTL }: HomeCardShowcaseProp
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'fake') {
+    const activeIdx = index % fakeDeck.length;
+    const preview = fakeDeck[activeIdx];
+
+    return (
+      <div
+        aria-hidden="true"
+        className="home-showcase-inner w-full max-w-[290px] sm:max-w-[320px] xl:max-w-[340px] mx-auto lg:mx-0 shrink-0 select-none my-auto pointer-events-none"
+      >
+        <div
+          key={preview.id}
+          className="relative rounded-2xl border border-game-accent/35 bg-black/48 backdrop-blur-md p-2.5 sm:p-3.5 shadow-[0_14px_32px_-10px_var(--et-shade-80),0_0_24px_-8px_var(--game-glow)] overflow-hidden"
+        >
+          <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-game-accent/60 to-transparent" />
+
+          {/* Rule header + 9 SAFE / 3 FAKE counter (zero hints on individual cards) */}
+          <div className="et-row-cascade flex items-center justify-between gap-2 mb-1.5 sm:mb-2.5">
+            <span className="text-[11px] sm:text-xs font-bold text-foreground truncate">
+              {isRTL ? preview.ruleAr : preview.ruleEn}
+            </span>
+            <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-danger/15 border border-danger/40 px-2 py-0.5 text-[9px] font-black font-stats uppercase text-danger">
+              <AppIcon icon={Detective} size={11} weight="bold" />
+              {isRTL ? '3 فيك' : '3 FAKE'}
+            </span>
+          </div>
+
+          {/* 3x2 shared deduction board preview — 2nd row gracefully hides on short containers */}
+          <div className="grid grid-cols-3 gap-1 sm:gap-1.5">
+            {preview.cards.map((card, idx) => {
+              const isSafe = card.state === 'safe';
+              const isFake = card.state === 'fake';
+              return (
+                <div
+                  key={`${preview.id}-${card.id}`}
+                  style={{ animationDelay: `${70 + idx * 60}ms` }}
+                  className={cn(
+                    'et-row-cascade relative overflow-hidden flex items-center gap-1.5 rounded-xl border px-1.5 py-1 sm:px-2 sm:py-1.5 min-w-0',
+                    idx >= 3 && 'home-fake-row-2',
+                    isSafe && 'bg-success/12 border-success/40',
+                    isFake && 'et-fake-redcard',
+                    !isSafe && !isFake && 'bg-white/[0.03] border-white/10',
+                  )}
+                >
+                  <div className="shrink-0 scale-75 -m-1.5">
+                    <RankEntityAvatar
+                      media={card.media}
+                      name={isRTL ? card.nameAr : card.nameEn}
+                      size="sm"
+                    />
+                  </div>
+                  <span className="text-[10px] sm:text-[11px] font-bold text-foreground truncate flex-1">
+                    {isRTL ? card.nameAr : card.nameEn}
+                  </span>
+                  {isSafe && (
+                    <AppIcon
+                      icon={CheckCircle}
+                      size={12}
+                      weight="fill"
+                      className="shrink-0 text-success"
+                    />
+                  )}
+                  {isFake && (
+                    <AppIcon
+                      icon={Prohibit}
+                      size={12}
+                      weight="bold"
+                      className="et-bank-bolt-pop shrink-0 text-danger"
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -35,6 +35,7 @@ export const ar: TranslationDictionary = {
     snipe: 'سنايب',
     rank: 'رتب',
     bank: 'بنك',
+    fake: 'فيك',
     create: 'اعمل ماتش',
     join: 'ادخل بالكود',
     rematch: 'ماتش تاني',
@@ -142,6 +143,10 @@ export const ar: TranslationDictionary = {
     bank: {
       title: 'بنك',
       tagline: 'ضاعف نقاطك مع كل إجابة صحيحة، وأمّن رصيدك قبل أن تخسره.',
+    },
+    fake: {
+      title: 'فيك',
+      tagline: 'اكشف النجوم السليمة على بورد مشترك وتفادَ الفخاخ قبل الكارت الأحمر.',
     },
   },
   createRoom: {

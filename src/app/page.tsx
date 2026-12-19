@@ -7,6 +7,7 @@ import { api } from '../../convex/_generated/api';
 import { useToast } from '@/components/shared/toast';
 import { HomeLobby } from '@/components/home/home-lobby';
 import type { GameModeId } from '@/components/home/home-lobby';
+import { GAMES } from '@/config/games';
 import { ModalShell } from '@/components/ui/modal-shell';
 import { TextInput } from '@/components/ui/text-input';
 import { Button } from '@/components/ui/button';
@@ -56,6 +57,7 @@ export default function HomePage() {
   const waitingBank = bankQueueSummary?.waitingCount ?? 0;
 
   function triggerActionWithName(mode: GameModeId, variant: 'solo' | 'public' = 'public') {
+    if (GAMES[mode]?.comingSoon) return;
     const saved = localStorage.getItem('extratime_guestName');
     const action: HomeAction = { mode, variant };
     if (saved) {

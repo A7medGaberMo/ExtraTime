@@ -33,6 +33,7 @@ export const en = {
     snipe: 'Snipe',
     rank: 'Rank',
     bank: 'Bank It',
+    fake: 'Fake',
     create: 'Create',
     join: 'Join',
     rematch: 'Rematch',
@@ -140,6 +141,10 @@ export const en = {
     bank: {
       title: 'Bank',
       tagline: 'A trivia streak to risk it all or bank your points.',
+    },
+    fake: {
+      title: 'Fake',
+      tagline: 'Clear safe stars on a shared board before one Fake triggers a Red Card.',
     },
   },
   createRoom: {

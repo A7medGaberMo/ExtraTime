@@ -231,6 +231,17 @@
   --game-on-accent: #05070b;
 }
 
+[data-game='fake'] {
+  --game-accent: #c084fc; /* ultraviolet */
+  --game-accent-light: #e9d5ff;
+  --game-accent-deep: #9333ea;
+  --game-grad-from: #9333ea;
+  --game-grad-to: #3b0764;
+  --game-glow: rgba(192, 132, 252, 0.28);
+  --game-tint: rgba(192, 132, 252, 0.12);
+  --game-on-accent: #05070b;
+}
+
 /* ── LAYER 3 · SEMANTIC TOKENS (built from Layers 1 & 2) ─────────────────
    Declared once; the element that carries data-game re-computes them from
    its own --game-* values, so every descendant resolves the nearest scope.

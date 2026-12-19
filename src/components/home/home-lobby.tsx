@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useI18n } from '@/lib/i18n';
 import Link from 'next/link';
-import { Plus, SignIn, ArrowRight, Database, Ranking, Vault } from '@phosphor-icons/react';
+import { Plus, SignIn, ArrowRight, Database, LockSimple, Ranking, Vault } from '@phosphor-icons/react';
 import { AppIcon } from '@/components/ui/app-icon';
 import { ActiveMatchBanner } from '@/components/shared/active-match-banner';
 import { ErrorBoundary } from '@/components/shared/error-boundary';
@@ -14,11 +14,7 @@ import { cn } from '@/lib/utils';
 export type GameModeId = GameId;
 
 interface HomeLobbyProps {
-  queueCounts: {
-    snipe: number;
-    rank: number;
-    bank: number;
-  };
+  queueCounts: Partial<Record<GameModeId, number>>;
   onPlayMode: (mode: GameModeId, variant?: 'solo' | 'public') => void;
   loading?: boolean;
 }
@@ -72,9 +68,10 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
       <h1 className="sr-only">ExtraTime - {t('home.heroBadge')}</h1>
 
       {/* Main Accordion Container (The Cards) — strict 0-scroll full-height spatial rhythm */}
-      <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+3.5rem)] sm:pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+4.5rem)] pb-2.5 sm:pb-6 flex flex-col lg:flex-row gap-2 sm:gap-4 relative z-10">
+      <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+3.5rem)] sm:pt-[calc(max(0.5rem,env(safe-area-inset-top,0.5rem))+4.5rem)] pb-2 sm:pb-6 flex flex-col lg:flex-row gap-1.5 sm:gap-3.5 relative z-10">
         {HOME_GAMES.map((modeDef) => {
           const isActive = activeMode === modeDef.id;
+          const isComingSoon = Boolean(modeDef.comingSoon);
           const qc = queueCounts[modeDef.id] || 0;
           const ModeIcon = modeDef.icon;
 
@@ -93,10 +90,10 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                 }
               }}
               className={cn(
-                  "home-game-card group relative overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem] border transition-all duration-700 ease-[cubic-bezier(0.2,1,0.2,1)] motion-reduce:transition-none flex flex-col lg:flex-row focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-game-accent",
+                  "home-game-card group relative overflow-hidden rounded-[1.35rem] sm:rounded-[2.5rem] border transition-all duration-700 ease-[cubic-bezier(0.2,1,0.2,1)] motion-reduce:transition-none flex flex-col lg:flex-row focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-game-accent",
                 isActive
-                  ? "flex-1 min-h-0 lg:flex-[5] bg-surface shadow-[0_20px_50px_-12px_var(--et-shade-80),0_0_32px_-8px_var(--game-glow)] border-game-accent/55 cursor-default"
-                  : "flex-none h-12 sm:h-14 lg:flex-1 lg:h-auto bg-white/[0.025] border-white/10 hover:bg-white/[0.055] hover:border-game-accent/40 cursor-pointer"
+                  ? "flex-1 min-h-0 lg:flex-[5.5] bg-surface shadow-[0_20px_50px_-12px_var(--et-shade-80),0_0_32px_-8px_var(--game-glow)] border-game-accent/55 cursor-default"
+                  : "flex-none h-10.5 sm:h-13 lg:flex-1 lg:h-auto bg-white/[0.025] border-white/10 hover:bg-white/[0.055] hover:border-game-accent/40 cursor-pointer"
               )}
             >
               {/* Background Glow — game gradient from this card's own data-game scope */}
@@ -121,23 +118,31 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
               <div
                 aria-hidden={isActive}
                 className={cn(
-                  "absolute inset-0 flex flex-row lg:flex-col items-center justify-center gap-3 lg:gap-4 p-3 sm:p-4 transition-all duration-500 motion-reduce:transition-none",
+                  "absolute inset-0 flex flex-row lg:flex-col items-center justify-center gap-2.5 lg:gap-3.5 px-3 py-2 sm:p-4 transition-all duration-500 motion-reduce:transition-none",
                   isActive
                     ? "opacity-0 scale-95 pointer-events-none"
                     : "opacity-100 scale-100 delay-100"
                 )}
               >
-                <AppIcon icon={ModeIcon} size={22} className="shrink-0 text-muted group-hover:text-game-accent transition-colors lg:w-7 lg:h-7" />
+                <AppIcon icon={ModeIcon} size={20} className="shrink-0 text-muted group-hover:text-game-accent transition-colors lg:w-7 lg:h-7" />
                 <span className="text-xs sm:text-sm font-black tracking-[0.2em] rtl:tracking-normal uppercase text-muted group-hover:text-foreground lg:[writing-mode:vertical-rl] lg:rotate-180 whitespace-nowrap transition-colors">
                   {t(modeDef.titleKey)}
                 </span>
+                {isComingSoon && (
+                  <AppIcon
+                    icon={LockSimple}
+                    size={13}
+                    weight="fill"
+                    className="shrink-0 text-game-accent/80"
+                  />
+                )}
               </div>
 
               {/* Active State Content */}
                 <div
                 aria-hidden={!isActive}
                 className={cn(
-                  "home-game-card-content relative flex flex-col justify-between gap-2.5 sm:gap-5 lg:gap-4 h-full min-h-0 w-full p-4 sm:p-8 lg:p-10 xl:p-12 transition-all duration-700 motion-reduce:transition-none",
+                  "home-game-card-content relative flex flex-col justify-between gap-2 sm:gap-5 lg:gap-4 h-full min-h-0 w-full p-3.5 sm:p-8 lg:p-10 xl:p-12 transition-all duration-700 motion-reduce:transition-none",
                   isActive
                     ? "opacity-100 translate-y-0 lg:translate-x-0 delay-150"
                     : "opacity-0 translate-y-8 lg:translate-y-0 lg:translate-x-8 pointer-events-none absolute inset-0"
@@ -162,32 +167,48 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                   )}
                 >
                   <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                    <div className="flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-game-accent/12 backdrop-blur-md border border-game-accent/35 shadow-lg text-game-accent shrink-0">
-                      <AppIcon icon={ModeIcon} size={20} weight="duotone" className="sm:w-8 sm:h-8" />
+                    <div className="flex items-center justify-center w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-game-accent/12 backdrop-blur-md border border-game-accent/35 shadow-lg text-game-accent shrink-0">
+                      <AppIcon icon={ModeIcon} size={19} weight="duotone" className="sm:w-8 sm:h-8" />
                     </div>
-                    <div className="flex items-center gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 sm:px-4 sm:py-2 min-w-0">
-                      <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-game-accent animate-pulse" />
-                      <span className="text-[10px] sm:text-xs font-bold tracking-[0.1em] sm:tracking-[0.18em] rtl:tracking-normal uppercase text-foreground font-stats whitespace-nowrap truncate">
-                        {qc} {isRTL ? 'في الانتظار' : 'Waiting'}
-                      </span>
-                    </div>
+                    {!isComingSoon && (
+                      <div className="flex items-center gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 sm:px-4 sm:py-2 min-w-0">
+                        <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-game-accent animate-pulse" />
+                        <span className="text-[10px] sm:text-xs font-bold tracking-[0.1em] sm:tracking-[0.18em] rtl:tracking-normal uppercase text-foreground font-stats whitespace-nowrap truncate">
+                          {qc} {isRTL ? 'في الانتظار' : 'Waiting'}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Hub Link Arrow Button */}
-                  <Link
-                    href={modeDef.href}
-                    onClick={(e) => e.stopPropagation()}
-                    tabIndex={isActive ? 0 : -1}
-                    aria-label={isRTL ? `الانتقال إلى صالة ${t(modeDef.titleKey)}` : `Go to ${t(modeDef.titleKey)} Hub`}
-                    className="btn-haptic shrink-0 flex items-center gap-1.5 sm:gap-2 ps-2.5 pe-1.5 py-1 sm:ps-3.5 sm:pe-2 sm:py-1.5 min-h-8 rounded-full bg-white/6 hover:bg-white/15 border border-white/15 hover:border-game-accent/60 text-white/90 hover:text-foreground transition-all backdrop-blur-md group/hub text-[11px] sm:text-xs font-semibold shadow-sm"
-                  >
-                    <span className="inline font-stats uppercase tracking-wider rtl:tracking-normal text-[10px] sm:text-[11px] whitespace-nowrap">
-                      {isRTL ? 'صالة اللعبة' : 'Hub'}
+                  {/* Hub Link Arrow Button (or Locked Badge for Coming Soon modes) */}
+                  {isComingSoon ? (
+                    <span
+                      aria-label={isRTL ? `صالة ${t(modeDef.titleKey)} مغلقة — قريباً` : `${t(modeDef.titleKey)} Hub locked — Coming soon`}
+                      className="shrink-0 flex items-center gap-1.5 sm:gap-2 ps-2.5 pe-2 py-1 sm:ps-3.5 sm:pe-2.5 sm:py-1.5 min-h-8 rounded-full bg-white/5 border border-white/12 text-muted backdrop-blur-md text-[11px] sm:text-xs font-semibold select-none"
+                    >
+                      <span className="inline font-stats uppercase tracking-wider rtl:tracking-normal text-[10px] sm:text-[11px] whitespace-nowrap">
+                        {isRTL ? 'قريباً' : 'Soon'}
+                      </span>
+                      <span className="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-white/8 text-game-accent">
+                        <AppIcon icon={LockSimple} size={12} weight="fill" />
+                      </span>
                     </span>
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 group-hover/hub:bg-game-accent group-hover/hub:text-canvas transition-colors">
-                      <AppIcon icon={ArrowRight} size={13} weight="bold" className="transition-transform group-hover/hub:translate-x-0.5 rtl:group-hover/hub:-translate-x-0.5" />
-                    </div>
-                  </Link>
+                  ) : (
+                    <Link
+                      href={modeDef.href}
+                      onClick={(e) => e.stopPropagation()}
+                      tabIndex={isActive ? 0 : -1}
+                      aria-label={isRTL ? `الانتقال إلى صالة ${t(modeDef.titleKey)}` : `Go to ${t(modeDef.titleKey)} Hub`}
+                      className="btn-haptic shrink-0 flex items-center gap-1.5 sm:gap-2 ps-2.5 pe-1.5 py-1 sm:ps-3.5 sm:pe-2 sm:py-1.5 min-h-8 rounded-full bg-white/6 hover:bg-white/15 border border-white/15 hover:border-game-accent/60 text-white/90 hover:text-foreground transition-all backdrop-blur-md group/hub text-[11px] sm:text-xs font-semibold shadow-sm"
+                    >
+                      <span className="inline font-stats uppercase tracking-wider rtl:tracking-normal text-[10px] sm:text-[11px] whitespace-nowrap">
+                        {isRTL ? 'صالة اللعبة' : 'Hub'}
+                      </span>
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 group-hover/hub:bg-game-accent group-hover/hub:text-canvas transition-colors">
+                        <AppIcon icon={ArrowRight} size={13} weight="bold" className="transition-transform group-hover/hub:translate-x-0.5 rtl:group-hover/hub:-translate-x-0.5" />
+                      </div>
+                    </Link>
+                  )}
                 </div>
 
                 {/* Middle Body: Title & Tagline + Zero-Read Static Card Displayer */}
@@ -227,7 +248,40 @@ export function HomeLobby({ queueCounts, onPlayMode, loading }: HomeLobbyProps) 
                       : "grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center"
                   )}
                 >
-                  {modeDef.id === 'snipe' ? (
+                  {isComingSoon ? (
+                    <>
+                      <button
+                        type="button"
+                        tabIndex={isActive ? 0 : -1}
+                        aria-disabled="true"
+                        aria-label={isRTL ? 'عامة 1 ضد 1 — مغلق، قريباً' : '1v1 Duel — Locked, Coming Soon'}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                        }}
+                        className="relative overflow-hidden flex items-center justify-center gap-2 sm:gap-2.5 rounded-[1rem] sm:rounded-2xl min-h-10 sm:min-h-13 px-4 py-2.5 sm:px-10 sm:py-5 font-black tracking-wide border border-game-accent/35 bg-game-accent/14 text-white/85 shadow-[0_8px_24px_-8px_var(--game-glow)] w-full sm:w-auto cursor-not-allowed select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-game-accent"
+                      >
+                        <AppIcon icon={LockSimple} size={15} weight="fill" className="shrink-0 text-game-accent sm:w-[17px]" />
+                        <span className="text-[11px] sm:text-base uppercase tracking-wider rtl:tracking-normal whitespace-nowrap truncate">
+                          {isRTL ? 'عامة 1ضد1' : '1v1 Public'}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        tabIndex={isActive ? 0 : -1}
+                        aria-disabled="true"
+                        aria-label={isRTL ? 'لعب فردي — مغلق، قريباً' : 'Solo Mode — Locked, Coming Soon'}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                        }}
+                        className="flex items-center justify-center gap-2 sm:gap-2.5 rounded-[1rem] sm:rounded-2xl min-h-10 sm:min-h-13 px-4 py-2.5 sm:px-10 sm:py-5 text-white/65 font-bold tracking-wide bg-black/55 backdrop-blur-xl border border-white/14 shadow-lg w-full sm:w-auto uppercase text-[11px] sm:text-base whitespace-nowrap truncate cursor-not-allowed select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-game-accent"
+                      >
+                        <AppIcon icon={LockSimple} size={15} weight="fill" className="shrink-0 text-white/50 sm:w-[17px]" />
+                        <span className="truncate">{isRTL ? 'لعب فردي' : 'Solo Mode'}</span>
+                      </button>
+                    </>
+                  ) : modeDef.id === 'snipe' ? (
                     <button
                       type="button"
                       tabIndex={isActive ? 0 : -1}

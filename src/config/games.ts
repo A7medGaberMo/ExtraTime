@@ -1,5 +1,5 @@
 import type { Icon } from '@phosphor-icons/react';
-import { Crosshair, Ranking, Vault } from '@phosphor-icons/react';
+import { Crosshair, Detective, Ranking, Vault } from '@phosphor-icons/react';
 
 /**
  * Single source of truth for every game mode.
@@ -8,7 +8,7 @@ import { Crosshair, Ranking, Vault } from '@phosphor-icons/react';
  * src/styles/theme.css where [data-game="..."] blocks define per-game tokens.
  * Home cards, the header channels, hub pages and routers must read from here.
  */
-export type GameId = 'snipe' | 'rank' | 'bank';
+export type GameId = 'snipe' | 'rank' | 'bank' | 'fake';
 
 export interface GameDefinition {
   id: GameId;
@@ -26,6 +26,8 @@ export interface GameDefinition {
   taglineKey: string;
   /** Whether this game appears as a card on the Home screen. */
   showOnHome: boolean;
+  /** Whether this game is displayed in a locked "Coming Soon" teaser state. */
+  comingSoon?: boolean;
 }
 
 export const GAMES: Record<GameId, GameDefinition> = {
@@ -58,6 +60,17 @@ export const GAMES: Record<GameId, GameDefinition> = {
     titleKey: 'game.bank.title',
     taglineKey: 'game.bank.tagline',
     showOnHome: true,
+  },
+  fake: {
+    id: 'fake',
+    href: '/',
+    createHref: '/create-room',
+    joinHref: '/join-room',
+    icon: Detective,
+    titleKey: 'game.fake.title',
+    taglineKey: 'game.fake.tagline',
+    showOnHome: true,
+    comingSoon: true,
   },
 };
 

@@ -31,6 +31,7 @@ export const GAME_ACCENT_COLORS: Record<GameId, string> = {
   snipe: '#fbbf24', // Snipe amber
   rank: '#22d3ee',  // Rank cyan
   bank: '#ff8a65',  // Bank coral
+  fake: '#c084fc',  // Fake ultraviolet
 };
 
 export const DEFAULT_BRAND_COLOR = '#e5b842'; // ExtraTime gold
@@ -129,7 +130,7 @@ export function Header({
       const el = document.querySelector('main [data-game]') || document.querySelector('[data-game]:not(header)');
       if (el) {
         const g = el.getAttribute('data-game') as GameId | null;
-        if (g && (g === 'snipe' || g === 'rank' || g === 'bank')) {
+        if (g && g in GAME_ACCENT_COLORS) {
           setDomGameId((prev) => (prev !== g ? g : prev));
           return;
         }
@@ -148,7 +149,7 @@ export function Header({
         ) {
           const targetEl = mutation.target as Element;
           const g = targetEl.getAttribute('data-game') as GameId | null;
-          if (g && (g === 'snipe' || g === 'rank' || g === 'bank')) {
+          if (g && g in GAME_ACCENT_COLORS) {
             setDomGameId((prev) => (prev !== g ? g : prev));
             return;
           }

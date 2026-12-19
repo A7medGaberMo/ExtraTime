@@ -40,9 +40,10 @@ import { type GameId } from '@/config/games';
 
 type MatchSize = 11 | 5;
 type PoolMode = 'ACTIVE' | 'GLOBAL' | 'EPL' | 'EGYPT' | 'ICONS';
+type CreatableGameId = Exclude<GameId, 'fake'>;
 
 const TABS: Array<{
-  id: GameId;
+  id: CreatableGameId;
   nameEn: string;
   nameAr: string;
   icon: typeof Crosshair;
@@ -70,20 +71,20 @@ function CreateRoomContent() {
   const isRtl = lang === 'ar';
 
   const modeParam = searchParams.get('mode');
-  const initialMode: GameId =
+  const initialMode: CreatableGameId =
     modeParam === 'rank'
       ? 'rank'
         : modeParam === 'bank'
           ? 'bank'
           : 'snipe';
 
-  const [selectedGame, setSelectedGame] = useState<GameId>(initialMode);
+  const [selectedGame, setSelectedGame] = useState<CreatableGameId>(initialMode);
   const [prevModeParam, setPrevModeParam] = useState(modeParam);
 
   if (modeParam !== prevModeParam) {
     setPrevModeParam(modeParam);
     if (modeParam && ['snipe', 'rank', 'bank'].includes(modeParam)) {
-      setSelectedGame(modeParam as GameId);
+      setSelectedGame(modeParam as CreatableGameId);
     }
   }
 
@@ -105,7 +106,7 @@ function CreateRoomContent() {
   // ── Rank Options ──
   const [roundCount, setRoundCount] = useState<3 | 5>(3);
 
-  const handleSelectGame = (mode: GameId) => {
+  const handleSelectGame = (mode: CreatableGameId) => {
     sfx.tap();
     setSelectedGame(mode);
     if (typeof window !== 'undefined') {
@@ -201,7 +202,7 @@ function CreateRoomContent() {
       : 'Push-your-luck sprint with 2X doubling ladder and banking.',
   };
 
-  const rulesMap: Record<GameId, [RulesStripItem, RulesStripItem, RulesStripItem]> = {
+  const rulesMap: Record<CreatableGameId, [RulesStripItem, RulesStripItem, RulesStripItem]> = {
     snipe: [
       {
         icon: Users,

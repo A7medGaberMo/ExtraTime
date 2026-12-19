@@ -843,6 +843,252 @@ export const BANK_SHOWCASE_POOL: StaticBankShowcaseItem[] = [
   },
 ];
 
+export interface StaticFakeShowcaseCard {
+  id: string;
+  nameEn: string;
+  nameAr: string;
+  media: RankMedia;
+  state: 'safe' | 'fake' | 'hidden';
+}
+
+export interface StaticFakeShowcaseItem {
+  id: string;
+  ruleEn: string;
+  ruleAr: string;
+  cards: [
+    StaticFakeShowcaseCard,
+    StaticFakeShowcaseCard,
+    StaticFakeShowcaseCard,
+    StaticFakeShowcaseCard,
+    StaticFakeShowcaseCard,
+    StaticFakeShowcaseCard,
+  ];
+}
+
+/** Zero-hint curated Fake board previews using verified portraits (0 server reads). */
+export const FAKE_SHOWCASE_POOL: StaticFakeShowcaseItem[] = [
+  {
+    id: 'fake-ucl-winners',
+    ruleEn: 'Won the Champions League',
+    ruleAr: 'توّجوا بدوري أبطال أوروبا',
+    cards: [
+      {
+        id: 'messi',
+        nameEn: 'L. Messi',
+        nameAr: 'ميسي',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/154.png',
+          fallbackText: 'LM',
+        },
+      },
+      {
+        id: 'hakimi',
+        nameEn: 'A. Hakimi',
+        nameAr: 'حكيمي',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/9.png',
+          fallbackText: 'AH',
+        },
+      },
+      {
+        id: 'mbappe',
+        nameEn: 'K. Mbappé',
+        nameAr: 'مبابي',
+        state: 'fake',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/278.png',
+          fallbackText: 'KM',
+        },
+      },
+      {
+        id: 'salah',
+        nameEn: 'M. Salah',
+        nameAr: 'صلاح',
+        state: 'hidden',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/306.png',
+          fallbackText: 'MS',
+        },
+      },
+      {
+        id: 'kane',
+        nameEn: 'H. Kane',
+        nameAr: 'هاري كين',
+        state: 'hidden',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/184.png',
+          fallbackText: 'HK',
+        },
+      },
+      {
+        id: 'modric',
+        nameEn: 'L. Modrić',
+        nameAr: 'مودريتش',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/754.png',
+          fallbackText: 'LM',
+        },
+      },
+    ],
+  },
+  {
+    id: 'fake-world-cup',
+    ruleEn: 'Won the FIFA World Cup',
+    ruleAr: 'توّجوا بكأس العالم',
+    cards: [
+      {
+        id: 'mbappe-wc',
+        nameEn: 'K. Mbappé',
+        nameAr: 'مبابي',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/278.png',
+          fallbackText: 'KM',
+        },
+      },
+      {
+        id: 'cr7-wc',
+        nameEn: 'C. Ronaldo',
+        nameAr: 'رونالدو',
+        state: 'fake',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/874.png',
+          fallbackText: 'CR',
+        },
+      },
+      {
+        id: 'messi-wc',
+        nameEn: 'L. Messi',
+        nameAr: 'ميسي',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/154.png',
+          fallbackText: 'LM',
+        },
+      },
+      {
+        id: 'neymar-wc',
+        nameEn: 'Neymar',
+        nameAr: 'نيمار',
+        state: 'hidden',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/276.png',
+          fallbackText: 'NJ',
+        },
+      },
+      {
+        id: 'ozil-wc',
+        nameEn: 'M. Özil',
+        nameAr: 'أوزيل',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl:
+            'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Mesut_%C3%96zil_at_Baku_before_2019_UEFA_Europe_League_Final.jpg/330px-Mesut_%C3%96zil_at_Baku_before_2019_UEFA_Europe_League_Final.jpg',
+          fallbackText: 'MO',
+        },
+      },
+      {
+        id: 'modric-wc',
+        nameEn: 'L. Modrić',
+        nameAr: 'مودريتش',
+        state: 'hidden',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/754.png',
+          fallbackText: 'LM',
+        },
+      },
+    ],
+  },
+  {
+    id: 'fake-kit-10',
+    ruleEn: 'Wears Kit Number 10',
+    ruleAr: 'يرتدون القميص رقم 10',
+    cards: [
+      {
+        id: 'yamal-10',
+        nameEn: 'L. Yamal',
+        nameAr: 'يامال',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/386828.png',
+          fallbackText: 'LY',
+        },
+      },
+      {
+        id: 'palmer-10',
+        nameEn: 'C. Palmer',
+        nameAr: 'بالمر',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/152982.png',
+          fallbackText: 'CP',
+        },
+      },
+      {
+        id: 'bellingham-5',
+        nameEn: 'Bellingham',
+        nameAr: 'بيلينغهام',
+        state: 'fake',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/129718.png',
+          fallbackText: 'JB',
+        },
+      },
+      {
+        id: 'mbappe-10',
+        nameEn: 'K. Mbappé',
+        nameAr: 'مبابي',
+        state: 'hidden',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/278.png',
+          fallbackText: 'KM',
+        },
+      },
+      {
+        id: 'haaland-9',
+        nameEn: 'E. Haaland',
+        nameAr: 'هالاند',
+        state: 'hidden',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/1100.png',
+          fallbackText: 'EH',
+        },
+      },
+      {
+        id: 'messi-10',
+        nameEn: 'L. Messi',
+        nameAr: 'ميسي',
+        state: 'safe',
+        media: {
+          type: 'player',
+          primaryUrl: 'https://media.api-sports.io/football/players/154.png',
+          fallbackText: 'LM',
+        },
+      },
+    ],
+  },
+];
+
 /** Pure client-side Fisher-Yates shuffle (returns a new shuffled copy, 0 server calls). */
 export function shuffleArray<T>(items: readonly T[]): T[] {
   const copy = [...items];

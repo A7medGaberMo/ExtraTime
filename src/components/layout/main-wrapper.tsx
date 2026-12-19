@@ -26,7 +26,7 @@ export function MainWrapper({ children }: { children: React.ReactNode }) {
       className={cn(
         'animate-fade-in mx-auto w-full max-w-full overflow-x-clip flex flex-col items-center',
         isZeroScrollArena
-          ? 'h-[100dvh] max-h-[100dvh] overflow-x-clip justify-between p-0'
+          ? 'h-[100dvh] max-h-[100dvh] overflow-hidden justify-between p-0'
           : isScrollableArena
             ? 'h-[100dvh] max-h-[100dvh] overflow-y-auto overflow-x-clip justify-start p-0'
             : isGameplay

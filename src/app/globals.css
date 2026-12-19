@@ -675,6 +675,27 @@ html[dir='rtl'] :is(.font-stats, .font-display-number, .tabular-nums),
   animation: etBankBoltPop 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes etFakeRedCard {
+  0%, 50% {
+    background-color: var(--et-hi-03);
+    border-color: var(--et-hi-10);
+    box-shadow: none;
+  }
+  72% {
+    transform: scale(1.03);
+  }
+  100% {
+    background-color: color-mix(in srgb, var(--et-danger) 18%, transparent);
+    border-color: color-mix(in srgb, var(--et-danger) 55%, transparent);
+    box-shadow: 0 0 16px -4px var(--et-danger-glow);
+    transform: scale(1);
+  }
+}
+
+.et-fake-redcard {
+  animation: etFakeRedCard 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Home mobile showcase height-aware adaptation (prevents partial clipping on short screens or when ActiveMatchBanner is visible) */
 .home-game-card {
   isolation: isolate;
@@ -767,6 +788,12 @@ html[dir='rtl'] :is(.font-stats, .font-display-number, .tabular-nums),
 
   @container home-showcase (max-height: 156px) {
     .home-rank-row-3 {
+      display: none;
+    }
+  }
+
+  @container home-showcase (max-height: 142px) {
+    .home-fake-row-2 {
       display: none;
     }
   }
